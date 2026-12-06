@@ -36,8 +36,8 @@ img{display:block;max-width:100%}
 .ph{position:relative;overflow:hidden;border-radius:var(--r);isolation:isolate;background:linear-gradient(135deg,var(--primary),var(--deep))}
 .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.06) brightness(1.03);transform-origin:50% 50%}
 .ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(151,34,102,0) 45%,rgba(92,15,60,.55) 100%),linear-gradient(0deg,rgba(194,55,138,.10),rgba(194,55,138,.10));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);border-radius:inherit}
-.ph .cap{position:absolute;z-index:2;inset-inline:1rem;bottom:.9rem;color:#fff;font-weight:600;font-size:.92rem;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-.ph .cap b{display:block;font-family:var(--display);font-size:1.15rem;font-weight:800}
+.ph .cap,.vid .cap{position:absolute;z-index:2;inset-inline:1rem;bottom:.9rem;color:#fff;font-weight:600;font-size:.92rem;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ph .cap b,.vid .cap b{display:block;font-family:var(--display);font-size:1.15rem;font-weight:800}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(251,246,249,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -73,7 +73,7 @@ img{display:block;max-width:100%}
 
 .hero-art{position:relative;justify-self:center;width:min(380px,86vw)}
 .arch{aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r)}
-.arch img{object-position:50% 38%;transform:scale(1.32)}
+.arch img{object-position:58% 50%}
 .arch-ring{position:absolute;inset:-14px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px 999px 34px 34px;pointer-events:none}
 .badge{position:absolute;inset-inline-start:-26px;bottom:52px;width:108px;height:108px;border-radius:50%;background:#fff;box-shadow:0 18px 40px rgba(60,5,35,.35);display:grid;place-items:center;z-index:3}
 .badge svg{width:74px;height:74px}
@@ -104,6 +104,7 @@ section.block{max-width:1140px;margin:0 auto;padding:4rem 1.2rem 0}
 .tab[aria-selected="true"] svg{color:#fff}
 .panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:1.2rem;align-items:start}
 .panel .ph{aspect-ratio:4/5;position:sticky;top:90px}
+.panel .ph img.yt{transform:scale(1.2)}
 .svcs{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
 .svc{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;transition:border-color .2s,box-shadow .2s}
 .svc:hover{border-color:var(--soft);box-shadow:0 10px 24px rgba(151,34,102,.08)}
@@ -115,14 +116,14 @@ section.block{max-width:1140px;margin:0 auto;padding:4rem 1.2rem 0}
 
 /* doctor spotlight */
 .spot{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:stretch}
-.spot .ph{min-height:340px}
-.spot .ph img{object-position:50% 30%}
+.spot .doc-vid{aspect-ratio:auto;min-height:380px}
+.spot .doc-vid .ph img{object-position:50% 30%;transform:none}
 .spot-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem}
 .spot-card h3{font-family:var(--display);font-weight:900;font-size:1.7rem;margin:0}
 .spot-card .role{color:var(--primary);font-weight:600}
 .spot-card p{color:var(--muted);margin:0}
 .spot-card .btn{align-self:flex-start;background:var(--primary);color:#fff;margin-top:.4rem}
-@media (max-width:820px){.spot{grid-template-columns:1fr}.spot .ph{min-height:260px}}
+@media (max-width:820px){.spot{grid-template-columns:1fr}.spot .doc-vid{min-height:300px}}
 
 /* videos */
 .vids{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
@@ -153,7 +154,12 @@ section.block{max-width:1140px;margin:0 auto;padding:4rem 1.2rem 0}
 .vcta p{margin:0;opacity:.9}
 .vcta .btn-ghost{border-color:rgba(255,255,255,.5)}
 .vcta svg.deco{position:absolute;inset-inline-end:-40px;bottom:-40px;width:200px;height:200px;opacity:.12;pointer-events:none}
-@media (max-width:820px){.visit{grid-template-columns:1fr}}
+.store{aspect-ratio:21/9;margin-bottom:1rem;background:#1a0812}
+.store img{object-position:50% 62%;filter:saturate(1.15) contrast(1.1) brightness(1.05)}
+.store::after{background:linear-gradient(90deg,rgba(26,8,18,.0) 30%,rgba(26,8,18,.55)),linear-gradient(180deg,rgba(26,8,18,0) 50%,rgba(26,8,18,.6))}
+[dir="ltr"] .store::after{background:linear-gradient(270deg,rgba(26,8,18,.0) 30%,rgba(26,8,18,.55)),linear-gradient(180deg,rgba(26,8,18,0) 50%,rgba(26,8,18,.6))}
+.store .glow{position:absolute;z-index:1;left:50%;top:22%;width:30%;height:40%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,105,200,.55),transparent);mix-blend-mode:screen;pointer-events:none}
+@media (max-width:820px){.visit{grid-template-columns:1fr}.store{aspect-ratio:16/10}}
 
 footer{max-width:1140px;margin:3.5rem auto 0;padding:1.6rem 1.2rem 1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem;text-align:center}
 footer p{margin:.3rem 0}
@@ -217,7 +223,7 @@ footer p{margin:.3rem 0}
   <span class="eyebrow" id="teamEye"></span>
   <h2 id="teamTitle"></h2>
   <div class="spot">
-    <div class="ph" id="docPh"><img id="docImg" alt=""></div>
+    <div class="vid doc-vid" id="docVid"><div class="ph" id="docPh"><img id="docImg" alt=""></div><button type="button" id="docPlay"><span class="play"><span class="pulse"></span></span></button><div class="cap" id="docCap"></div></div>
     <div class="spot-card" id="docCard"></div>
   </div>
 </section>
@@ -232,6 +238,7 @@ footer p{margin:.3rem 0}
 <section class="block" id="visit">
   <span class="eyebrow" id="visitEye"></span>
   <h2 id="visitTitle"></h2>
+  <div class="ph store" id="storePh"><img id="storeImg" alt=""><div class="glow" aria-hidden="true"></div><div class="cap" id="storeCap"></div></div>
   <div class="visit">
     <div class="vcard" id="vcard"></div>
     <div class="vcta" id="vcta"></div>
@@ -244,7 +251,7 @@ footer p{margin:.3rem 0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-const CONFIG = {"kind": "clinic", "name": "Unique Care Medical Complex", "nameAr": "مجمع الرعاية الفريدة الطبي", "short": {"ar": "الرعاية الفريدة", "en": "Unique Care"}, "tagline": {"ar": "أسنان · جلدية · ليزر", "en": "Dental · Dermatology · Laser"}, "since": {"ar": "معكم من ٢٠١٤", "en": "Since 2014"}, "info": {"ar": "شارع ريحانة بنت زيد، حي العارض، الرياض", "en": "Rayhana Bint Zaid St, Al Arid, Riyadh"}, "hours": {"ar": "طوال الأسبوع · ٢ الظهر – ١٠ المساء", "en": "Every day · 2 PM – 10 PM"}, "logo": null, "colors": {"primary": "#972266", "onPrimary": "#ffffff", "secondary": "#c2378a", "background": "#fbf6f9", "accent": "#f2c4dd"}, "fonts": {"display": "Tajawal", "body": "IBM Plex Sans Arabic"}, "pattern": "none", "demoBanner": false, "credit": "محمد", "whatsapp": "966555705442", "phone": "920005442", "mapsUrl": "https://g.page/uniquecareksa?share", "instagram": "https://www.instagram.com/uniquedentalksa/", "team": [{"ar": "د. سلطان الدعجاني", "en": "Dr. Sultan Aldajani", "roleAr": "تقويم الأسنان", "roleEn": "Orthodontics"}], "categories": [{"id": "dental", "ar": "الأسنان", "en": "Dental", "icon": "tooth", "subAr": "علاج وتجميل الأسنان للكبار والأطفال", "subEn": "Treatment and cosmetic dentistry for adults and kids", "items": [{"ar": "تنظيف وتلميع الأسنان", "en": "Cleaning & polishing", "pick": true}, {"ar": "تقويم الأسنان", "en": "Orthodontics", "pick": true}, {"ar": "تجميل الأسنان", "en": "Cosmetic dentistry"}, {"ar": "أسنان الأطفال", "en": "Pediatric dentistry"}, {"ar": "زراعة الأسنان", "en": "Dental implants"}, {"ar": "التركيبات الثابتة والمتحركة", "en": "Fixed & removable prosthetics"}, {"ar": "جراحة الفم والأسنان", "en": "Oral surgery"}, {"ar": "علاج العصب", "en": "Root canal treatment"}], "img": "doctor"}, {"id": "derma", "ar": "الجلدية والتجميل", "en": "Dermatology & Aesthetics", "icon": "drop", "subAr": "عناية بالبشرة وعلاج أمراض الجلد", "subEn": "Skin care and treatment of skin conditions", "items": [{"ar": "تنظيف البشرة والجسم", "en": "Skin & body cleansing", "pick": true}, {"ar": "الفيلر", "en": "Fillers"}, {"ar": "البوتوكس", "en": "Botox"}, {"ar": "التقشير", "en": "Peeling"}, {"ar": "علاج التصبغات", "en": "Pigmentation treatment"}, {"ar": "حقن البلازما", "en": "PRP injections"}, {"ar": "علاج فروة الرأس", "en": "Scalp treatment"}, {"ar": "أمراض الجلدية والفحوصات", "en": "Skin conditions & lab tests"}], "img": "derma"}, {"id": "laser", "ar": "الليزر", "en": "Laser", "icon": "spark", "subAr": "للنساء والرجال", "subEn": "For women and men", "items": [{"ar": "إزالة الشعر بالليزر", "en": "Laser hair removal", "pick": true}, {"ar": "الليزر الكربوني", "en": "Carbon laser"}, {"ar": "ليزر التشقير", "en": "Laser blonding"}, {"ar": "إزالة التاتو", "en": "Tattoo removal"}, {"ar": "ليزر الشفايف", "en": "Lip laser"}, {"ar": "ليزر التصبغات", "en": "Pigmentation laser"}], "img": "laser"}], "media": {"storefront": "https://res.cloudinary.com/ahlaimages/image/upload/e_improve/e_sharpen:60/q_auto:best/v1706025060/uniquecare_gllws4.png", "doctor": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhI4ftrLWsrPC0sOp6z_Lw6JpFH_TSIx10NMblGYMpD0lf8zde0seQMC4v_l0gTQUtsPEqBpAOy7JE4L0edRDiuJxmxrCr6tRtk1E6EmAINO4rcsw39RD6eHl8cSEI8DeyTJlbEPMzon8EJGHGb9dZmlHyYm-04GmUDeIEjyKODnA-wbIrZi4P3NHjoQjM/s1600/dr-sultan-0001.jpeg", "derma": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZ3-wCvxFXUJgpSycW4mdypy5gxxHCX8ClrVEEC6gsUKi2rhQ-rCABU0j4RD8ZjjHsZ0QPANiYEj0DzQy6x6_A98XXIvnjNY6ON0NkEI62IBEBkj694lq8gSDTHt6Cbdvw3_h9eq9oXtM/s1600/NORMAL-Shutterstock-635553572.jpg", "laser": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgozlakfTbVTqd26Xrez5bmLfo0rdmRLah1qMz17LQWZ88ZgP44OV_PxibRJc85DUhyphenhyphenG9JoS2MI9GL9i7Pd5xBGyiV9yJsfkpJF78VHQ2HYECEng70dl96Jgp644XZCQFCoBRQg13cVDnc/s1600/NORMAL-Shutterstock-588164846.jpg"}, "videos": [{"id": "1QXNO07rBEA", "ar": "تقويم الأسنان مع د. سلطان الدعجاني", "en": "Orthodontics with Dr. Sultan Aldajani", "tagAr": "الأسنان", "tagEn": "Dental"}, {"id": "jwxYXXVUuE0", "ar": "العناية بالبشرة", "en": "Skin care", "tagAr": "الجلدية", "tagEn": "Dermatology"}, {"id": "Cc5Q82KieNQ", "ar": "من داخل المجمع", "en": "Inside the complex", "tagAr": "المجمع", "tagEn": "The complex"}]};
+const CONFIG = {"kind": "clinic", "name": "Unique Care Medical Complex", "nameAr": "مجمع الرعاية الفريدة الطبي", "short": {"ar": "الرعاية الفريدة", "en": "Unique Care"}, "tagline": {"ar": "أسنان · جلدية · ليزر", "en": "Dental · Dermatology · Laser"}, "since": {"ar": "معكم من ٢٠١٤", "en": "Since 2014"}, "info": {"ar": "شارع ريحانة بنت زيد، حي العارض، الرياض", "en": "Rayhana Bint Zaid St, Al Arid, Riyadh"}, "hours": {"ar": "طوال الأسبوع · ٢ الظهر – ١٠ المساء", "en": "Every day · 2 PM – 10 PM"}, "logo": null, "colors": {"primary": "#972266", "onPrimary": "#ffffff", "secondary": "#c2378a", "background": "#fbf6f9", "accent": "#f2c4dd"}, "fonts": {"display": "Tajawal", "body": "IBM Plex Sans Arabic"}, "pattern": "none", "demoBanner": false, "credit": "محمد", "whatsapp": "966555705442", "phone": "920005442", "mapsUrl": "https://g.page/uniquecareksa?share", "instagram": "https://www.instagram.com/uniquedentalksa/", "team": [{"ar": "د. سلطان الدعجاني", "en": "Dr. Sultan Aldajani", "roleAr": "تقويم الأسنان", "roleEn": "Orthodontics"}], "categories": [{"id": "dental", "ar": "الأسنان", "en": "Dental", "icon": "tooth", "subAr": "علاج وتجميل الأسنان للكبار والأطفال", "subEn": "Treatment and cosmetic dentistry for adults and kids", "items": [{"ar": "تنظيف وتلميع الأسنان", "en": "Cleaning & polishing", "pick": true}, {"ar": "تقويم الأسنان", "en": "Orthodontics", "pick": true}, {"ar": "تجميل الأسنان", "en": "Cosmetic dentistry"}, {"ar": "أسنان الأطفال", "en": "Pediatric dentistry"}, {"ar": "زراعة الأسنان", "en": "Dental implants"}, {"ar": "التركيبات الثابتة والمتحركة", "en": "Fixed & removable prosthetics"}, {"ar": "جراحة الفم والأسنان", "en": "Oral surgery"}, {"ar": "علاج العصب", "en": "Root canal treatment"}], "img": "doctor"}, {"id": "derma", "ar": "الجلدية والتجميل", "en": "Dermatology & Aesthetics", "icon": "drop", "subAr": "عناية بالبشرة وعلاج أمراض الجلد", "subEn": "Skin care and treatment of skin conditions", "items": [{"ar": "تنظيف البشرة والجسم", "en": "Skin & body cleansing", "pick": true}, {"ar": "الفيلر", "en": "Fillers"}, {"ar": "البوتوكس", "en": "Botox"}, {"ar": "التقشير", "en": "Peeling"}, {"ar": "علاج التصبغات", "en": "Pigmentation treatment"}, {"ar": "حقن البلازما", "en": "PRP injections"}, {"ar": "علاج فروة الرأس", "en": "Scalp treatment"}, {"ar": "أمراض الجلدية والفحوصات", "en": "Skin conditions & lab tests"}], "img": "derma"}, {"id": "laser", "ar": "الليزر", "en": "Laser", "icon": "spark", "subAr": "للنساء والرجال", "subEn": "For women and men", "items": [{"ar": "إزالة الشعر بالليزر", "en": "Laser hair removal", "pick": true}, {"ar": "الليزر الكربوني", "en": "Carbon laser"}, {"ar": "ليزر التشقير", "en": "Laser blonding"}, {"ar": "إزالة التاتو", "en": "Tattoo removal"}, {"ar": "ليزر الشفايف", "en": "Lip laser"}, {"ar": "ليزر التصبغات", "en": "Pigmentation laser"}], "img": "laser"}], "media": {"storefront": "https://res.cloudinary.com/ahlaimages/image/upload/e_improve/e_sharpen:60/q_auto:best/v1706025060/uniquecare_gllws4.png", "doctor": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhI4ftrLWsrPC0sOp6z_Lw6JpFH_TSIx10NMblGYMpD0lf8zde0seQMC4v_l0gTQUtsPEqBpAOy7JE4L0edRDiuJxmxrCr6tRtk1E6EmAINO4rcsw39RD6eHl8cSEI8DeyTJlbEPMzon8EJGHGb9dZmlHyYm-04GmUDeIEjyKODnA-wbIrZi4P3NHjoQjM/s1600/dr-sultan-0001.jpeg", "laser": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgozlakfTbVTqd26Xrez5bmLfo0rdmRLah1qMz17LQWZ88ZgP44OV_PxibRJc85DUhyphenhyphenG9JoS2MI9GL9i7Pd5xBGyiV9yJsfkpJF78VHQ2HYECEng70dl96Jgp644XZCQFCoBRQg13cVDnc/s1600/NORMAL-Shutterstock-588164846.jpg", "room": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZ3-wCvxFXUJgpSycW4mdypy5gxxHCX8ClrVEEC6gsUKi2rhQ-rCABU0j4RD8ZjjHsZ0QPANiYEj0DzQy6x6_A98XXIvnjNY6ON0NkEI62IBEBkj694lq8gSDTHt6Cbdvw3_h9eq9oXtM/s1600/NORMAL-Shutterstock-635553572.jpg", "derma": "https://i.ytimg.com/vi/jwxYXXVUuE0/sddefault.jpg"}, "videos": [{"id": "jwxYXXVUuE0", "ar": "العناية بالبشرة", "en": "Skin care", "tagAr": "الجلدية", "tagEn": "Dermatology"}, {"id": "Cc5Q82KieNQ", "ar": "من داخل المجمع", "en": "Inside the complex", "tagAr": "المجمع", "tagEn": "The complex"}, {"id": "aw-gL5nLyrs", "ar": "أقسام الرعاية الفريدة", "en": "Our departments", "tagAr": "الأقسام", "tagEn": "Departments"}], "docVideo": "1QXNO07rBEA"};
 const C = CONFIG, M = C.media || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -275,9 +282,9 @@ const T = {
     svcEye:"الخدمات", svcTitle:"وش تحتاج اليوم؟", svcSub:"اختر القسم، وبضغطة وحدة يوصلنا طلب الحجز على واتساب.",
     pop:"الأكثر طلباً", bookMsg:"السلام عليكم، أبغى أحجز موعد:",
     teamEye:"أطباؤنا", teamTitle:"تعرّف على طبيبك",
-    docP:"يشرف على خدمات تقويم الأسنان في المجمع.", docBtn:"احجز استشارة تقويم",
+    docP:"يشرف على خدمات تقويم الأسنان في المجمع.", docBtn:"احجز استشارة تقويم", docVid:"شاهد: تقويم الأسنان",
     vidEye:"من داخل المجمع", vidTitle:"شوف المجمع قبل لا تزورنا", vidSub:"مقاطع من قناة المجمع الرسمية.",
-    visitEye:"الزيارة", visitTitle:"زورونا في العارض",
+    visitEye:"الزيارة", visitTitle:"زورونا في العارض", storeAlt:"واجهة المجمع", storeT:"واجهة المجمع",
     hours:"ساعات العمل", place:"العنوان", phone:"الهاتف", ig:"انستقرام", map:"افتح في الخرائط",
     ctaT:"جاهز تحجز؟", ctaP:"ارسل لنا على واتساب ونرتب لك أقرب موعد.",
     foot1:"هذه الصفحة تصور مقترح لتطوير الموقع. المعلومات والصور والمقاطع مأخوذة من الموقع والحسابات الرسمية للمجمع.",
@@ -292,9 +299,9 @@ const T = {
     svcEye:"Services", svcTitle:"What do you need today?", svcSub:"Choose a department and send your booking request on WhatsApp in one tap.",
     pop:"Popular", bookMsg:"Hello, I'd like to book an appointment:",
     teamEye:"Our doctors", teamTitle:"Meet your doctor",
-    docP:"Leads the orthodontic services at the complex.", docBtn:"Book an orthodontic consultation",
+    docP:"Leads the orthodontic services at the complex.", docBtn:"Book an orthodontic consultation", docVid:"Watch: orthodontics",
     vidEye:"Inside", vidTitle:"See the complex before you visit", vidSub:"Clips from the complex's official channel.",
-    visitEye:"Visit", visitTitle:"Visit us in Al Arid",
+    visitEye:"Visit", visitTitle:"Visit us in Al Arid", storeAlt:"The complex storefront", storeT:"Our storefront",
     hours:"Opening hours", place:"Address", phone:"Phone", ig:"Instagram", map:"Open in Maps",
     ctaT:"Ready to book?", ctaP:"Message us on WhatsApp and we'll find you the nearest slot.",
     foot1:"This page is a proposed concept for a new website. Its information, photos and clips come from the complex's official website and accounts.",
@@ -306,9 +313,16 @@ const L=(o,a,e)=>lang==="ar"?(o[a]||o[e]||""):(o[e]||o[a]||"");
 const waLink=t=>`https://wa.me/${wa}?text=${encodeURIComponent(t)}`;
 const imgFail=img=>{img.onerror=()=>{img.style.opacity=0}};
 
+function playIn(box,id,title){
+  if(box.querySelector("iframe")) return;
+  const f=document.createElement("iframe");
+  f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+  f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true; f.title=title||"";
+  box.appendChild(f);
+}
 function renderPanel(){
   const t=T[lang], cat=C.categories.find(c=>c.id===dept);
-  const im=$("panelImg"); im.src=M[cat.img]||""; im.alt=L(cat,"ar","en");
+  const im=$("panelImg"); im.src=M[cat.img]||""; im.alt=L(cat,"ar","en"); im.classList.toggle("yt",/ytimg/.test(im.src));
   $("panelCap").innerHTML=`<b>${esc(L(cat,"ar","en"))}</b>${esc(L(cat,"subAr","subEn"))}`;
   $("svcs").innerHTML=cat.items.map(i=>{const n=L(i,"ar","en");
     return `<div class="svc"><span class="dot"></span><span class="nm">${esc(n)}${i.pick?`<span class="pop">${t.pop}</span>`:""}</span><a href="${waLink(t.bookMsg+" "+n)}" target="_blank" rel="noopener">${t.bookShort}</a></div>`;}).join("");
@@ -327,7 +341,7 @@ function render(){
     <p class="lead">${t.lead}</p>
     <div class="cta"><a class="btn btn-wa" href="${waLink(t.bookMsg)}" target="_blank" rel="noopener">${I.wa}${t.book}</a>
     <a class="btn btn-ghost" href="tel:${tel}">${I.call}${t.call}</a></div>`;
-  const ai=$("archImg"); if(!ai.src) ai.src=M.storefront||""; ai.alt=lang==="ar"?"واجهة المجمع":"The complex storefront";
+  const ai=$("archImg"); if(!ai.src) ai.src=M.room||""; ai.alt=lang==="ar"?"غرفة العلاج":"Treatment room";
   $("chipFloat").innerHTML=`<b>${t.chip[0]}</b>${t.chip[1]}`;
   $("facts").innerHTML=`<div class="fact">${I.clock}<div><span>${t.f1}</span><b>${esc(L(C.hours,"ar","en"))}</b></div></div>
     <div class="fact">${I.pin}<div><span>${t.f2}</span><b>${esc(L(C.info,"ar","en"))}</b></div></div>
@@ -344,17 +358,14 @@ function render(){
   const d=(C.team||[])[0];
   $("teamEye").textContent=t.teamEye; $("teamTitle").textContent=t.teamTitle;
   const di=$("docImg"); if(!di.src) di.src=M.doctor||""; di.alt=d?L(d,"ar","en"):"";
+  $("docPlay").querySelector(".play").innerHTML=`<span class="pulse"></span>${I.play}`; $("docPlay").setAttribute("aria-label",t.docVid); $("docCap").innerHTML=`<b>${t.docVid}</b>`;
+  $("docPlay").onclick=()=>playIn($("docVid"),C.docVideo,t.docVid);
   $("docCard").innerHTML=d?`<h3>${esc(L(d,"ar","en"))}</h3><span class="role">${esc(L(d,"roleAr","roleEn"))}</span><p>${t.docP}</p><a class="btn" href="${waLink(t.bookMsg+" "+t.docBtn)}" target="_blank" rel="noopener">${I.wa}${t.docBtn}</a>`:"";
   $("vidEye").textContent=t.vidEye; $("vidTitle").textContent=t.vidTitle; $("vidSub").textContent=t.vidSub;
   $("vids").innerHTML=(C.videos||[]).map(v=>`<div class="vid" data-id="${esc(v.id)}"><div class="ph"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"></div><span class="tagv">${esc(L(v,"tagAr","tagEn"))}</span><button type="button" aria-label="${esc(L(v,"ar","en"))}"><span class="play"><span class="pulse"></span>${I.play}</span></button><div class="cap"><b>${esc(L(v,"ar","en"))}</b></div></div>`).join("");
-  $("vids").querySelectorAll(".vid button").forEach(b=>b.onclick=()=>{
-    const box=b.closest(".vid"), id=box.dataset.id;
-    const f=document.createElement("iframe");
-    f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
-    f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true; f.title=b.getAttribute("aria-label");
-    box.appendChild(f);
-  });
+  $("vids").querySelectorAll(".vid button").forEach(b=>b.onclick=()=>playIn(b.closest(".vid"),b.closest(".vid").dataset.id,b.getAttribute("aria-label")));
   $("visitEye").textContent=t.visitEye; $("visitTitle").textContent=t.visitTitle;
+  const si=$("storeImg"); if(!si.src) si.src=M.storefront||""; si.alt=t.storeAlt; $("storeCap").innerHTML=`<b>${t.storeT}</b>${esc(L(C.info,"ar","en"))}`;
   $("vcard").innerHTML=`<div class="vrow">${I.clock}<div><span>${t.hours}</span><b>${esc(L(C.hours,"ar","en"))}</b></div></div>
     <div class="vrow">${I.pin}<div><span>${t.place}</span><b>${esc(L(C.info,"ar","en"))}</b><br><a href="${esc(C.mapsUrl)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600">${t.map}</a></div></div>
     <div class="vrow">${I.call}<div><span>${t.phone}</span><b><a href="tel:${tel}" dir="ltr">${esc(C.phone)}</a></b></div></div>
@@ -414,12 +425,15 @@ render();
     gsap.fromTo("#panelImg", {scale:1.25}, {scale:1.04, duration:2.4, ease:expo, scrollTrigger:{trigger:"#panelPh", start:"top 85%", once:true}});
     gsap.set(".svc", {y:22, opacity:0});
     ScrollTrigger.batch(".svc", {start:"top 94%", once:true, onEnter: els => gsap.to(els, {y:0, opacity:1, duration:.55, stagger:.05, ease, overwrite:true})});
-    reveal("#docPh");
-    gsap.fromTo("#docImg", {scale:1.25}, {scale:1, duration:2.2, ease:expo, scrollTrigger:{trigger:"#docPh", start:"top 85%", once:true}});
+    reveal("#docVid");
+    gsap.fromTo("#docImg", {scale:1.25}, {scale:1, duration:2.2, ease:expo, scrollTrigger:{trigger:"#docVid", start:"top 85%", once:true}});
     gsap.from("#docCard > *", {x:-30, opacity:0, duration:.7, stagger:.08, ease, scrollTrigger:{trigger:"#docCard", start:"top 85%", once:true}});
     gsap.from(".vid", {y:60, opacity:0, duration:.9, stagger:.12, ease:expo, scrollTrigger:{trigger:"#vids", start:"top 88%", once:true}});
     gsap.to(".play .pulse", {scale:1.35, opacity:0, duration:1.6, ease:"sine.out", repeat:-1, stagger:.4});
     gsap.utils.toArray(".vid .ph img").forEach(img => gsap.to(img, {yPercent:-6, ease:"none", scrollTrigger:{trigger:img.closest(".vid"), start:"top bottom", end:"bottom top", scrub:true}}));
+    reveal("#storePh");
+    gsap.fromTo("#storeImg", {scale:1.3}, {scale:1.05, duration:2.4, ease:expo, scrollTrigger:{trigger:"#storePh", start:"top 85%", once:true}});
+    gsap.to(".store .glow", {opacity:.35, scale:1.15, duration:1.6, ease:"sine.inOut", yoyo:true, repeat:-1});
     gsap.from(".vrow", {y:18, opacity:0, duration:.5, stagger:.08, ease, scrollTrigger:{trigger:"#visit", start:"top 80%", once:true}});
     gsap.from(".vcta", {scale:.94, opacity:0, duration:.9, ease, scrollTrigger:{trigger:"#visit", start:"top 80%", once:true}});
     gsap.to(".vcta .deco", {rotate:12, y:-10, duration:4, ease:"sine.inOut", yoyo:true, repeat:-1});
