@@ -4,116 +4,166 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>مجمع الرعاية الفريدة الطبي | أسنان · جلدية · ليزر</title>
 <meta name="description" content="أسنان · جلدية · ليزر">
 <meta property="og:title" content="مجمع الرعاية الفريدة الطبي">
 <meta property="og:description" content="أسنان · جلدية · ليزر">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://res.cloudinary.com/ahlaimages/image/upload/e_improve/e_sharpen:60/q_auto:best/v1706025060/uniquecare_gllws4.png">
 <meta property="og:url" content="https://khashab12.github.io/menus/uniquecare-k7r4/">
 <meta name="theme-color" content="#972266">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
 :root{
-  --primary:#972266; --primary-2:#c2378a; --soft:#f2c4dd; --bg:#fbf6f9; --card:#fff;
-  --ink:#2a1422; --muted:#7a6170; --line:#efdde8;
+  --primary:#972266; --primary-2:#c2378a; --deep:#5c0f3c; --soft:#f2c4dd; --blush:#fbe6f1;
+  --bg:#fbf6f9; --card:#fff; --ink:#2a1422; --muted:#7a6170; --line:#efdde8; --gold:#e9c79a;
   --display:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif;
   --body:"IBM Plex Sans Arabic","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --r:26px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:84px;overflow-x:hidden}
 a{color:inherit}
-.preview{background:#2a1422;color:#f7e6f0;font-size:.8rem;text-align:center;padding:.45rem 1rem}
+img{display:block;max-width:100%}
+.preview{background:var(--deep);color:#f7e6f0;font-size:.78rem;text-align:center;padding:.45rem 1rem;letter-spacing:.01em}
 
-/* top nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(251,246,249,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:.75rem;padding:.65rem 1.1rem}
-.mark{display:flex;align-items:center;gap:.55rem;text-decoration:none}
-.mark svg{width:34px;height:34px;flex:none}
-.mark b{font-family:var(--display);font-weight:800;font-size:1.12rem;color:var(--primary);line-height:1.1}
+/* photo treatment: one grade for every photo so they read as one shoot */
+.ph{position:relative;overflow:hidden;border-radius:var(--r);isolation:isolate;background:linear-gradient(135deg,var(--primary),var(--deep))}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.06) brightness(1.03);transform-origin:50% 50%}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(151,34,102,0) 45%,rgba(92,15,60,.55) 100%),linear-gradient(0deg,rgba(194,55,138,.10),rgba(194,55,138,.10));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);border-radius:inherit}
+.ph .cap{position:absolute;z-index:2;inset-inline:1rem;bottom:.9rem;color:#fff;font-weight:600;font-size:.92rem;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ph .cap b{display:block;font-family:var(--display);font-size:1.15rem;font-weight:800}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,246,249,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:.75rem;padding:.65rem 1.2rem}
+.mark{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.mark svg{width:36px;height:36px;flex:none}
+.mark b{font-family:var(--display);font-weight:900;font-size:1.15rem;color:var(--primary);line-height:1.1}
 .mark small{display:block;font-size:.72rem;color:var(--muted);font-weight:500}
-.nav-links{margin-inline-start:auto;display:flex;gap:1.2rem;font-weight:500;font-size:.95rem}
-.nav-links a{text-decoration:none;color:var(--ink);opacity:.8}
+.nav-links{margin-inline-start:auto;display:flex;gap:1.4rem;font-weight:500;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--ink);opacity:.75;transition:opacity .2s,color .2s}
 .nav-links a:hover{opacity:1;color:var(--primary)}
-.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.35rem .85rem;font:500 .85rem var(--body);cursor:pointer}
-@media (max-width:760px){.nav-links{display:none}.lang{margin-inline-start:auto}}
+.nav-book{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;background:var(--primary);color:#fff;border-radius:999px;padding:.45rem 1rem;font:700 .9rem var(--display)}
+.nav-book svg{width:16px;height:16px}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.38rem .85rem;font:500 .85rem var(--body);cursor:pointer}
+@media (max-width:820px){.nav-links,.nav-book{display:none}.lang{margin-inline-start:auto}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 0%,var(--primary-2) 0%,var(--primary) 55%,#6e1549 100%)}
-.hero-in{position:relative;max-width:1080px;margin:0 auto;padding:3.2rem 1.2rem 3.6rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
-.since{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.3rem .85rem;font-size:.82rem}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.12;margin:.9rem 0 .5rem}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(110% 90% at 90% 0%,var(--primary-2) 0%,var(--primary) 50%,var(--deep) 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.07;background-image:radial-gradient(#fff 1px,transparent 1.2px);background-size:22px 22px}
+.hero-in{position:relative;max-width:1140px;margin:0 auto;padding:3.4rem 1.2rem 4.6rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.since{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.3rem .9rem;font-size:.82rem}
+.since i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,6.6vw,3.9rem);line-height:1.08;margin:1rem 0 .7rem;letter-spacing:-.01em}
 .depts{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.3rem;padding:0;list-style:none}
-.depts li{font-family:var(--display);font-weight:700;font-size:1.05rem;padding:.25rem .9rem;border-radius:10px;background:#fff;color:var(--primary)}
-.hero p.lead{font-size:1.02rem;opacity:.92;max-width:44ch;margin:0 0 1.6rem}
+.depts li{font-family:var(--display);font-weight:800;font-size:1.02rem;padding:.28rem .95rem;border-radius:10px;background:#fff;color:var(--primary)}
+.hero p.lead{font-size:1.04rem;opacity:.92;max-width:44ch;margin:0 0 1.7rem}
 .cta{display:flex;flex-wrap:wrap;gap:.7rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.35rem;border-radius:14px;font:700 1rem var(--display);text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.4rem;border-radius:14px;font:800 1rem var(--display);text-decoration:none;border:0;cursor:pointer}
 .btn svg{width:20px;height:20px}
-.btn-wa{background:#fff;color:var(--primary)}
-.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
-.btn:focus-visible,.lang:focus-visible,.tab:focus-visible,.svc a:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
-.hero-art{position:relative;justify-self:center;width:min(320px,80vw);aspect-ratio:1}
-.hero-art svg{width:100%;height:100%}
-.facts{position:relative;max-width:1080px;margin:-1.9rem auto 0;padding:0 1.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;z-index:2}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.95rem 1rem;box-shadow:0 8px 24px rgba(151,34,102,.08)}
-.fact span{display:block;font-size:.78rem;color:var(--muted)}
-.fact b{font-family:var(--display);font-size:1.02rem}
-@media (max-width:760px){
-  .hero-in{grid-template-columns:1fr;padding-top:2.4rem;padding-bottom:3.4rem}
-  .hero-art{position:absolute;inset-inline-start:-60px;top:20px;width:260px;opacity:.16}
+.btn-wa{background:#fff;color:var(--primary);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn:focus-visible,.lang:focus-visible,.tab:focus-visible,.svc a:focus-visible,.vid button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.hero-art{position:relative;justify-self:center;width:min(380px,86vw)}
+.arch{aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r)}
+.arch img{object-position:50% 38%;transform:scale(1.32)}
+.arch-ring{position:absolute;inset:-14px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px 999px 34px 34px;pointer-events:none}
+.badge{position:absolute;inset-inline-start:-26px;bottom:52px;width:108px;height:108px;border-radius:50%;background:#fff;box-shadow:0 18px 40px rgba(60,5,35,.35);display:grid;place-items:center;z-index:3}
+.badge svg{width:74px;height:74px}
+.chip-float{position:absolute;inset-inline-end:-18px;top:46px;z-index:3;background:rgba(255,255,255,.95);color:var(--ink);border-radius:16px;padding:.6rem .85rem;box-shadow:0 14px 34px rgba(60,5,35,.28);font-size:.8rem;line-height:1.35}
+.chip-float b{display:block;font-family:var(--display);font-size:1rem;color:var(--primary)}
+.facts{position:relative;max-width:1140px;margin:-2.4rem auto 0;padding:0 1.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;z-index:4}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;box-shadow:0 14px 34px rgba(151,34,102,.10);display:flex;gap:.8rem;align-items:center}
+.fact svg{width:22px;height:22px;color:var(--primary);flex:none}
+.fact span{display:block;font-size:.76rem;color:var(--muted)}
+.fact b{font-family:var(--display);font-size:1rem}
+@media (max-width:820px){
+  .hero-in{grid-template-columns:1fr;padding-top:2.4rem;padding-bottom:4rem;gap:2.6rem}
+  .hero-art{width:min(300px,78vw)}
+  .badge{width:86px;height:86px;inset-inline-start:-18px}.badge svg{width:58px;height:58px}
+  .chip-float{inset-inline-end:-10px}
   .facts{grid-template-columns:1fr;gap:.55rem}
 }
 
 /* sections */
-section.block{max-width:1080px;margin:0 auto;padding:3rem 1.2rem 0}
-.block h2{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,5vw,2.2rem);margin:0 0 .3rem}
-.block .sub{color:var(--muted);margin:0 0 1.4rem}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.2rem}
-.tab{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1rem .5rem;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 1rem var(--display);cursor:pointer}
+section.block{max-width:1140px;margin:0 auto;padding:4rem 1.2rem 0}
+.eyebrow{display:inline-block;font:800 .8rem var(--display);color:var(--primary);background:var(--blush);border-radius:999px;padding:.2rem .8rem;margin-bottom:.6rem}
+.block h2{font-family:var(--display);font-weight:900;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:0 0 .4rem}
+.block .sub{color:var(--muted);margin:0 0 1.6rem;max-width:56ch}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.3rem}
+.tab{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1rem .5rem;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 1rem var(--display);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
 .tab svg{width:30px;height:30px;color:var(--primary)}
-.tab[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.tab[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 12px 26px rgba(151,34,102,.25)}
 .tab[aria-selected="true"] svg{color:#fff}
-.panel-sub{color:var(--muted);margin:0 0 1rem;font-size:.95rem}
-.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
-.svc{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem}
+.panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:1.2rem;align-items:start}
+.panel .ph{aspect-ratio:4/5;position:sticky;top:90px}
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.svc{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;transition:border-color .2s,box-shadow .2s}
+.svc:hover{border-color:var(--soft);box-shadow:0 10px 24px rgba(151,34,102,.08)}
 .svc .dot{width:10px;height:10px;border-radius:50%;background:var(--soft);flex:none}
 .svc .nm{font-weight:600;flex:1}
-.svc .pop{display:inline-block;font-size:.7rem;font-weight:600;color:var(--primary);background:#fbe6f1;border-radius:6px;padding:.05rem .4rem;margin-inline-start:.35rem;vertical-align:middle}
-.svc a{flex:none;text-decoration:none;font:700 .85rem var(--display);color:#fff;background:var(--primary);border-radius:999px;padding:.4rem .95rem}
+.svc .pop{display:inline-block;font-size:.7rem;font-weight:600;color:var(--primary);background:var(--blush);border-radius:6px;padding:.05rem .4rem;margin-inline-start:.35rem;vertical-align:middle}
+.svc a{flex:none;text-decoration:none;font:800 .85rem var(--display);color:#fff;background:var(--primary);border-radius:999px;padding:.42rem 1rem}
+@media (max-width:820px){.panel{grid-template-columns:1fr}.panel .ph{aspect-ratio:16/10;position:relative;top:0}.svcs{grid-template-columns:1fr}}
 
-.doc{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;max-width:520px}
-.doc .av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary-2),var(--primary));display:grid;place-items:center;color:#fff;flex:none}
-.doc .av svg{width:28px;height:28px}
-.doc b{font-family:var(--display);font-size:1.12rem;display:block}
-.doc span{color:var(--muted);font-size:.92rem}
+/* doctor spotlight */
+.spot{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:stretch}
+.spot .ph{min-height:340px}
+.spot .ph img{object-position:50% 30%}
+.spot-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem}
+.spot-card h3{font-family:var(--display);font-weight:900;font-size:1.7rem;margin:0}
+.spot-card .role{color:var(--primary);font-weight:600}
+.spot-card p{color:var(--muted);margin:0}
+.spot-card .btn{align-self:flex-start;background:var(--primary);color:#fff;margin-top:.4rem}
+@media (max-width:820px){.spot{grid-template-columns:1fr}.spot .ph{min-height:260px}}
 
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.vid{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--deep)}
+.vid .ph{position:absolute;inset:0;border-radius:0}
+.vid .ph img{transform:scale(1.36)}
+.vid button{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:#fff}
+.play{position:relative;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center}
+.play svg{width:26px;height:26px;margin-inline-start:4px}
+[dir="rtl"] .play svg{margin-inline-start:0;margin-inline-end:4px;transform:scaleX(-1)}
+.play .pulse{position:absolute;inset:-10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5)}
+.vid .cap{z-index:4;pointer-events:none}
+.vid .tagv{position:absolute;z-index:4;top:.9rem;inset-inline-start:.9rem;background:rgba(255,255,255,.92);color:var(--primary);font:800 .75rem var(--display);border-radius:999px;padding:.2rem .7rem}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5}
+@media (max-width:820px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none}.vid{scroll-snap-align:start}.vids::-webkit-scrollbar{display:none}}
+
+/* visit */
 .visit{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
-.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.3rem}
-.vrow{display:flex;gap:.8rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px dashed var(--line)}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem 1.4rem}
+.vrow{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px dashed var(--line)}
 .vrow:last-child{border-bottom:0}
 .vrow svg{width:22px;height:22px;color:var(--primary);flex:none;margin-top:.15rem}
 .vrow span{display:block;font-size:.8rem;color:var(--muted)}
 .vrow b{font-weight:600}
 .vrow a{text-decoration:none}
-.vcta{display:flex;flex-direction:column;justify-content:center;gap:.7rem;background:linear-gradient(160deg,var(--primary),#6e1549);color:#fff;border-radius:18px;padding:1.4rem}
-.vcta h3{font-family:var(--display);font-size:1.5rem;margin:0}
+.vcta{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:.7rem;background:radial-gradient(120% 120% at 100% 0%,var(--primary-2),var(--primary) 45%,var(--deep));color:#fff;border-radius:var(--r);padding:1.6rem}
+.vcta h3{font-family:var(--display);font-size:1.7rem;font-weight:900;margin:0}
 .vcta p{margin:0;opacity:.9}
 .vcta .btn-ghost{border-color:rgba(255,255,255,.5)}
-@media (max-width:760px){.visit{grid-template-columns:1fr}}
+.vcta svg.deco{position:absolute;inset-inline-end:-40px;bottom:-40px;width:200px;height:200px;opacity:.12;pointer-events:none}
+@media (max-width:820px){.visit{grid-template-columns:1fr}}
 
-footer{max-width:1080px;margin:3rem auto 0;padding:1.6rem 1.2rem 1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem;text-align:center}
+footer{max-width:1140px;margin:3.5rem auto 0;padding:1.6rem 1.2rem 1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem;text-align:center}
 footer p{margin:.3rem 0}
 
-/* sticky booking bar (phones) */
-.dock{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-.dock a{display:flex;align-items:center;justify-content:center;gap:.45rem;border-radius:12px;padding:.8rem;font:700 1rem var(--display);text-decoration:none}
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.95);border-top:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dock a{display:flex;align-items:center;justify-content:center;gap:.45rem;border-radius:12px;padding:.8rem;font:800 1rem var(--display);text-decoration:none}
 .dock svg{width:20px;height:20px}
 .dock .d-wa{background:var(--primary);color:#fff}
-.dock .d-call{background:#fbe6f1;color:var(--primary)}
-@media (min-width:761px){.dock{display:none}body{padding-bottom:0}}
+.dock .d-call{background:var(--blush);color:var(--primary)}
+@media (min-width:821px){.dock{display:none}body{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -123,6 +173,7 @@ footer p{margin:.3rem 0}
   <div class="nav-in">
     <a class="mark" href="#top" id="mark"></a>
     <div class="nav-links" id="navLinks"></div>
+    <a class="nav-book" id="navBook" target="_blank" rel="noopener"></a>
     <button class="lang" id="langBtn" type="button">English</button>
   </div>
 </nav>
@@ -130,41 +181,57 @@ footer p{margin:.3rem 0}
 <header class="hero" id="top">
   <div class="hero-in">
     <div id="heroText"></div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <circle id="ring1" cx="100" cy="100" r="92" fill="rgba(255,255,255,.08)"/>
-        <circle id="ring2" cx="100" cy="100" r="70" fill="rgba(255,255,255,.08)"/>
-        <g id="toothG">
-          <path id="toothFill" d="M100 52c-14-12-40-12-50 6-9 16-3 36 3 52 5 14 6 36 15 42 9 5 13-12 16-24 3-11 7-17 16-17s13 6 16 17c3 12 7 29 16 24 9-6 10-28 15-42 6-16 12-36 3-52-10-18-36-18-50-6z" fill="#fff"/>
-          <path id="toothLine" d="M100 52c-14-12-40-12-50 6-9 16-3 36 3 52 5 14 6 36 15 42 9 5 13-12 16-24 3-11 7-17 16-17s13 6 16 17c3 12 7 29 16 24 9-6 10-28 15-42 6-16 12-36 3-52-10-18-36-18-50-6z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-          <path id="shine" d="M100 52c-8-7-20-10-31-8" fill="none" stroke="#f2c4dd" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <path id="spark1" d="M146 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f2c4dd"/>
-        <path id="spark2" d="M52 140l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" opacity=".7"/>
-        <circle id="spark3" cx="160" cy="132" r="3.5" fill="#fff" opacity=".8"/>
-      </svg>
+    <div class="hero-art">
+      <span class="arch-ring" aria-hidden="true"></span>
+      <div class="ph arch" id="archPh"><img id="archImg" alt=""></div>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle id="ring1" cx="100" cy="100" r="92" fill="#fbe6f1"/>
+          <g id="toothG">
+            <path id="toothFill" d="M100 52c-14-12-40-12-50 6-9 16-3 36 3 52 5 14 6 36 15 42 9 5 13-12 16-24 3-11 7-17 16-17s13 6 16 17c3 12 7 29 16 24 9-6 10-28 15-42 6-16 12-36 3-52-10-18-36-18-50-6z" fill="#972266"/>
+            <path id="toothLine" d="M100 52c-14-12-40-12-50 6-9 16-3 36 3 52 5 14 6 36 15 42 9 5 13-12 16-24 3-11 7-17 16-17s13 6 16 17c3 12 7 29 16 24 9-6 10-28 15-42 6-16 12-36 3-52-10-18-36-18-50-6z" fill="none" stroke="#972266" stroke-width="5" stroke-linejoin="round"/>
+            <path id="shine" d="M100 52c-8-7-20-10-31-8" fill="none" stroke="#f2c4dd" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <path id="spark1" d="M150 36l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#c2378a"/>
+          <circle id="spark3" cx="158" cy="140" r="5" fill="#c2378a" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="chip-float" id="chipFloat"></div>
     </div>
   </div>
 </header>
 <div class="facts" id="facts"></div>
 
 <section class="block" id="services">
+  <span class="eyebrow" id="svcEye"></span>
   <h2 id="svcTitle"></h2>
   <p class="sub" id="svcSub"></p>
   <div class="tabs" role="tablist" id="tabs"></div>
-  <p class="panel-sub" id="panelSub"></p>
-  <div class="svcs" id="svcs" role="tabpanel"></div>
+  <div class="panel">
+    <div class="ph" id="panelPh"><img id="panelImg" alt=""><div class="cap" id="panelCap"></div></div>
+    <div class="svcs" id="svcs" role="tabpanel"></div>
+  </div>
 </section>
 
-<section class="block" id="team" hidden>
+<section class="block" id="team">
+  <span class="eyebrow" id="teamEye"></span>
   <h2 id="teamTitle"></h2>
-  <p class="sub" id="teamSub"></p>
-  <div id="teamList"></div>
+  <div class="spot">
+    <div class="ph" id="docPh"><img id="docImg" alt=""></div>
+    <div class="spot-card" id="docCard"></div>
+  </div>
+</section>
+
+<section class="block" id="media">
+  <span class="eyebrow" id="vidEye"></span>
+  <h2 id="vidTitle"></h2>
+  <p class="sub" id="vidSub"></p>
+  <div class="vids" id="vids"></div>
 </section>
 
 <section class="block" id="visit">
+  <span class="eyebrow" id="visitEye"></span>
   <h2 id="visitTitle"></h2>
-  <p class="sub" id="visitSub"></p>
   <div class="visit">
     <div class="vcard" id="vcard"></div>
     <div class="vcta" id="vcta"></div>
@@ -177,14 +244,15 @@ footer p{margin:.3rem 0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-const CONFIG = {"kind": "clinic", "name": "Unique Care Medical Complex", "nameAr": "مجمع الرعاية الفريدة الطبي", "short": {"ar": "الرعاية الفريدة", "en": "Unique Care"}, "tagline": {"ar": "أسنان · جلدية · ليزر", "en": "Dental · Dermatology · Laser"}, "since": {"ar": "معكم من ٢٠١٤", "en": "Since 2014"}, "info": {"ar": "شارع ريحانة بنت زيد، حي العارض، الرياض", "en": "Rayhana Bint Zaid St, Al Arid, Riyadh"}, "hours": {"ar": "طوال الأسبوع · ٢ الظهر – ١٠ المساء", "en": "Every day · 2 PM – 10 PM"}, "logo": null, "colors": {"primary": "#972266", "onPrimary": "#ffffff", "secondary": "#c2378a", "background": "#fbf6f9", "accent": "#f2c4dd"}, "fonts": {"display": "Tajawal", "body": "IBM Plex Sans Arabic"}, "pattern": "none", "demoBanner": false, "credit": "محمد", "whatsapp": "966555705442", "phone": "920005442", "mapsUrl": "https://g.page/uniquecareksa?share", "instagram": "https://www.instagram.com/uniquedentalksa/", "team": [{"ar": "د. سلطان الدعجاني", "en": "Dr. Sultan Aldajani", "roleAr": "تقويم الأسنان", "roleEn": "Orthodontics"}], "categories": [{"id": "dental", "ar": "الأسنان", "en": "Dental", "icon": "tooth", "subAr": "علاج وتجميل الأسنان للكبار والأطفال", "subEn": "Treatment and cosmetic dentistry for adults and kids", "items": [{"ar": "تنظيف وتلميع الأسنان", "en": "Cleaning & polishing", "pick": true}, {"ar": "تقويم الأسنان", "en": "Orthodontics", "pick": true}, {"ar": "تجميل الأسنان", "en": "Cosmetic dentistry"}, {"ar": "أسنان الأطفال", "en": "Pediatric dentistry"}, {"ar": "زراعة الأسنان", "en": "Dental implants"}, {"ar": "التركيبات الثابتة والمتحركة", "en": "Fixed & removable prosthetics"}, {"ar": "جراحة الفم والأسنان", "en": "Oral surgery"}, {"ar": "علاج العصب", "en": "Root canal treatment"}]}, {"id": "derma", "ar": "الجلدية والتجميل", "en": "Dermatology & Aesthetics", "icon": "drop", "subAr": "عناية بالبشرة وعلاج أمراض الجلد", "subEn": "Skin care and treatment of skin conditions", "items": [{"ar": "تنظيف البشرة والجسم", "en": "Skin & body cleansing", "pick": true}, {"ar": "الفيلر", "en": "Fillers"}, {"ar": "البوتوكس", "en": "Botox"}, {"ar": "التقشير", "en": "Peeling"}, {"ar": "علاج التصبغات", "en": "Pigmentation treatment"}, {"ar": "حقن البلازما", "en": "PRP injections"}, {"ar": "علاج فروة الرأس", "en": "Scalp treatment"}, {"ar": "أمراض الجلدية والفحوصات", "en": "Skin conditions & lab tests"}]}, {"id": "laser", "ar": "الليزر", "en": "Laser", "icon": "spark", "subAr": "للنساء والرجال", "subEn": "For women and men", "items": [{"ar": "إزالة الشعر بالليزر", "en": "Laser hair removal", "pick": true}, {"ar": "الليزر الكربوني", "en": "Carbon laser"}, {"ar": "ليزر التشقير", "en": "Laser blonding"}, {"ar": "إزالة التاتو", "en": "Tattoo removal"}, {"ar": "ليزر الشفايف", "en": "Lip laser"}, {"ar": "ليزر التصبغات", "en": "Pigmentation laser"}]}]};
-const C = CONFIG;
+const CONFIG = {"kind": "clinic", "name": "Unique Care Medical Complex", "nameAr": "مجمع الرعاية الفريدة الطبي", "short": {"ar": "الرعاية الفريدة", "en": "Unique Care"}, "tagline": {"ar": "أسنان · جلدية · ليزر", "en": "Dental · Dermatology · Laser"}, "since": {"ar": "معكم من ٢٠١٤", "en": "Since 2014"}, "info": {"ar": "شارع ريحانة بنت زيد، حي العارض، الرياض", "en": "Rayhana Bint Zaid St, Al Arid, Riyadh"}, "hours": {"ar": "طوال الأسبوع · ٢ الظهر – ١٠ المساء", "en": "Every day · 2 PM – 10 PM"}, "logo": null, "colors": {"primary": "#972266", "onPrimary": "#ffffff", "secondary": "#c2378a", "background": "#fbf6f9", "accent": "#f2c4dd"}, "fonts": {"display": "Tajawal", "body": "IBM Plex Sans Arabic"}, "pattern": "none", "demoBanner": false, "credit": "محمد", "whatsapp": "966555705442", "phone": "920005442", "mapsUrl": "https://g.page/uniquecareksa?share", "instagram": "https://www.instagram.com/uniquedentalksa/", "team": [{"ar": "د. سلطان الدعجاني", "en": "Dr. Sultan Aldajani", "roleAr": "تقويم الأسنان", "roleEn": "Orthodontics"}], "categories": [{"id": "dental", "ar": "الأسنان", "en": "Dental", "icon": "tooth", "subAr": "علاج وتجميل الأسنان للكبار والأطفال", "subEn": "Treatment and cosmetic dentistry for adults and kids", "items": [{"ar": "تنظيف وتلميع الأسنان", "en": "Cleaning & polishing", "pick": true}, {"ar": "تقويم الأسنان", "en": "Orthodontics", "pick": true}, {"ar": "تجميل الأسنان", "en": "Cosmetic dentistry"}, {"ar": "أسنان الأطفال", "en": "Pediatric dentistry"}, {"ar": "زراعة الأسنان", "en": "Dental implants"}, {"ar": "التركيبات الثابتة والمتحركة", "en": "Fixed & removable prosthetics"}, {"ar": "جراحة الفم والأسنان", "en": "Oral surgery"}, {"ar": "علاج العصب", "en": "Root canal treatment"}], "img": "doctor"}, {"id": "derma", "ar": "الجلدية والتجميل", "en": "Dermatology & Aesthetics", "icon": "drop", "subAr": "عناية بالبشرة وعلاج أمراض الجلد", "subEn": "Skin care and treatment of skin conditions", "items": [{"ar": "تنظيف البشرة والجسم", "en": "Skin & body cleansing", "pick": true}, {"ar": "الفيلر", "en": "Fillers"}, {"ar": "البوتوكس", "en": "Botox"}, {"ar": "التقشير", "en": "Peeling"}, {"ar": "علاج التصبغات", "en": "Pigmentation treatment"}, {"ar": "حقن البلازما", "en": "PRP injections"}, {"ar": "علاج فروة الرأس", "en": "Scalp treatment"}, {"ar": "أمراض الجلدية والفحوصات", "en": "Skin conditions & lab tests"}], "img": "derma"}, {"id": "laser", "ar": "الليزر", "en": "Laser", "icon": "spark", "subAr": "للنساء والرجال", "subEn": "For women and men", "items": [{"ar": "إزالة الشعر بالليزر", "en": "Laser hair removal", "pick": true}, {"ar": "الليزر الكربوني", "en": "Carbon laser"}, {"ar": "ليزر التشقير", "en": "Laser blonding"}, {"ar": "إزالة التاتو", "en": "Tattoo removal"}, {"ar": "ليزر الشفايف", "en": "Lip laser"}, {"ar": "ليزر التصبغات", "en": "Pigmentation laser"}], "img": "laser"}], "media": {"storefront": "https://res.cloudinary.com/ahlaimages/image/upload/e_improve/e_sharpen:60/q_auto:best/v1706025060/uniquecare_gllws4.png", "doctor": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhI4ftrLWsrPC0sOp6z_Lw6JpFH_TSIx10NMblGYMpD0lf8zde0seQMC4v_l0gTQUtsPEqBpAOy7JE4L0edRDiuJxmxrCr6tRtk1E6EmAINO4rcsw39RD6eHl8cSEI8DeyTJlbEPMzon8EJGHGb9dZmlHyYm-04GmUDeIEjyKODnA-wbIrZi4P3NHjoQjM/s1600/dr-sultan-0001.jpeg", "derma": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZ3-wCvxFXUJgpSycW4mdypy5gxxHCX8ClrVEEC6gsUKi2rhQ-rCABU0j4RD8ZjjHsZ0QPANiYEj0DzQy6x6_A98XXIvnjNY6ON0NkEI62IBEBkj694lq8gSDTHt6Cbdvw3_h9eq9oXtM/s1600/NORMAL-Shutterstock-635553572.jpg", "laser": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgozlakfTbVTqd26Xrez5bmLfo0rdmRLah1qMz17LQWZ88ZgP44OV_PxibRJc85DUhyphenhyphenG9JoS2MI9GL9i7Pd5xBGyiV9yJsfkpJF78VHQ2HYECEng70dl96Jgp644XZCQFCoBRQg13cVDnc/s1600/NORMAL-Shutterstock-588164846.jpg"}, "videos": [{"id": "1QXNO07rBEA", "ar": "تقويم الأسنان مع د. سلطان الدعجاني", "en": "Orthodontics with Dr. Sultan Aldajani", "tagAr": "الأسنان", "tagEn": "Dental"}, {"id": "jwxYXXVUuE0", "ar": "العناية بالبشرة", "en": "Skin care", "tagAr": "الجلدية", "tagEn": "Dermatology"}, {"id": "Cc5Q82KieNQ", "ar": "من داخل المجمع", "en": "Inside the complex", "tagAr": "المجمع", "tagEn": "The complex"}]};
+const C = CONFIG, M = C.media || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const wa = String(C.whatsapp||"").replace(/\D/g,"");
 const tel = String(C.phone||"").replace(/\D/g,"");
+const TOOTH = "M12 5.5c-1.6-1.4-4.6-1.4-5.8.7-1 1.8-.3 4.1.4 6 .6 1.6.7 4.1 1.7 4.8 1 .6 1.5-1.4 1.8-2.7.3-1.3.8-2 1.9-2s1.6.7 1.9 2c.3 1.3.8 3.3 1.8 2.7 1-.7 1.1-3.2 1.7-4.8.7-1.9 1.4-4.2.4-6-1.2-2.1-4.2-2.1-5.8-.7z";
 const I = {
-  tooth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.6-1.4-4.6-1.4-5.8.7-1 1.8-.3 4.1.4 6 .6 1.6.7 4.1 1.7 4.8 1 .6 1.5-1.4 1.8-2.7.3-1.3.8-2 1.9-2s1.6.7 1.9 2c.3 1.3.8 3.3 1.8 2.7 1-.7 1.1-3.2 1.7-4.8.7-1.9 1.4-4.2.4-6-1.2-2.1-4.2-2.1-5.8-.7z"/></svg>',
+  tooth:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${TOOTH}"/></svg>`,
   drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10.5A6 6 0 0 1 6 13.5C6 9.4 12 3 12 3z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
   spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2"/></svg>',
   wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
@@ -192,47 +260,56 @@ const I = {
   pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
-  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
-  logo:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#972266"/><path d="M20 11.5c-2.8-2.4-8-2.4-10 1.2-1.8 3.1-.6 7 .6 10.1 1 2.7 1.2 7 2.9 8.2 1.7 1 2.5-2.3 3.1-4.6.5-2.1 1.3-3.3 3.4-3.3s2.9 1.2 3.4 3.3c.6 2.3 1.4 5.6 3.1 4.6 1.7-1.2 1.9-5.5 2.9-8.2 1.2-3.1 2.4-7 .6-10.1-2-3.6-7.2-3.6-10-1.2z" fill="#fff"/></svg>'
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',
+  logo:`<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#972266"/><g transform="translate(4 4) scale(1.33)"><path d="${TOOTH}" fill="#fff"/></g></svg>`,
+  deco:`<svg class="deco" viewBox="0 0 24 24" aria-hidden="true"><path d="${TOOTH}" fill="#fff"/></svg>`
 };
 const T = {
   ar:{dir:"rtl",other:"English",
-    preview:"معاينة مستقلة غير رسمية لفكرة تطوير موقع "+C.nameAr+" — ليست الموقع الرسمي",
-    nav:[["#services","الخدمات"],["#team","الأطباء"],["#visit","الزيارة"]],
+    preview:"معاينة مستقلة غير رسمية لفكرة تطوير موقع "+C.nameAr+" · ليست الموقع الرسمي",
+    nav:[["#services","الخدمات"],["#team","الأطباء"],["#media","من داخل المجمع"],["#visit","الزيارة"]],
     lead:"عيادات أسنان وجلدية وليزر تحت سقف واحد في شمال الرياض. اختر الخدمة واحجز موعدك على واتساب مباشرة.",
     book:"احجز على واتساب", call:"اتصل بنا", bookShort:"احجز",
+    chip:["طوال الأسبوع","من ٢ الظهر"],
     f1:"ساعات العمل", f2:"الموقع", f3:"للحجز",
-    svcTitle:"وش تحتاج اليوم؟", svcSub:"اختر القسم، وبضغطة وحدة يوصلنا طلب الحجز على واتساب.",
+    svcEye:"الخدمات", svcTitle:"وش تحتاج اليوم؟", svcSub:"اختر القسم، وبضغطة وحدة يوصلنا طلب الحجز على واتساب.",
     pop:"الأكثر طلباً", bookMsg:"السلام عليكم، أبغى أحجز موعد:",
-    teamTitle:"أطباؤنا", teamSub:"",
-    visitTitle:"زورونا", visitSub:"",
+    teamEye:"أطباؤنا", teamTitle:"تعرّف على طبيبك",
+    docP:"يشرف على خدمات تقويم الأسنان في المجمع.", docBtn:"احجز استشارة تقويم",
+    vidEye:"من داخل المجمع", vidTitle:"شوف المجمع قبل لا تزورنا", vidSub:"مقاطع من قناة المجمع الرسمية.",
+    visitEye:"الزيارة", visitTitle:"زورونا في العارض",
     hours:"ساعات العمل", place:"العنوان", phone:"الهاتف", ig:"انستقرام", map:"افتح في الخرائط",
     ctaT:"جاهز تحجز؟", ctaP:"ارسل لنا على واتساب ونرتب لك أقرب موعد.",
-    foot1:"هذه الصفحة تصور مقترح لتطوير الموقع، والمعلومات فيها مأخوذة من الموقع والحسابات الرسمية للمجمع.",
+    foot1:"هذه الصفحة تصور مقترح لتطوير الموقع. المعلومات والصور والمقاطع مأخوذة من الموقع والحسابات الرسمية للمجمع.",
     foot2:"تصميم ومعاينة: "},
   en:{dir:"ltr",other:"العربية",
-    preview:"An independent, unofficial preview of a website idea for "+C.name+" — not the official site",
-    nav:[["#services","Services"],["#team","Doctors"],["#visit","Visit"]],
+    preview:"An independent, unofficial preview of a website idea for "+C.name+" · not the official site",
+    nav:[["#services","Services"],["#team","Doctors"],["#media","Inside"],["#visit","Visit"]],
     lead:"Dental, dermatology and laser clinics under one roof in north Riyadh. Pick a service and book on WhatsApp.",
     book:"Book on WhatsApp", call:"Call us", bookShort:"Book",
+    chip:["Open every day","From 2 PM"],
     f1:"Opening hours", f2:"Location", f3:"Bookings",
-    svcTitle:"What do you need today?", svcSub:"Choose a department and send your booking request on WhatsApp in one tap.",
+    svcEye:"Services", svcTitle:"What do you need today?", svcSub:"Choose a department and send your booking request on WhatsApp in one tap.",
     pop:"Popular", bookMsg:"Hello, I'd like to book an appointment:",
-    teamTitle:"Our doctors", teamSub:"",
-    visitTitle:"Visit us", visitSub:"",
+    teamEye:"Our doctors", teamTitle:"Meet your doctor",
+    docP:"Leads the orthodontic services at the complex.", docBtn:"Book an orthodontic consultation",
+    vidEye:"Inside", vidTitle:"See the complex before you visit", vidSub:"Clips from the complex's official channel.",
+    visitEye:"Visit", visitTitle:"Visit us in Al Arid",
     hours:"Opening hours", place:"Address", phone:"Phone", ig:"Instagram", map:"Open in Maps",
     ctaT:"Ready to book?", ctaP:"Message us on WhatsApp and we'll find you the nearest slot.",
-    foot1:"This page is a proposed concept for a new website. Its information comes from the complex's official website and accounts.",
+    foot1:"This page is a proposed concept for a new website. Its information, photos and clips come from the complex's official website and accounts.",
     foot2:"Design & preview: "}
 };
 let lang="ar", dept=C.categories[0].id;
 try{const s=localStorage.getItem("uc-lang");if(s==="ar"||s==="en")lang=s;}catch(e){}
 const L=(o,a,e)=>lang==="ar"?(o[a]||o[e]||""):(o[e]||o[a]||"");
 const waLink=t=>`https://wa.me/${wa}?text=${encodeURIComponent(t)}`;
+const imgFail=img=>{img.onerror=()=>{img.style.opacity=0}};
 
 function renderPanel(){
   const t=T[lang], cat=C.categories.find(c=>c.id===dept);
-  $("panelSub").textContent=L(cat,"subAr","subEn");
+  const im=$("panelImg"); im.src=M[cat.img]||""; im.alt=L(cat,"ar","en");
+  $("panelCap").innerHTML=`<b>${esc(L(cat,"ar","en"))}</b>${esc(L(cat,"subAr","subEn"))}`;
   $("svcs").innerHTML=cat.items.map(i=>{const n=L(i,"ar","en");
     return `<div class="svc"><span class="dot"></span><span class="nm">${esc(n)}${i.pick?`<span class="pop">${t.pop}</span>`:""}</span><a href="${waLink(t.bookMsg+" "+n)}" target="_blank" rel="noopener">${t.bookShort}</a></div>`;}).join("");
 }
@@ -243,16 +320,19 @@ function render(){
   $("langBtn").textContent=t.other;
   $("mark").innerHTML=`${I.logo}<span><b>${esc(L(C.short,"ar","en"))}</b><small>${esc(L(C.tagline,"ar","en"))}</small></span>`;
   $("navLinks").innerHTML=t.nav.map(([h,l])=>`<a href="${h}">${l}</a>`).join("");
-  $("heroText").innerHTML=`<span class="since">${esc(L(C.since,"ar","en"))}</span>
+  const nb=$("navBook"); nb.href=waLink(t.bookMsg); nb.innerHTML=`${I.wa}${t.bookShort}`;
+  $("heroText").innerHTML=`<span class="since"><i></i>${esc(L(C.since,"ar","en"))}</span>
     <h1>${esc(lang==="ar"?C.nameAr:C.name)}</h1>
     <ul class="depts">${C.categories.map(c=>`<li>${esc(L(c,"ar","en"))}</li>`).join("")}</ul>
     <p class="lead">${t.lead}</p>
     <div class="cta"><a class="btn btn-wa" href="${waLink(t.bookMsg)}" target="_blank" rel="noopener">${I.wa}${t.book}</a>
     <a class="btn btn-ghost" href="tel:${tel}">${I.call}${t.call}</a></div>`;
-  $("facts").innerHTML=`<div class="fact"><span>${t.f1}</span><b>${esc(L(C.hours,"ar","en"))}</b></div>
-    <div class="fact"><span>${t.f2}</span><b>${esc(L(C.info,"ar","en"))}</b></div>
-    <div class="fact"><span>${t.f3}</span><b dir="ltr">${esc(C.phone)}</b></div>`;
-  $("svcTitle").textContent=t.svcTitle; $("svcSub").textContent=t.svcSub;
+  const ai=$("archImg"); if(!ai.src) ai.src=M.storefront||""; ai.alt=lang==="ar"?"واجهة المجمع":"The complex storefront";
+  $("chipFloat").innerHTML=`<b>${t.chip[0]}</b>${t.chip[1]}`;
+  $("facts").innerHTML=`<div class="fact">${I.clock}<div><span>${t.f1}</span><b>${esc(L(C.hours,"ar","en"))}</b></div></div>
+    <div class="fact">${I.pin}<div><span>${t.f2}</span><b>${esc(L(C.info,"ar","en"))}</b></div></div>
+    <div class="fact">${I.call}<div><span>${t.f3}</span><b dir="ltr">${esc(C.phone)}</b></div></div>`;
+  $("svcEye").textContent=t.svcEye; $("svcTitle").textContent=t.svcTitle; $("svcSub").textContent=t.svcSub;
   $("tabs").innerHTML=C.categories.map(c=>`<button class="tab" role="tab" type="button" data-id="${c.id}" aria-selected="${c.id===dept}">${I[c.icon]||""}<span>${esc(L(c,"ar","en"))}</span></button>`).join("");
   $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
     if(b.dataset.id===dept) return;
@@ -261,95 +341,104 @@ function render(){
     if(window.FX) FX.switchPanel(b, renderPanel); else renderPanel();
   });
   renderPanel();
-  const team=C.team||[];
-  $("team").hidden=!team.length;
-  $("teamTitle").textContent=t.teamTitle;
-  $("teamList").innerHTML=team.map(m=>`<div class="doc"><div class="av">${I.user}</div><div><b>${esc(L(m,"ar","en"))}</b><span>${esc(L(m,"roleAr","roleEn"))}</span></div></div>`).join("");
-  $("visitTitle").textContent=t.visitTitle;
+  const d=(C.team||[])[0];
+  $("teamEye").textContent=t.teamEye; $("teamTitle").textContent=t.teamTitle;
+  const di=$("docImg"); if(!di.src) di.src=M.doctor||""; di.alt=d?L(d,"ar","en"):"";
+  $("docCard").innerHTML=d?`<h3>${esc(L(d,"ar","en"))}</h3><span class="role">${esc(L(d,"roleAr","roleEn"))}</span><p>${t.docP}</p><a class="btn" href="${waLink(t.bookMsg+" "+t.docBtn)}" target="_blank" rel="noopener">${I.wa}${t.docBtn}</a>`:"";
+  $("vidEye").textContent=t.vidEye; $("vidTitle").textContent=t.vidTitle; $("vidSub").textContent=t.vidSub;
+  $("vids").innerHTML=(C.videos||[]).map(v=>`<div class="vid" data-id="${esc(v.id)}"><div class="ph"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"></div><span class="tagv">${esc(L(v,"tagAr","tagEn"))}</span><button type="button" aria-label="${esc(L(v,"ar","en"))}"><span class="play"><span class="pulse"></span>${I.play}</span></button><div class="cap"><b>${esc(L(v,"ar","en"))}</b></div></div>`).join("");
+  $("vids").querySelectorAll(".vid button").forEach(b=>b.onclick=()=>{
+    const box=b.closest(".vid"), id=box.dataset.id;
+    const f=document.createElement("iframe");
+    f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+    f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true; f.title=b.getAttribute("aria-label");
+    box.appendChild(f);
+  });
+  $("visitEye").textContent=t.visitEye; $("visitTitle").textContent=t.visitTitle;
   $("vcard").innerHTML=`<div class="vrow">${I.clock}<div><span>${t.hours}</span><b>${esc(L(C.hours,"ar","en"))}</b></div></div>
     <div class="vrow">${I.pin}<div><span>${t.place}</span><b>${esc(L(C.info,"ar","en"))}</b><br><a href="${esc(C.mapsUrl)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600">${t.map}</a></div></div>
     <div class="vrow">${I.call}<div><span>${t.phone}</span><b><a href="tel:${tel}" dir="ltr">${esc(C.phone)}</a></b></div></div>
     <div class="vrow">${I.ig}<div><span>${t.ig}</span><b><a href="${esc(C.instagram)}" target="_blank" rel="noopener" dir="ltr">@uniquedentalksa</a></b></div></div>`;
-  $("vcta").innerHTML=`<h3>${t.ctaT}</h3><p>${t.ctaP}</p><a class="btn btn-wa" href="${waLink(t.bookMsg)}" target="_blank" rel="noopener">${I.wa}${t.book}</a><a class="btn btn-ghost" href="tel:${tel}">${I.call}${t.call}</a>`;
+  $("vcta").innerHTML=`${I.deco}<h3>${t.ctaT}</h3><p>${t.ctaP}</p><a class="btn btn-wa" href="${waLink(t.bookMsg)}" target="_blank" rel="noopener">${I.wa}${t.book}</a><a class="btn btn-ghost" href="tel:${tel}">${I.call}${t.call}</a>`;
   $("foot").innerHTML=`<p>${t.foot1}</p><p>${t.foot2}<strong>${esc(C.credit)}</strong></p>`;
   $("dock").innerHTML=`<a class="d-wa" href="${waLink(t.bookMsg)}" target="_blank" rel="noopener">${I.wa}${t.bookShort}</a><a class="d-call" href="tel:${tel}">${I.call}${t.call}</a>`;
+  document.querySelectorAll(".ph img").forEach(imgFail);
 }
 $("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("uc-lang",lang)}catch(e){}render();if(window.FX)FX.langSwap();};
 render();
 </script>
 <script>
-/* Motion: soft, clinical, "fresh smile" feel in the brand's magenta.
-   Content is always visible without JS/GSAP; everything uses gsap.from. */
+/* Motion: soft, clinical, premium. Content stays visible if GSAP fails (only gsap.from / scroll-set states). */
 (function(){
   if(!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
-  const ease = "power3.out";
-
+  const ease = "power3.out", expo = "expo.out";
+  const reveal = (el, trig) => gsap.from(el, {clipPath:"inset(14% 14% 14% 14% round 26px)", duration:1.25, ease:expo,
+      scrollTrigger:{trigger:trig||el, start:"top 85%", once:true}});
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    /* hero intro */
     const line = document.getElementById("toothLine");
     const len = line.getTotalLength();
-    gsap.set(line, {strokeDasharray: len, strokeDashoffset: len});
+    gsap.set(line, {strokeDasharray:len, strokeDashoffset:len});
     const tl = gsap.timeline({defaults:{ease}});
     tl.from(".nav", {y:-30, opacity:0, duration:.6})
-      .from("#ring1,#ring2", {scale:.4, opacity:0, transformOrigin:"50% 50%", duration:1, stagger:.12}, "<.1")
-      .to(line, {strokeDashoffset:0, duration:1.3, ease:"power2.inOut"}, "<.2")
-      .from("#toothFill", {opacity:0, duration:.6}, "-=.45")
-      .to(line, {opacity:0, duration:.4}, "<.2")
-      .from("#shine", {opacity:0, x:-14, duration:.6}, "<")
-      .from("#spark1,#spark2,#spark3", {scale:0, rotate:-90, transformOrigin:"50% 50%", duration:.6, stagger:.1, ease:"back.out(2.4)"}, "<")
-      .from("#heroText .since", {y:16, opacity:0, duration:.5}, .35)
-      .from("#heroText h1", {y:34, opacity:0, duration:.8}, "<.1")
+      .from("#archPh", {clipPath:"inset(100% 0% 0% 0% round 999px 999px 26px 26px)", duration:1.4, ease:expo}, .15)
+      .from("#archImg", {scale:1.7, duration:2.2, ease:expo}, "<")
+      .from(".arch-ring", {scale:.85, opacity:0, duration:1.2}, "<.3")
+      .from("#heroText .since", {y:16, opacity:0, duration:.5}, .3)
+      .from("#heroText h1", {y:40, opacity:0, duration:.9}, "<.08")
       .from("#heroText .depts li", {y:14, opacity:0, scale:.9, duration:.45, stagger:.08, ease:"back.out(1.8)"}, "<.35")
       .from("#heroText .lead", {y:16, opacity:0, duration:.6}, "<.15")
       .from("#heroText .cta .btn", {y:16, opacity:0, duration:.5, stagger:.1}, "<.15")
+      .from(".badge", {scale:0, rotate:-40, duration:.8, ease:"back.out(1.7)"}, .9)
+      .to(line, {strokeDashoffset:0, duration:1.1, ease:"power2.inOut"}, "<.1")
+      .from("#toothFill", {opacity:0, duration:.5}, "-=.35")
+      .from("#shine", {opacity:0, x:-14, duration:.5}, "<")
+      .from("#spark1,#spark3", {scale:0, rotate:-90, transformOrigin:"50% 50%", duration:.55, stagger:.1, ease:"back.out(2.4)"}, "<")
+      .from(".chip-float", {x:30, opacity:0, duration:.7}, "<")
       .from(".fact", {y:40, opacity:0, duration:.7, stagger:.1}, "<.1")
-      .from(".dock", {yPercent:110, duration:.6}, "<.3");
+      .from(".dock", {yPercent:110, duration:.6}, "<.2");
 
-    /* idle loops: the tooth breathes, sparkles twinkle */
-    gsap.to("#toothG", {y:-7, duration:2.6, ease:"sine.inOut", yoyo:true, repeat:-1, transformOrigin:"50% 50%"});
-    gsap.to("#ring2", {scale:1.06, duration:3, ease:"sine.inOut", yoyo:true, repeat:-1, transformOrigin:"50% 50%"});
-    gsap.to("#spark1", {rotate:90, scale:.75, duration:1.8, ease:"sine.inOut", yoyo:true, repeat:-1, transformOrigin:"50% 50%", delay:2});
-    gsap.to("#spark2", {scale:.55, opacity:.35, duration:1.4, ease:"sine.inOut", yoyo:true, repeat:-1, transformOrigin:"50% 50%", delay:2.4});
-    gsap.to("#spark3", {opacity:.2, duration:1.1, ease:"sine.inOut", yoyo:true, repeat:-1, delay:2.2});
+    gsap.to("#toothG", {y:-6, duration:2.4, ease:"sine.inOut", yoyo:true, repeat:-1, delay:2.4});
+    gsap.to("#spark1", {rotate:90, scale:.7, duration:1.8, ease:"sine.inOut", yoyo:true, repeat:-1, transformOrigin:"50% 50%", delay:2.6});
+    gsap.to("#spark3", {opacity:.2, duration:1.1, ease:"sine.inOut", yoyo:true, repeat:-1, delay:2.6});
+    gsap.to(".chip-float", {y:-8, duration:3, ease:"sine.inOut", yoyo:true, repeat:-1, delay:2.4});
+    gsap.to("#archImg", {yPercent:8, ease:"none", scrollTrigger:{trigger:".hero", start:"top top", end:"bottom top", scrub:true}});
 
-    /* hero parallax on scroll */
-    gsap.to(".hero-art", {yPercent:18, ease:"none", scrollTrigger:{trigger:".hero", start:"top top", end:"bottom top", scrub:true}});
-
-    /* section reveals */
     gsap.utils.toArray("section.block").forEach(sec => {
-      const h = sec.querySelector("h2"), sub = sec.querySelector(".sub");
-      gsap.from([h, sub].filter(Boolean), {y:28, opacity:0, duration:.7, stagger:.08, ease,
+      gsap.from(sec.querySelectorAll(".eyebrow, h2, .sub"), {y:28, opacity:0, duration:.75, stagger:.08, ease,
         scrollTrigger:{trigger:sec, start:"top 82%", once:true}});
     });
-    gsap.from(".tab", {y:24, opacity:0, duration:.6, stagger:.08, ease,
-      scrollTrigger:{trigger:"#tabs", start:"top 85%", once:true}});
+    gsap.from(".tab", {y:24, opacity:0, duration:.6, stagger:.08, ease, scrollTrigger:{trigger:"#tabs", start:"top 88%", once:true}});
+    reveal("#panelPh");
+    gsap.fromTo("#panelImg", {scale:1.25}, {scale:1.04, duration:2.4, ease:expo, scrollTrigger:{trigger:"#panelPh", start:"top 85%", once:true}});
     gsap.set(".svc", {y:22, opacity:0});
-    ScrollTrigger.batch(".svc", {start:"top 92%", once:true,
-      onEnter: els => gsap.to(els, {y:0, opacity:1, duration:.55, stagger:.05, ease, overwrite:true})});
-    gsap.from(".doc", {x:40, opacity:0, duration:.7, ease, scrollTrigger:{trigger:"#team", start:"top 80%", once:true}});
-    gsap.from(".doc .av", {scale:0, rotate:-30, duration:.7, ease:"back.out(2)", scrollTrigger:{trigger:"#team", start:"top 80%", once:true}});
-    gsap.from(".vrow", {y:18, opacity:0, duration:.5, stagger:.08, ease, scrollTrigger:{trigger:"#visit", start:"top 78%", once:true}});
-    gsap.from(".vcta", {scale:.94, opacity:0, duration:.8, ease, scrollTrigger:{trigger:"#visit", start:"top 78%", once:true}});
-
-    /* the WhatsApp buttons breathe once in a while */
+    ScrollTrigger.batch(".svc", {start:"top 94%", once:true, onEnter: els => gsap.to(els, {y:0, opacity:1, duration:.55, stagger:.05, ease, overwrite:true})});
+    reveal("#docPh");
+    gsap.fromTo("#docImg", {scale:1.25}, {scale:1, duration:2.2, ease:expo, scrollTrigger:{trigger:"#docPh", start:"top 85%", once:true}});
+    gsap.from("#docCard > *", {x:-30, opacity:0, duration:.7, stagger:.08, ease, scrollTrigger:{trigger:"#docCard", start:"top 85%", once:true}});
+    gsap.from(".vid", {y:60, opacity:0, duration:.9, stagger:.12, ease:expo, scrollTrigger:{trigger:"#vids", start:"top 88%", once:true}});
+    gsap.to(".play .pulse", {scale:1.35, opacity:0, duration:1.6, ease:"sine.out", repeat:-1, stagger:.4});
+    gsap.utils.toArray(".vid .ph img").forEach(img => gsap.to(img, {yPercent:-6, ease:"none", scrollTrigger:{trigger:img.closest(".vid"), start:"top bottom", end:"bottom top", scrub:true}}));
+    gsap.from(".vrow", {y:18, opacity:0, duration:.5, stagger:.08, ease, scrollTrigger:{trigger:"#visit", start:"top 80%", once:true}});
+    gsap.from(".vcta", {scale:.94, opacity:0, duration:.9, ease, scrollTrigger:{trigger:"#visit", start:"top 80%", once:true}});
+    gsap.to(".vcta .deco", {rotate:12, y:-10, duration:4, ease:"sine.inOut", yoyo:true, repeat:-1});
     gsap.to(".dock .d-wa", {scale:1.04, duration:.5, ease:"sine.inOut", yoyo:true, repeat:-1, repeatDelay:3.5, delay:3});
 
     window.FX = {
       switchPanel(tab, done){
-        const icon = tab.querySelector("svg");
-        gsap.fromTo(icon, {rotate:-14, scale:.8}, {rotate:0, scale:1, duration:.5, ease:"back.out(3)"});
-        gsap.to(["#svcs .svc", "#panelSub"], {y:-10, opacity:0, duration:.18, stagger:.015, ease:"power2.in", onComplete(){
+        gsap.fromTo(tab.querySelector("svg"), {rotate:-14, scale:.8}, {rotate:0, scale:1, duration:.5, ease:"back.out(3)"});
+        gsap.to("#svcs .svc", {y:-10, opacity:0, duration:.18, stagger:.015, ease:"power2.in"});
+        gsap.to("#panelPh", {clipPath:"inset(0% 0% 100% 0% round 26px)", duration:.35, ease:"power2.in", onComplete(){
           done();
-          gsap.from("#panelSub", {y:10, opacity:0, duration:.35, ease});
+          gsap.fromTo("#panelPh", {clipPath:"inset(100% 0% 0% 0% round 26px)"}, {clipPath:"inset(0% 0% 0% 0% round 26px)", duration:.8, ease:expo});
+          gsap.fromTo("#panelImg", {scale:1.3}, {scale:1.04, duration:1.6, ease:expo});
+          gsap.from("#panelCap", {y:16, opacity:0, duration:.5, delay:.25, ease});
           gsap.from("#svcs .svc", {y:18, opacity:0, scale:.97, duration:.45, stagger:.045, ease});
           ScrollTrigger.refresh();
         }});
       },
-      langSwap(){
-        gsap.from(["#heroText > *", ".fact", "#svcs .svc"], {opacity:0, y:8, duration:.35, stagger:.02, ease});
-      }
+      langSwap(){ gsap.from(["#heroText > *", ".fact", "#svcs .svc"], {opacity:0, y:8, duration:.35, stagger:.02, ease}); }
     };
     return () => { window.FX = null; };
   });
