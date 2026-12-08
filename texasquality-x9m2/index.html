@@ -516,7 +516,7 @@ $$("img").forEach(im=>im.addEventListener("error",()=>{im.style.opacity=0}));
 
   /* 2. hero */
   const h=gsap.timeline({delay:2.2,defaults:{ease}});
-  h.from(".nav",{y:-40,opacity:0,duration:.8})
+  h.from(".nav-in",{y:-40,opacity:0,duration:.8})
    .from("#heroTitle .line > span",{yPercent:110,duration:1.1,stagger:.12,ease:expo},"<.05")
    .from(".hero .badge",{y:18,opacity:0,stagger:.07,duration:.6},"<.1")
    .from(".hero .lead",{y:22,opacity:0,duration:.8},"<.25")
