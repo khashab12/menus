@@ -15,7 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("show-intro");setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove("show-intro")},2500);</script>
+<script>(function(){var seen=false;try{seen=sessionStorage.getItem("tq-intro")}catch(e){}
+if(!seen&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("show-intro");try{sessionStorage.setItem("tq-intro","1")}catch(e){}}
+/* failsafe: never let the intro cover the page */
+setTimeout(function(){document.documentElement.classList.remove("show-intro")},3600);})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HVACBusiness","name":"Texas Quality AC and Heating","telephone":"+1-832-833-5874","email":"texasqualityac@gmail.com",
 "address":{"@type":"PostalAddress","streetAddress":"501 Rayford Rd","addressLocality":"Spring","addressRegion":"TX","postalCode":"77386","addressCountry":"US"},
@@ -576,16 +579,18 @@ $$("img").forEach(im=>im.addEventListener("error",()=>{im.style.opacity=0}));
   const ease="power3.out", expo="expo.out";
 
   /* 1. intro: Texas heat 98° cools to 72° */
+  const hasIntro=document.documentElement.classList.contains("show-intro");
   const n={v:98};
-  const intro=gsap.timeline({defaults:{ease:"power2.inOut"}});
-  intro.to(n,{v:72,duration:1.5,onUpdate(){ $("#introNum").textContent=Math.round(n.v); }},.2)
-       .to(".intro",{backgroundColor:"#1f5aa8",duration:1.5},.2)
-       .call(()=>{$("#introLbl").textContent="Comfort restored";},null,1.3)
-       .to(".intro",{clipPath:"inset(0 0 100% 0)",duration:.9,ease:"expo.inOut"},2.0)
-       .set(".intro",{display:"none"});
+  const intro=gsap.timeline({defaults:{ease:"power2.inOut"},paused:!hasIntro});
+  intro.to(n,{v:72,duration:1.2,onUpdate(){ $("#introNum").textContent=Math.round(n.v); }},.1)
+       .to(".intro",{backgroundColor:"#1f5aa8",duration:1.2},.1)
+       .call(()=>{$("#introLbl").textContent="Comfort restored";},null,1.0)
+       .to(".intro",{clipPath:"inset(0 0 100% 0)",duration:.8,ease:"expo.inOut"},1.5)
+       .call(()=>document.documentElement.classList.remove("show-intro"));
+  addEventListener("pointerdown",()=>{ if(intro.progress()<1) intro.progress(1); },{once:true});
 
   /* 2. hero */
-  const h=gsap.timeline({delay:2.2,defaults:{ease}});
+  const h=gsap.timeline({delay:hasIntro?1.6:.1,defaults:{ease}});
   h.from(".nav-in",{y:-40,opacity:0,duration:.8})
    .from("#heroTitle .line > span",{yPercent:110,duration:1.1,stagger:.12,ease:expo},"<.05")
    .from(".hero .badge",{y:18,opacity:0,stagger:.07,duration:.6},"<.1")
@@ -681,55 +686,8 @@ $$("img").forEach(im=>im.addEventListener("error",()=>{im.style.opacity=0}));
     addEventListener("mousemove",e=>{gx(e.clientX);gy(e.clientY);});
   }
   
-/* ===== mobile-first polish ===== */
-@media (max-width:900px){
-  .sec{padding:4.5rem 0}
-  .sec-head{margin-bottom:1.8rem;gap:1rem}
-  .sec-head h2{font-size:clamp(2.1rem,9vw,2.8rem)}
-  .hero{padding:8.2rem 0 3.5rem}
-  .hero h1{font-size:clamp(2.9rem,13vw,4rem)}
-  .hero p.lead{font-size:1rem;margin:1.1rem 0 1.6rem}
-  .cta-row .btn{flex:1 1 100%;justify-content:center}
-  .badges{gap:.4rem}.badge{font-size:.66rem;padding:.38rem .7rem}
-  .van{aspect-ratio:4/3}
-  .van .tag{display:none}
-  .lic{left:.8rem;bottom:.8rem;padding:.55rem .8rem;font-size:.7rem}
-  .lic b{font-size:.92rem}
-  .nav .call{display:inline-flex!important;margin-left:auto;padding:.7rem;border-radius:50%}
-  .nav .call .t{display:none}
-  .season-card{padding:1.6rem;gap:1rem}
-  .season-card h3{font-size:1.45rem}
-  .season-card .btn{margin-left:0;width:100%;justify-content:center}
-  .svc-grid{grid-template-columns:1fr 1fr;gap:.6rem}
-  .svc{min-height:150px;padding:1.1rem;border-radius:18px}
-  .svc .ic{width:40px;height:40px;border-radius:12px}.svc .ic svg{width:22px;height:22px}
-  .svc h3{font-size:1.06rem;margin-top:1rem;line-height:1.15}
-  .svc .n{top:.9rem;right:1rem}
-  .svc.wide{grid-column:span 2;min-height:auto}
-  .svc.wide h3{font-size:1.3rem}
-  .work .sec-head{padding-top:4.5rem}
-  .rail-wrap{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4.5rem;scrollbar-width:none}
-  .rail-wrap::-webkit-scrollbar{display:none}
-  .shot{width:78vw;scroll-snap-align:center}
-  .shot:nth-child(even){margin-top:0}
-  .rail-end{scroll-snap-align:center}
-  .syms{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:0 1.25rem .3rem;scrollbar-width:none}
-  .syms::-webkit-scrollbar{display:none}
-  .sym{flex:0 0 auto;width:auto;white-space:nowrap;border-radius:999px;padding:.7rem 1rem;font-size:.9rem;scroll-snap-align:start}
-  .sym .arr{display:none}
-  .answer{padding:1.5rem;min-height:0}
-  .answer h3{font-size:1.55rem}
-  .answer .cta-row .btn{flex:1 1 auto}
-  .panel{padding:1.8rem}.panel h3{font-size:1.75rem}
-  .panel .btn{width:100%;justify-content:center}
-  form.q{padding:1.3rem}
-  form.q .send .btn{flex:1 1 100%;justify-content:center}
-  .foot{padding-bottom:8rem}
-}
-@media (max-width:380px){.svc-grid{grid-template-columns:1fr}.svc.wide{grid-column:auto}}
-
 /* mobile dock */
-  gsap.from(".dock",{y:120,duration:.8,delay:2.8,ease:expo});
+  gsap.from(".dock",{y:120,duration:.8,delay:hasIntro?2.2:.6,ease:expo});
   addEventListener("load",()=>ScrollTrigger.refresh());
 })();
 </script>
