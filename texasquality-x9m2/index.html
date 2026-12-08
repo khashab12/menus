@@ -33,6 +33,7 @@
 html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -70,7 +71,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-hei
 .nav.solid .nav-links a{color:var(--ink)}
 .nav-links a:hover{opacity:1}
 .nav .call{padding:.65rem 1.1rem;font-size:.88rem}
-@media (max-width:900px){.nav-links,.nav .call{display:none}.logo-chip img{height:36px}}
+@media (max-width:900px){.nav-links{display:none}.logo-chip img{height:36px}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;color:#fff;background:radial-gradient(120% 90% at 85% 10%,#1d4f92 0%,var(--navy-2) 40%,var(--navy) 75%);overflow:hidden;display:flex;align-items:center;padding:7.5rem 0 4rem}
@@ -189,19 +190,36 @@ section{position:relative}
 
 /* reviews */
 .reviews{background:var(--paper)}
-.rv-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1rem}
-.rv{position:relative;background:var(--cream);border-radius:var(--r);padding:2rem;display:flex;flex-direction:column;gap:1.2rem}
-.rv.big{background:var(--navy);color:#fff;grid-row:span 2}
+.rating{display:inline-flex;align-items:center;gap:.7rem;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-weight:700}
+.rating .stars{display:flex;gap:2px;color:#f2b33d}.rating .stars svg{width:16px;height:16px}
+.rv-track{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:1rem}
+.rv{position:relative;background:var(--cream);border-radius:var(--r);padding:1.8rem;display:flex;flex-direction:column;gap:1rem;overflow:hidden}
+.rv.feat{grid-row:span 2;background:var(--navy);color:#fff;padding:2.4rem}
 .rv .stars{display:flex;gap:3px;color:#f2b33d}
-.rv .stars svg{width:18px;height:18px}
-.rv blockquote{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.45}
-.rv.big blockquote{font-size:1.55rem}
-.rv footer{margin-top:auto;display:flex;align-items:center;gap:.7rem;font-weight:700}
-.rv footer i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--blue);font-style:normal;font-weight:800}
-.rv.big footer i{background:rgba(255,255,255,.12);color:#fff}
-.rv .q{position:absolute;top:1rem;right:1.4rem;font-family:var(--serif);font-size:5rem;line-height:1;opacity:.12}
-@media (max-width:900px){.rv-grid{grid-template-columns:1fr}.rv.big{grid-row:auto}}
-
+.rv .stars svg{width:17px;height:17px}
+.rv .pull{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.05;letter-spacing:-.02em;margin:0}
+.rv .pull mark{background-image:linear-gradient(transparent 70%,rgba(214,72,95,.55) 70%);background-repeat:no-repeat;background-size:100% 100%;background-color:transparent;color:inherit;padding:0 .1em}
+.rv blockquote{margin:0;font-size:1rem;line-height:1.65;color:var(--muted)}
+.rv.feat blockquote{color:#b8c7dc}
+.rv footer{margin-top:auto;display:flex;align-items:center;gap:.75rem;font-weight:700}
+.rv footer i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--blue);font-style:normal;font-weight:800;font-size:.85rem}
+.rv.feat footer i{background:var(--red);color:#fff}
+.rv footer small{display:block;font-weight:600;color:var(--muted);font-size:.75rem}
+.rv.feat footer small{color:#8ea6c6}
+.rv .q{position:absolute;top:.4rem;right:1.2rem;font-family:var(--serif);font-size:6rem;line-height:1;opacity:.1}
+.rv-dots{display:none;justify-content:center;gap:.4rem;margin-top:1rem}
+.rv-dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
+.rv-dots i.on{width:24px;background:var(--red)}
+.rv-cta{margin-top:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--ice);border-radius:var(--r);padding:1.5rem 1.8rem}
+.rv-cta h3{font-size:1.5rem}.rv-cta p{margin:.3rem 0 0;color:var(--muted)}
+@media (max-width:900px){
+  .rv-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -1.25rem;padding:0 1.25rem .4rem;scrollbar-width:none}
+  .rv-track::-webkit-scrollbar{display:none}
+  .rv{flex:0 0 86%;scroll-snap-align:center;padding:1.5rem;min-height:340px}
+  .rv.feat{padding:1.6rem}
+  .rv-dots{display:flex}
+  .rv-cta{padding:1.3rem}.rv-cta .btn{width:100%;justify-content:center}
+}
 /* financing + promise */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .panel{border-radius:var(--r);padding:2.4rem;position:relative;overflow:hidden}
@@ -240,6 +258,54 @@ form.q .note{font-size:.8rem;color:var(--muted);margin:0}
 .foot .meta{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;margin-top:2.4rem;font-size:.85rem}
 .foot .meta b{color:#fff}
 
+
+/* ===== mobile-first polish ===== */
+@media (max-width:900px){
+  .sec{padding:4.5rem 0}
+  .sec-head{margin-bottom:1.8rem;gap:1rem}
+  .sec-head h2{font-size:clamp(2.1rem,9vw,2.8rem)}
+  .hero{padding:8.2rem 0 3.5rem}
+  .hero h1{font-size:clamp(2.9rem,13vw,4rem)}
+  .hero p.lead{font-size:1rem;margin:1.1rem 0 1.6rem}
+  .cta-row .btn{flex:1 1 100%;justify-content:center}
+  .badges{gap:.4rem}.badge{font-size:.66rem;padding:.38rem .7rem}
+  .van{aspect-ratio:4/3}
+  .van .tag{display:none}
+  .lic{left:.8rem;bottom:.8rem;padding:.55rem .8rem;font-size:.7rem}
+  .lic b{font-size:.92rem}
+  .nav .call{display:inline-flex!important;margin-left:auto;padding:.7rem;border-radius:50%}
+  .nav .call .t{display:none}
+  .season-card{padding:1.6rem;gap:1rem}
+  .season-card h3{font-size:1.45rem}
+  .season-card .btn{margin-left:0;width:100%;justify-content:center}
+  .svc-grid{grid-template-columns:1fr 1fr;gap:.6rem}
+  .svc{min-height:150px;padding:1.1rem;border-radius:18px}
+  .svc .ic{width:40px;height:40px;border-radius:12px}.svc .ic svg{width:22px;height:22px}
+  .svc h3{font-size:1.06rem;margin-top:1rem;line-height:1.15}
+  .svc .n{top:.9rem;right:1rem}
+  .svc.wide{grid-column:span 2;min-height:auto}
+  .svc.wide h3{font-size:1.3rem}
+  .work .sec-head{padding-top:4.5rem}
+  .rail-wrap{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4.5rem;scrollbar-width:none}
+  .rail-wrap::-webkit-scrollbar{display:none}
+  .shot{width:78vw;scroll-snap-align:center}
+  .shot:nth-child(even){margin-top:0}
+  .rail-end{scroll-snap-align:center}
+  .syms{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:0 1.25rem .3rem;scrollbar-width:none}
+  .syms::-webkit-scrollbar{display:none}
+  .sym{flex:0 0 auto;width:auto;white-space:nowrap;border-radius:999px;padding:.7rem 1rem;font-size:.9rem;scroll-snap-align:start}
+  .sym .arr{display:none}
+  .answer{padding:1.5rem;min-height:0}
+  .answer h3{font-size:1.55rem}
+  .answer .cta-row .btn{flex:1 1 auto}
+  .panel{padding:1.8rem}.panel h3{font-size:1.75rem}
+  .panel .btn{width:100%;justify-content:center}
+  form.q{padding:1.3rem}
+  form.q .send .btn{flex:1 1 100%;justify-content:center}
+  .foot{padding-bottom:8rem}
+}
+@media (max-width:380px){.svc-grid{grid-template-columns:1fr}.svc.wide{grid-column:auto}}
+
 /* mobile dock */
 .dock{position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom,0px));z-index:55;display:none;grid-template-columns:1fr 1fr;gap:.5rem;padding:.45rem;border-radius:20px;background:rgba(11,29,54,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
 .dock a{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem;border-radius:14px;text-decoration:none;font:800 .95rem var(--sans);color:#fff}
@@ -263,7 +329,7 @@ form.q .note{font-size:.8rem;color:var(--muted);margin:0}
   <div class="nav-in">
     <a class="logo-chip" href="#top" aria-label="Texas Quality AC and Heating, home"><img src="https://www.texasqualityacandheating.com/images/logo.png" alt="Texas Quality A/C &amp; Heating"></a>
     <div class="nav-links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#fix">Quick fixes</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></div>
-    <a class="btn btn-red call magnetic" href="tel:+18328335874"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>832-833-5874<i class="shine"></i></a>
+    <a class="btn btn-red call magnetic" href="tel:+18328335874" aria-label="Call 832-833-5874"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="t">832-833-5874</span><i class="shine"></i></a>
   </div>
 </nav>
 
@@ -364,14 +430,15 @@ form.q .note{font-size:.8rem;color:var(--muted);margin:0}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Reviews</span><h2 style="margin-top:.9rem">Neighbors say it best.</h2></div>
-      <p>From customers on our testimonials page.</p>
+      <div class="rating"><span class="stars" aria-hidden="true"></span>5.0 · from our customers</div>
     </div>
-    <div class="rv-grid">
-      <article class="rv big"><span class="q">“</span><div class="stars" aria-label="5 stars"></div><blockquote>Les, with Texas Quality AC came out and diagnosed my system at my home. He discovered that the system was undersized which created my high utility bills. Les recommended upgrading to a higher rated unit. His team installed the proper sized unit, and I have nothing but success with product. My utility bills have been cut in half!!</blockquote><footer><i>HH</i>Heidi Hill</footer></article>
-      <article class="rv"><span class="q">“</span><div class="stars" aria-label="5 stars"></div><blockquote>It’s been over a year already since the systems have been running and not one break down. Every time my dad had a question Les the owner called him himself.</blockquote><footer><i>RG</i>Roland Grohs</footer></article>
-      <article class="rv"><span class="q">“</span><div class="stars" aria-label="5 stars"></div><blockquote>Les and his crew did an outstanding job on the installation of our new system... his crew was very respectful of our home.</blockquote><footer><i>JG</i>Jenny Grohs</footer></article>
-      <article class="rv" style="grid-column:span 2;background:var(--ice)"><div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div><h3 style="font-size:1.6rem">Had us out recently?</h3><p style="margin:.3rem 0 0;color:var(--muted)">Your review helps your neighbors find an honest HVAC company.</p></div><a class="btn btn-ink magnetic" href="mailto:texasqualityac@gmail.com?subject=My%20review">Leave a review<i class="shine"></i></a></div></article>
+    <div class="rv-track" id="rvTrack">
+      <article class="rv feat"><span class="q">“</span><div class="stars" aria-label="5 stars"></div><p class="pull">“My utility bills have been <mark>cut in half!!</mark>”</p><blockquote>Les, with Texas Quality AC came out and diagnosed my system at my home. He discovered that the system was undersized which created my high utility bills. Les recommended upgrading to a higher rated unit. His team installed the proper sized unit, and I have nothing but success with product.</blockquote><footer><i>HH</i><span>Heidi Hill<small>Customer review</small></span></footer></article>
+      <article class="rv"><span class="q">“</span><div class="stars" aria-label="5 stars"></div><p class="pull" style="font-size:1.55rem">“Not one break down.”</p><blockquote>It’s been over a year already since the systems have been running and not one break down. Every time my dad had a question Les the owner called him himself.</blockquote><footer><i>RG</i><span>Roland Grohs<small>Two systems installed</small></span></footer></article>
+      <article class="rv"><span class="q">“</span><div class="stars" aria-label="5 stars"></div><p class="pull" style="font-size:1.55rem">“Very respectful of our home.”</p><blockquote>Les and his crew did an outstanding job on the installation of our new system we couldn’t be more happier with what he did and his crew was very respectful of our home.</blockquote><footer><i>JG</i><span>Jenny Grohs<small>New system install</small></span></footer></article>
     </div>
+    <div class="rv-dots" id="rvDots"><i class="on"></i><i></i><i></i></div>
+    <div class="rv-cta"><div><h3>Had us out recently?</h3><p>Your review helps your neighbors find an honest HVAC company.</p></div><a class="btn btn-ink magnetic" href="mailto:texasqualityac@gmail.com?subject=My%20review">Leave a review<i class="shine"></i></a></div>
   </div>
 </section>
 
@@ -435,6 +502,9 @@ $("#track").innerHTML=[...brands,...brands,...brands,...brands].map(b=>`<span>${
 /* stars */
 const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>';
 $$(".stars").forEach(s=>s.innerHTML=STAR.repeat(5));
+/* review dots */
+const rt=$("#rvTrack"), rd=[...document.querySelectorAll("#rvDots i")];
+rt.addEventListener("scroll",()=>{const cards=[...rt.children]; let best=0,bd=1e9; cards.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-rt.scrollLeft-20); if(dd<bd){bd=dd;best=i;}}); rd.forEach((x,i)=>x.classList.toggle("on",i===best));},{passive:true});
 /* troubleshooter */
 const I={
   snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5"/></svg>',
@@ -568,8 +638,6 @@ $$("img").forEach(im=>im.addEventListener("error",()=>{im.style.opacity=0}));
     return ()=>gsap.set(rail,{x:0});
   });
   mm.add("(max-width: 900px)",()=>{
-    const rw=$(".rail-wrap"); rw.style.overflowX="auto"; rw.style.scrollSnapType="x mandatory";
-    $$(".shot,.rail-end").forEach(s=>s.style.scrollSnapAlign="center");
     gsap.from(".shot",{y:40,opacity:0,stagger:.08,duration:.8,ease:expo,scrollTrigger:{trigger:".rail",start:"top 85%",once:true}});
   });
 
@@ -583,7 +651,9 @@ $$("img").forEach(im=>im.addEventListener("error",()=>{im.style.opacity=0}));
   }};
 
   /* 8. reviews */
-  gsap.from(".rv",{y:60,opacity:0,rotate:()=>gsap.utils.random(-2,2),duration:1,stagger:.1,ease:expo,scrollTrigger:{trigger:".rv-grid",start:"top 80%",once:true}});
+  gsap.from(".rv",{y:60,opacity:0,duration:1,stagger:.1,ease:expo,scrollTrigger:{trigger:"#rvTrack",start:"top 85%",once:true}});
+  gsap.from(".rv .pull mark",{backgroundSize:"0% 100%",duration:1.2,ease:"power2.inOut",scrollTrigger:{trigger:".rv.feat",start:"top 70%",once:true}});
+  gsap.from(".rv-cta",{y:30,opacity:0,duration:.8,ease:expo,scrollTrigger:{trigger:".rv-cta",start:"top 90%",once:true}});
   $$(".rv .stars").forEach(s=>gsap.from(s.children,{scale:0,rotate:-90,duration:.5,stagger:.06,ease:"back.out(3)",scrollTrigger:{trigger:s,start:"top 90%",once:true}}));
 
   /* 9. panels, quote, footer word */
@@ -610,7 +680,55 @@ $$("img").forEach(im=>im.addEventListener("error",()=>{im.style.opacity=0}));
     const gx=gsap.quickTo(g,"x",{duration:.8,ease:"power3"}), gy=gsap.quickTo(g,"y",{duration:.8,ease:"power3"});
     addEventListener("mousemove",e=>{gx(e.clientX);gy(e.clientY);});
   }
-  /* mobile dock */
+  
+/* ===== mobile-first polish ===== */
+@media (max-width:900px){
+  .sec{padding:4.5rem 0}
+  .sec-head{margin-bottom:1.8rem;gap:1rem}
+  .sec-head h2{font-size:clamp(2.1rem,9vw,2.8rem)}
+  .hero{padding:8.2rem 0 3.5rem}
+  .hero h1{font-size:clamp(2.9rem,13vw,4rem)}
+  .hero p.lead{font-size:1rem;margin:1.1rem 0 1.6rem}
+  .cta-row .btn{flex:1 1 100%;justify-content:center}
+  .badges{gap:.4rem}.badge{font-size:.66rem;padding:.38rem .7rem}
+  .van{aspect-ratio:4/3}
+  .van .tag{display:none}
+  .lic{left:.8rem;bottom:.8rem;padding:.55rem .8rem;font-size:.7rem}
+  .lic b{font-size:.92rem}
+  .nav .call{display:inline-flex!important;margin-left:auto;padding:.7rem;border-radius:50%}
+  .nav .call .t{display:none}
+  .season-card{padding:1.6rem;gap:1rem}
+  .season-card h3{font-size:1.45rem}
+  .season-card .btn{margin-left:0;width:100%;justify-content:center}
+  .svc-grid{grid-template-columns:1fr 1fr;gap:.6rem}
+  .svc{min-height:150px;padding:1.1rem;border-radius:18px}
+  .svc .ic{width:40px;height:40px;border-radius:12px}.svc .ic svg{width:22px;height:22px}
+  .svc h3{font-size:1.06rem;margin-top:1rem;line-height:1.15}
+  .svc .n{top:.9rem;right:1rem}
+  .svc.wide{grid-column:span 2;min-height:auto}
+  .svc.wide h3{font-size:1.3rem}
+  .work .sec-head{padding-top:4.5rem}
+  .rail-wrap{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4.5rem;scrollbar-width:none}
+  .rail-wrap::-webkit-scrollbar{display:none}
+  .shot{width:78vw;scroll-snap-align:center}
+  .shot:nth-child(even){margin-top:0}
+  .rail-end{scroll-snap-align:center}
+  .syms{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:0 1.25rem .3rem;scrollbar-width:none}
+  .syms::-webkit-scrollbar{display:none}
+  .sym{flex:0 0 auto;width:auto;white-space:nowrap;border-radius:999px;padding:.7rem 1rem;font-size:.9rem;scroll-snap-align:start}
+  .sym .arr{display:none}
+  .answer{padding:1.5rem;min-height:0}
+  .answer h3{font-size:1.55rem}
+  .answer .cta-row .btn{flex:1 1 auto}
+  .panel{padding:1.8rem}.panel h3{font-size:1.75rem}
+  .panel .btn{width:100%;justify-content:center}
+  form.q{padding:1.3rem}
+  form.q .send .btn{flex:1 1 100%;justify-content:center}
+  .foot{padding-bottom:8rem}
+}
+@media (max-width:380px){.svc-grid{grid-template-columns:1fr}.svc.wide{grid-column:auto}}
+
+/* mobile dock */
   gsap.from(".dock",{y:120,duration:.8,delay:2.8,ease:expo});
   addEventListener("load",()=>ScrollTrigger.refresh());
 })();
