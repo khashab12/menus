@@ -50,7 +50,7 @@
     '#wfx-petals{position:fixed;inset:0;pointer-events:none;z-index:5}' +
     'html.wfx-lock,html.wfx-lock body{overflow:hidden!important;height:100%}';
   try {
-    var h = document.querySelector('h1 span, h1');
+    var h = document.querySelector('h1 span') || document.querySelector('h1');
     if (h) document.documentElement.style.setProperty('--wfx-script', getComputedStyle(h).fontFamily);
   } catch (e) {}
   var st = document.createElement('style');
