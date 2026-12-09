@@ -24,20 +24,21 @@
   var SCRIPT = 'var(--font-script),"Parisienne",cursive';
   var SERIF = 'var(--font-serif),"Cormorant Garamond",serif';
   var css = [
-    '#wx{position:relative;height:420vh;z-index:2}',
+    '#wx{position:relative;height:420vh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:3;pointer-events:none}',
+    '#wx .wx-stage>*{pointer-events:auto}',
     '#wx .wx-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1400px;',
-    '  display:flex;align-items:center;justify-content:center;background:#dfe3cf}',
+    '  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(5svh,40px);padding-bottom:9svh;box-sizing:border-box;background:#dfe3cf}',
     '#wx .wx-bg{position:absolute;inset:-6%;background:url(' + ASSET + '/invitation/page.jpg) center top/cover no-repeat;',
     '  filter:saturate(.9);transform-origin:50% 40%}',
     '#wx .wx-veil{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,rgba(244,237,224,.0),rgba(223,227,207,.55) 70%,rgba(150,165,120,.55))}',
     '#wx .wx-fl{position:absolute;top:50%;width:min(46vw,300px);pointer-events:none;filter:drop-shadow(0 10px 18px rgba(31,42,31,.18))}',
     '#wx .wx-fl.l{left:-4%;transform:translateY(-58%)}',
     '#wx .wx-fl.r{right:-4%;transform:translateY(-42%)}',
-    '#wx .wx-title{position:absolute;top:7svh;left:0;right:0;text-align:center;color:' + INK + '}',
+    '#wx .wx-title{position:relative;z-index:2;text-align:center;color:' + INK + '}',
     '#wx .wx-kicker{font-family:' + SERIF + ';font-weight:600;font-size:12px;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:' + ROSE + '}',
-    '#wx .wx-names{font-family:' + SCRIPT + ';font-size:clamp(38px,11vw,64px);line-height:1;margin-top:.15em}',
+    '#wx .wx-names{font-family:' + SCRIPT + ';font-size:clamp(34px,min(11vw,9svh),64px);line-height:1;margin-top:.15em}',
     '#wx .wx-names span{display:inline-block}',
-    '#wx .wx-env{position:relative;width:min(82vw,380px);aspect-ratio:1.42;transform-style:preserve-3d;margin-top:6svh}',
+    '#wx .wx-env{position:relative;width:min(82vw,380px,62svh);aspect-ratio:1.42;transform-style:preserve-3d;flex:none}',
     '#wx .wx-back{position:absolute;inset:0;border-radius:3px;background:linear-gradient(180deg,#e9e0cd,#e2d8c2);',
     '  box-shadow:0 30px 60px -20px rgba(31,42,31,.45),0 2px 0 rgba(255,255,255,.4) inset}',
     '#wx .wx-card{position:absolute;left:6%;right:6%;top:6%;height:88%;border-radius:2px;background:' + PAPER + ';',
@@ -66,11 +67,10 @@
     '#wx .wx-seal b.r{clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,55% 60%,46% 35%)}',
     '#wx .wx-seal em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;',
     '  font-family:' + SCRIPT + ';font-size:30px;color:rgba(255,236,230,.82);text-shadow:0 -1px 0 rgba(0,0,0,.35);pointer-events:none}',
-    '#wx .wx-hint{position:absolute;bottom:max(5svh,26px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px;color:' + INK + '}',
+    '#wx .wx-hint{position:absolute;bottom:max(3svh,16px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px;color:' + INK + '}',
     '#wx .wx-hint span{font-family:' + SERIF + ';font-weight:600;font-size:12px;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase}',
-    '#wx .wx-hint i{display:block;width:1px;height:46px;background:linear-gradient(' + INK + ',transparent);transform-origin:top}',
+    '#wx .wx-hint i{display:block;width:1px;height:min(46px,6svh);background:linear-gradient(' + INK + ',transparent);transform-origin:top}',
     '#wx .wx-dove{position:absolute;width:min(22vw,120px);aspect-ratio:443/629;z-index:7;pointer-events:none}',
-    '#wx .wx-flash{position:absolute;inset:0;background:' + PAPER + ';opacity:0;pointer-events:none;z-index:9}',
     '#wx-petals{position:fixed;inset:0;pointer-events:none;z-index:5}',
     '.wx-music-nudge{animation:wxNudge 1.6s ease-in-out infinite}',
     '@keyframes wxNudge{0%,100%{box-shadow:0 0 0 0 rgba(127,81,85,.45)}50%{box-shadow:0 0 0 12px rgba(127,81,85,0)}}'
@@ -111,7 +111,6 @@
     '  <div class="Dove_dove__HwCzZ wx-dove d1" style="--flap:.9s;--nod:2s;--delay:0s">' + dove() + '</div>' +
     '  <div class="Dove_dove__HwCzZ wx-dove d2" style="--flap:1s;--nod:2.3s;--delay:-.4s">' + dove() + '</div>' +
     '  <div class="wx-hint"><span>Scroll to open</span><i></i></div>' +
-    '  <div class="wx-flash"></div>' +
     '</div>';
   host.insertBefore(wx, main || null);
   // keep the script/serif fonts available (they live on the next/font wrapper)
@@ -233,10 +232,12 @@
       .to(q('.wx-title'), { y: -60, opacity: 0, duration: 1.4 }, 4.4)
       .to(q('.wx-fl.l'), { x: '-8vw', scale: 1.25, duration: 3 }, 4.2)
       .to(q('.wx-fl.r'), { x: '8vw', scale: 1.25, duration: 3 }, 4.2)
-      // fade into the invitation
-      .to(q('.wx-flash'), { opacity: 1, duration: 1.4, ease: 'power1.in' }, 7.2)
-      .to(q('.wx-card'), { opacity: 0, scale: 1.8, duration: 1.2 }, 7.4)
-      .to(q('.wx-flash'), { opacity: 0, duration: .01 }, 10);
+      // card dissolves and the whole scene crossfades into the invitation,
+      // which is already sliding up underneath (#wx overlaps it by 100vh)
+      .to(q('.wx-card'), { scale: 2.1, opacity: 0, filter: 'blur(6px)', duration: 2, ease: 'power2.in' }, 7)
+      .to(q('.wx-fl.l'), { x: '-40vw', opacity: 0, duration: 2 }, 7.2)
+      .to(q('.wx-fl.r'), { x: '40vw', opacity: 0, duration: 2 }, 7.2)
+      .to(q('.wx-stage'), { autoAlpha: 0, duration: 2.2, ease: 'power1.inOut' }, 7.8);
     tl.call(tryMusic, null, 1.2);
     tl.call(function () {
       if (audio && audio.paused && musicBtn) musicBtn.classList.add('wx-music-nudge');
@@ -262,13 +263,13 @@
 
     // monogram draws in
     if (mono) gsap.from(mono, { opacity: 0, scale: .7, transformOrigin: '50% 5.8%', duration: 1.6, ease: 'power3.out',
-      scrollTrigger: { trigger: mono, start: 'top 75%', once: true } });
+      scrollTrigger: { trigger: mono, start: 'top 40%', once: true } });
 
     // names are "written" left to right
     names.forEach(function (n, i) {
       gsap.fromTo(n, { clipPath: 'inset(-20% 100% -20% 0)', opacity: .2 },
         { clipPath: 'inset(-20% -5% -20% -5%)', opacity: 1, duration: i === 1 ? .6 : 1.6, ease: 'power2.inOut', delay: i * .5,
-          scrollTrigger: { trigger: names[0], start: 'top 80%', once: true } });
+          scrollTrigger: { trigger: names[0], start: 'top 50%', once: true } });
     });
 
     // every other line: letters gather in from wide spacing, focus-pull
