@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هامش | مساحة الحكايات</title>
+<meta name="claude:search" content="Bilingual-free Arabic website for Hamesh, a Saudi cultural and literary content and marketing studio. Visitors scroll through an animated story: a calligraphic logo that draws itself, a manifesto that lights up word by word, a sideways tour of the brand idea, services, a sealed parchment letter and a contact section. Burgundy, ivory and charcoal colours with wave patterns, built with GSAP scroll animation.">
+<meta name="description" content="هامش — مساحة للأفكار التي تستحق أن تُرى وتُروى. إنتاج ثقافي وأدبي، حكايات الناس، والموروث السعودي.">
+<meta name="theme-color" content="#661E31">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23661E31'/%3E%3Cpath d='M50 18l13 13-13 13-13-13zM35 46l13 13-13 13-13-13zM65 46l13 13-13 13-13-13z' fill='%23E8DED2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/lyon-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: هادئ، أدبي، فخم — كتاب قديم يُفتح على حكاية.
+   IDEA: الهامش في كتاب: المساحة البيضاء حول المتن حيث تُكتب الحكايات الأخرى.
+   PICTURE: الشعار المخطوط يرسم نفسه بالحبر، وأمواج الهوية تجري تحته.
+   COLOUR+TYPE: نبيتي #661E31 مسيطر، عاجي #E8DED2، فحمي #111111؛ Lyon Arabic Display + Talheen.
+   LAYOUT: مشاهد كاملة العرض تتبدّل ألوانها مع التمرير، كصفحات كتاب. */
+@font-face{font-family:Lyon;src:url(assets/lyon-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lyon;src:url(assets/lyon-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Lyon;src:url(assets/lyon-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Talheen;src:url(assets/talheen-brush.woff2) format("woff2");font-display:swap}
+:root{--bur:#661E31;--bur2:#4d1524;--ivo:#E8DED2;--ivo2:#f3ece3;--ink:#111111;--ease:cubic-bezier(.7,0,.2,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--ivo);color:var(--ink);font:17px/1.9 Lyon,"Noto Naskh Arabic",Tahoma,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500;line-height:1.25;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.lbl{font-size:14px;letter-spacing:0;opacity:.75;display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:9px;height:9px;background:currentColor;transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 621 193"><path fill-rule="evenodd" d="M258.5 187.5C267.5 185.6 279.8 179.5 287.7 173.0C298.3 164.2 308.6 148.7 313.4 134.5C315.0 129.7 315.3 129.4 322.9 125.8C327.1 123.8 332.9 120.1 335.7 117.5C340.7 113.1 340.9 113.0 341.6 115.2C344.1 123.2 351.3 128.9 359.1 129.0C366.2 129.0 377.0 121.3 384.6 110.7L386.6 107.8L386.2 114.3C386.0 117.9 386.3 122.4 386.9 124.3C389.3 131.4 398.2 139.4 413.2 147.8L418.8 151.0L426.6 138.3C435.6 123.6 437.6 117.2 436.0 108.0C434.4 99.4 429.4 90.3 422.0 82.8C416.5 77.1 414.9 76.0 412.1 76.0C407.2 76.0 405.6 77.3 398.5 86.9C387.7 101.7 380.3 106.9 369.5 107.7C358.8 108.5 352.7 103.1 351.4 91.9L350.7 86.0L347.3 91.5C344.5 95.9 342.6 97.7 338.1 100.0C329.9 104.1 321.5 106.0 311.6 106.0C300.5 106.0 291.3 103.9 281.9 99.2C275.3 95.9 274.2 95.0 271.8 90.3L269.2 85.0L266.1 91.6C262.5 99.3 260.0 107.3 260.0 111.0C260.0 120.9 278.0 129.6 299.6 130.2C304.8 130.4 309.0 130.8 309.0 131.1C309.0 131.5 306.2 134.4 302.8 137.5C295.2 144.5 284.3 150.0 270.5 153.7C261.5 156.1 258.8 156.3 243.0 156.4C216.7 156.4 202.7 153.1 150.3 134.2C109.1 119.4 92.6 115.4 68.9 114.3C41.1 113.1 22.3 118.7 7.5 132.5C3.5 136.2 4.1 136.0 12.1 131.2C14.1 130.0 18.8 127.9 22.6 126.4C42.8 118.8 64.5 119.3 91.0 128.0C105.6 132.8 115.7 137.4 154.3 156.6C187.2 173.1 200.7 179.0 215.6 183.4C235.5 189.2 245.6 190.2 258.5 187.5ZM382.2 185.5C412.6 183.6 438.6 181.9 439.9 181.8C442.0 181.5 441.6 181.0 436.5 177.6L430.6 173.7L373.0 177.4C341.4 179.5 315.4 181.3 315.2 181.5C314.9 181.8 325.2 188.9 326.2 189.0C326.6 189.0 351.8 187.4 382.2 185.5ZM524.8 159.4C534.0 157.5 547.4 152.8 556.3 148.3L563.1 144.9L568.0 148.5C576.4 154.7 586.2 158.1 598.8 159.4C605.5 160.1 606.7 159.0 612.3 147.2C616.2 139.1 616.5 137.9 616.5 130.0C616.5 122.2 616.2 120.9 612.7 114.0C607.8 104.1 600.9 95.1 591.3 85.9C577.2 72.5 566.0 66.8 560.0 70.0C558.0 71.1 539.6 94.9 540.3 95.6C540.5 95.8 542.2 95.5 544.1 95.0C548.2 93.8 553.7 93.7 554.4 94.8C554.7 95.3 553.8 98.3 552.5 101.6C549.9 107.9 549.2 117.7 550.9 123.7C552.0 127.5 552.5 127.3 535.7 129.5C506.6 133.3 484.3 129.8 474.1 119.8C467.6 113.5 466.9 109.3 464.0 60.8C462.9 41.9 461.9 25.6 461.7 24.5C461.6 23.2 459.3 25.6 453.7 33.0C449.3 38.9 446.2 44.1 446.4 44.9C447.5 48.6 450.2 73.6 452.4 101.6C455.2 135.4 456.2 139.5 463.2 147.4C474.2 160.0 498.5 164.6 524.8 159.4ZM592.0 128.9C583.5 127.5 583.6 127.6 586.4 122.2C587.7 119.6 589.1 115.7 589.5 113.7C589.9 111.7 590.4 110.0 590.7 110.0C591.6 110.0 605.8 120.1 610.0 123.8C612.5 126.0 614.1 128.2 613.7 128.6C612.5 129.9 598.5 130.0 592.0 128.9ZM419.0 120.5C411.1 116.5 403.7 110.1 399.8 104.1C398.3 101.6 397.0 99.2 397.0 98.8C397.0 97.2 408.7 103.9 413.7 108.5C418.7 112.9 426.6 122.7 425.9 123.4C425.7 123.6 422.6 122.3 419.0 120.5ZM561.6 118.5C558.4 116.7 555.3 114.5 554.8 113.5C553.1 110.6 554.8 105.4 558.5 102.1C564.3 97.1 566.1 97.1 576.7 102.3C581.8 104.9 586.0 107.6 586.0 108.2C586.0 110.9 581.9 116.0 577.7 118.4C571.1 122.3 568.4 122.3 561.6 118.5ZM344.2 68.3C346.6 66.8 348.7 65.5 348.9 65.3C349.1 65.2 347.7 63.1 345.8 60.8C343.8 58.4 340.9 54.4 339.3 51.8L336.3 47.0L334.4 49.2C333.3 50.3 329.5 53.4 325.9 55.9L319.3 60.6L322.2 64.0C323.8 65.9 326.7 69.9 328.6 72.8L332.2 78.1L336.0 74.6C338.2 72.7 341.8 69.9 344.2 68.3ZM369.5 76.0C369.8 74.9 372.5 71.0 375.4 67.2L380.7 60.3L376.5 57.7C374.2 56.2 370.2 53.2 367.8 51.0C363.3 47.1 363.3 47.1 362.3 49.3C361.7 50.6 358.9 54.7 356.1 58.4C353.2 62.2 351.0 65.3 351.2 65.4C353.8 66.7 363.2 73.6 365.0 75.5C367.8 78.5 368.7 78.6 369.5 76.0ZM354.2 52.2C355.4 50.2 358.4 46.2 360.6 43.4L364.8 38.2L362.5 37.2C361.2 36.6 357.3 33.7 353.8 30.7L347.4 25.3L345.3 28.9C344.1 30.9 341.2 34.8 338.7 37.6L334.2 42.6L338.3 45.3C340.6 46.7 344.5 49.7 347.0 51.9C349.5 54.1 351.6 55.9 351.7 56.0C351.8 56.0 352.9 54.3 354.2 52.2ZM514.0 43.9C514.0 40.3 514.7 40.0 518.8 41.7C523.2 43.6 536.5 43.9 542.6 42.2C549.3 40.3 554.4 35.8 557.9 28.9C564.2 16.2 561.2 5.4 550.9 4.3C542.4 3.3 534.9 9.2 528.9 21.7L525.9 28.0L522.2 26.5C520.2 25.6 516.1 23.3 513.2 21.4C510.2 19.4 507.6 18.1 507.3 18.4C507.0 18.6 505.8 21.7 504.5 25.3L502.2 31.7L506.0 35.4C508.7 37.9 510.2 40.6 511.1 44.1C512.4 49.1 514.0 49.0 514.0 43.9ZM529.9 27.3C533.5 20.5 543.0 17.4 549.6 20.6C551.7 21.7 553.6 23.1 553.8 23.8C554.4 25.9 547.0 28.2 537.6 28.8C529.0 29.3 528.8 29.2 529.9 27.3Z"/></symbol>
+    <symbol id="dots" viewBox="0 0 314 279"><path fill-rule="evenodd" d="M114.9 238.5C134.7 218.5 151.0 201.7 151.0 201.2C151.0 200.0 81.1 126.0 79.9 126.0C79.4 126.0 62.2 142.5 41.7 162.8L4.4 199.5L8.9 204.5C11.3 207.2 27.3 223.8 44.4 241.4C61.5 258.9 75.7 273.7 75.8 274.1C76.0 274.6 76.7 275.0 77.4 275.0C78.1 275.0 95.0 258.6 114.9 238.5ZM273.6 237.3L310.5 199.7L277.0 166.8C258.6 148.7 241.2 131.9 238.4 129.4L233.2 125.0L219.8 138.7C202.3 156.7 170.7 189.9 165.2 196.1L160.8 201.0L198.2 238.0C218.7 258.3 235.8 274.9 236.1 275.0C236.4 275.0 253.3 258.1 273.6 237.3ZM194.0 119.5L232.1 81.6L193.3 42.7L154.5 3.9L131.7 27.2C119.2 40.0 102.0 57.7 93.5 66.6L78.1 82.7L96.8 101.1C131.2 135.1 155.1 158.2 155.5 157.8C155.7 157.7 173.0 140.4 194.0 119.5Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ PRELOADER ============ -->
+<style>
+#pre{position:fixed;inset:0;z-index:100;background:var(--ivo);display:none;place-items:center;color:var(--bur)}
+.js #pre{display:grid}
+#pre svg{width:min(62vw,520px);height:auto;overflow:visible}
+#pre path{fill:transparent;stroke:var(--bur);stroke-width:1.4}
+#pre .cnt{position:absolute;bottom:clamp(24px,5vh,48px);inset-inline:0;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+#pre .bar{position:absolute;bottom:0;inset-inline:0;height:3px;background:var(--bur);transform-origin:right;transform:scaleX(0)}
+</style>
+<div id="pre" aria-hidden="true">
+  <svg viewBox="0 0 621 193"><path id="prePath" fill-rule="evenodd" d="M258.5 187.5C267.5 185.6 279.8 179.5 287.7 173.0C298.3 164.2 308.6 148.7 313.4 134.5C315.0 129.7 315.3 129.4 322.9 125.8C327.1 123.8 332.9 120.1 335.7 117.5C340.7 113.1 340.9 113.0 341.6 115.2C344.1 123.2 351.3 128.9 359.1 129.0C366.2 129.0 377.0 121.3 384.6 110.7L386.6 107.8L386.2 114.3C386.0 117.9 386.3 122.4 386.9 124.3C389.3 131.4 398.2 139.4 413.2 147.8L418.8 151.0L426.6 138.3C435.6 123.6 437.6 117.2 436.0 108.0C434.4 99.4 429.4 90.3 422.0 82.8C416.5 77.1 414.9 76.0 412.1 76.0C407.2 76.0 405.6 77.3 398.5 86.9C387.7 101.7 380.3 106.9 369.5 107.7C358.8 108.5 352.7 103.1 351.4 91.9L350.7 86.0L347.3 91.5C344.5 95.9 342.6 97.7 338.1 100.0C329.9 104.1 321.5 106.0 311.6 106.0C300.5 106.0 291.3 103.9 281.9 99.2C275.3 95.9 274.2 95.0 271.8 90.3L269.2 85.0L266.1 91.6C262.5 99.3 260.0 107.3 260.0 111.0C260.0 120.9 278.0 129.6 299.6 130.2C304.8 130.4 309.0 130.8 309.0 131.1C309.0 131.5 306.2 134.4 302.8 137.5C295.2 144.5 284.3 150.0 270.5 153.7C261.5 156.1 258.8 156.3 243.0 156.4C216.7 156.4 202.7 153.1 150.3 134.2C109.1 119.4 92.6 115.4 68.9 114.3C41.1 113.1 22.3 118.7 7.5 132.5C3.5 136.2 4.1 136.0 12.1 131.2C14.1 130.0 18.8 127.9 22.6 126.4C42.8 118.8 64.5 119.3 91.0 128.0C105.6 132.8 115.7 137.4 154.3 156.6C187.2 173.1 200.7 179.0 215.6 183.4C235.5 189.2 245.6 190.2 258.5 187.5ZM382.2 185.5C412.6 183.6 438.6 181.9 439.9 181.8C442.0 181.5 441.6 181.0 436.5 177.6L430.6 173.7L373.0 177.4C341.4 179.5 315.4 181.3 315.2 181.5C314.9 181.8 325.2 188.9 326.2 189.0C326.6 189.0 351.8 187.4 382.2 185.5ZM524.8 159.4C534.0 157.5 547.4 152.8 556.3 148.3L563.1 144.9L568.0 148.5C576.4 154.7 586.2 158.1 598.8 159.4C605.5 160.1 606.7 159.0 612.3 147.2C616.2 139.1 616.5 137.9 616.5 130.0C616.5 122.2 616.2 120.9 612.7 114.0C607.8 104.1 600.9 95.1 591.3 85.9C577.2 72.5 566.0 66.8 560.0 70.0C558.0 71.1 539.6 94.9 540.3 95.6C540.5 95.8 542.2 95.5 544.1 95.0C548.2 93.8 553.7 93.7 554.4 94.8C554.7 95.3 553.8 98.3 552.5 101.6C549.9 107.9 549.2 117.7 550.9 123.7C552.0 127.5 552.5 127.3 535.7 129.5C506.6 133.3 484.3 129.8 474.1 119.8C467.6 113.5 466.9 109.3 464.0 60.8C462.9 41.9 461.9 25.6 461.7 24.5C461.6 23.2 459.3 25.6 453.7 33.0C449.3 38.9 446.2 44.1 446.4 44.9C447.5 48.6 450.2 73.6 452.4 101.6C455.2 135.4 456.2 139.5 463.2 147.4C474.2 160.0 498.5 164.6 524.8 159.4ZM592.0 128.9C583.5 127.5 583.6 127.6 586.4 122.2C587.7 119.6 589.1 115.7 589.5 113.7C589.9 111.7 590.4 110.0 590.7 110.0C591.6 110.0 605.8 120.1 610.0 123.8C612.5 126.0 614.1 128.2 613.7 128.6C612.5 129.9 598.5 130.0 592.0 128.9ZM419.0 120.5C411.1 116.5 403.7 110.1 399.8 104.1C398.3 101.6 397.0 99.2 397.0 98.8C397.0 97.2 408.7 103.9 413.7 108.5C418.7 112.9 426.6 122.7 425.9 123.4C425.7 123.6 422.6 122.3 419.0 120.5ZM561.6 118.5C558.4 116.7 555.3 114.5 554.8 113.5C553.1 110.6 554.8 105.4 558.5 102.1C564.3 97.1 566.1 97.1 576.7 102.3C581.8 104.9 586.0 107.6 586.0 108.2C586.0 110.9 581.9 116.0 577.7 118.4C571.1 122.3 568.4 122.3 561.6 118.5ZM344.2 68.3C346.6 66.8 348.7 65.5 348.9 65.3C349.1 65.2 347.7 63.1 345.8 60.8C343.8 58.4 340.9 54.4 339.3 51.8L336.3 47.0L334.4 49.2C333.3 50.3 329.5 53.4 325.9 55.9L319.3 60.6L322.2 64.0C323.8 65.9 326.7 69.9 328.6 72.8L332.2 78.1L336.0 74.6C338.2 72.7 341.8 69.9 344.2 68.3ZM369.5 76.0C369.8 74.9 372.5 71.0 375.4 67.2L380.7 60.3L376.5 57.7C374.2 56.2 370.2 53.2 367.8 51.0C363.3 47.1 363.3 47.1 362.3 49.3C361.7 50.6 358.9 54.7 356.1 58.4C353.2 62.2 351.0 65.3 351.2 65.4C353.8 66.7 363.2 73.6 365.0 75.5C367.8 78.5 368.7 78.6 369.5 76.0ZM354.2 52.2C355.4 50.2 358.4 46.2 360.6 43.4L364.8 38.2L362.5 37.2C361.2 36.6 357.3 33.7 353.8 30.7L347.4 25.3L345.3 28.9C344.1 30.9 341.2 34.8 338.7 37.6L334.2 42.6L338.3 45.3C340.6 46.7 344.5 49.7 347.0 51.9C349.5 54.1 351.6 55.9 351.7 56.0C351.8 56.0 352.9 54.3 354.2 52.2ZM514.0 43.9C514.0 40.3 514.7 40.0 518.8 41.7C523.2 43.6 536.5 43.9 542.6 42.2C549.3 40.3 554.4 35.8 557.9 28.9C564.2 16.2 561.2 5.4 550.9 4.3C542.4 3.3 534.9 9.2 528.9 21.7L525.9 28.0L522.2 26.5C520.2 25.6 516.1 23.3 513.2 21.4C510.2 19.4 507.6 18.1 507.3 18.4C507.0 18.6 505.8 21.7 504.5 25.3L502.2 31.7L506.0 35.4C508.7 37.9 510.2 40.6 511.1 44.1C512.4 49.1 514.0 49.0 514.0 43.9ZM529.9 27.3C533.5 20.5 543.0 17.4 549.6 20.6C551.7 21.7 553.6 23.1 553.8 23.8C554.4 25.9 547.0 28.2 537.6 28.8C529.0 29.3 528.8 29.2 529.9 27.3Z"/></svg>
+  <div class="cnt"><span id="pc">0</span>٪ — نفتح الهامش</div>
+  <div class="bar" id="pbar"></div>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<style>
+#cur{position:fixed;top:0;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--ivo);mix-blend-mode:difference;transform:rotate(45deg);pointer-events:none;z-index:90;display:none;opacity:0}
+@media (hover:hover) and (pointer:fine){.js #cur{display:block}}
+</style>
+<div id="cur" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<style>
+header.nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,20px);color:var(--ivo);mix-blend-mode:difference;transition:transform .5s var(--ease)}
+header.nav.hide{transform:translateY(-110%)}
+.nav .brand svg{width:96px;height:30px;fill:currentColor;display:block}
+.nav nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:16px}
+.nav nav a{text-decoration:none;position:relative;padding:8px 0}
+.nav nav a::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav nav a:hover::after{transform:scaleX(1);transform-origin:right}
+@media(max-width:700px){.nav nav a:not(.cta){display:none}}
+</style>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="هامش"><svg><use href="#logo"/></svg></a>
+  <nav><a href="#about">عن هامش</a><a href="#work">ماذا نصنع</a><a href="#letter">الحكايات</a><a href="#contact" class="cta">تواصل معنا</a></nav>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;min-height:100svh;background:var(--bur);color:var(--ivo);display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.hero .glow{position:absolute;inset:-20%;background:radial-gradient(40% 35% at var(--mx,50%) var(--my,45%),rgba(232,222,210,.16),transparent 70%);z-index:-1;transition:background .2s}
+.hero .grain{position:absolute;inset:0;z-index:-1;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.hero-in{text-align:center;padding:120px 20px 200px;width:100%}
+.hero-logo{width:min(78vw,820px);aspect-ratio:621/193;margin-inline:auto;fill:var(--ivo);display:block;filter:drop-shadow(0 18px 40px rgba(0,0,0,.25))}
+.hero .tag{font-family:Talheen,Lyon,serif;font-size:clamp(20px,2.6vw,32px);margin-top:clamp(22px,4vh,40px);line-height:1.6}
+.hero .tag span{display:inline-block}
+.hero .sub{font-size:15px;opacity:.7;margin-top:14px}
+.hero .floaty{position:absolute;width:clamp(28px,4vw,56px);fill:var(--ivo);opacity:.14}
+.waves{position:absolute;inset-inline:0;height:120px;z-index:-1;background:url(assets/wave-ivory.webp) 0 0/730px 120px repeat-x}
+.waves.w1{opacity:.16;bottom:96px}.waves.w2{opacity:.07;bottom:-14px;background-position:365px 0}
+.scroll-hint{position:absolute;bottom:26px;left:50%;translate:-50% 0;font-size:13px;opacity:.7;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:44px;background:linear-gradient(var(--ivo),transparent);animation:drip 2s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<section class="hero" id="hero">
+  <div class="glow"></div><div class="grain"></div>
+  <svg class="floaty f1" style="top:18%;right:12%"><use href="#dots"/></svg>
+  <svg class="floaty f2" style="top:62%;left:9%"><use href="#dots"/></svg>
+  <svg class="floaty f3" style="top:24%;left:22%;width:22px"><use href="#dots"/></svg>
+  <div class="hero-in">
+    <h1 style="margin:0"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">هامش</span><svg class="hero-logo" id="heroLogo" aria-hidden="true"><use href="#logo"/></svg></h1>
+    <p class="tag" id="heroTag"><span>مساحةٌ</span> <span>للأفكار</span> <span>التي</span> <span>تستحق</span> <span>أن</span> <span>تُرى</span> <span>وتُروى</span></p>
+    <p class="sub">ثقافة · أدب · موروث سعودي · حكايات الناس</p>
+  </div>
+  <div class="waves w1" aria-hidden="true"></div>
+  <div class="waves w2" aria-hidden="true"></div>
+  <div class="scroll-hint"><span>انزل للحكاية</span><i></i></div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<style>
+.mani{background:var(--ivo);padding:clamp(90px,16vh,180px) 0}
+.mani .lbl{color:var(--bur);margin-bottom:28px}
+.mani p.big{font-size:clamp(26px,3.6vw,50px);line-height:1.55;color:var(--bur);margin:0;max-width:24em}
+.mani p.big .w{opacity:.14;transition:none}
+.mani .foot{margin-top:46px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:16px;color:#4a3a3e}
+.mani .foot b{font-weight:500;color:var(--bur)}
+</style>
+<section class="mani" id="about">
+  <div class="wrap">
+    <div class="lbl">عن هامش</div>
+    <p class="big" id="maniText">في هامش، نرى الإبداع في التفاصيل التي قد تمرّ دون أن يلتفت إليها أحد، ونؤمن بأن وراء كل فكرة عالمًا يستحق الاكتشاف. نعيد صياغة الحكايات، ونمنح الكلمات روحًا والصور معنى، لنصنع محتوى يمزج بين الثقافة والفن والأدب والسينما.</p>
+    <div class="foot"><b>هنا لا نكتفي برواية الحكايات،</b><span>بل نمنحها حياةً تُرى، وأثرًا يبقى.</span></div>
+  </div>
+</section>
+
+<!-- ============ PHILOSOPHY (horizontal) ============ -->
+<style>
+.phil{background:var(--ink);color:var(--ivo);overflow:hidden;position:relative}
+.phil-track{display:flex;width:max-content}
+.panel{width:100vw;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:110px max(6vw,20px) 80px}
+.panel .art{display:grid;place-items:center;aspect-ratio:1;max-height:62vh;width:100%;position:relative}
+.panel .art svg{fill:var(--bur);width:70%;height:70%;overflow:visible}
+.panel .ring{position:absolute;inset:6%;border:1px solid rgba(232,222,210,.18);border-radius:50%}
+.panel .ring.r2{inset:18%;border-style:dashed;opacity:.6}
+.wvr{width:78%;height:46%;background:url(assets/wave-bur.webp) 0 0/520px 86px repeat;border-radius:50%/40%;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent)}
+.panel h2{font-size:clamp(32px,4.4vw,56px);color:var(--ivo)}
+.panel .k{font-family:Talheen,serif;color:#c9a9b1;font-size:20px;margin-bottom:12px;display:block}
+.panel p{max-width:34em;opacity:.82;margin:18px 0 0}
+.phil .prog{position:absolute;bottom:34px;inset-inline:max(6vw,20px);height:1px;background:rgba(232,222,210,.18)}
+.phil .prog i{display:block;height:100%;background:var(--ivo);transform-origin:right;transform:scaleX(0)}
+@media(max-width:760px){.panel{grid-template-columns:1fr;align-content:center;padding-top:96px}.panel .art{max-height:36vh;width:auto;height:36vh;margin-inline:auto}}
+</style>
+<section class="phil" id="phil">
+  <div class="phil-track" id="track">
+    <article class="panel">
+      <div><span class="k">الفكرة والفلسفة</span><h2>الهامش ليس فراغًا يحيط بالنص</h2>
+        <p>بل هو المساحة التي تولد فيها الأسئلة، وتتشكّل فيها الأفكار، وتُكتب عليها التأملات التي قد لا يتّسع لها المتن. «هامش» ليس ما يبقى خارج الحكاية، بل مساحة تبدأ منها حكاية أخرى.</p></div>
+      <div class="art"><div class="ring"></div><div class="ring r2"></div><svg viewBox="0 0 621 193" style="fill:var(--ivo)"><use href="#logo"/></svg></div>
+    </article>
+    <article class="panel">
+      <div><span class="k">بناء الشعار والخط العربي</span><h2>أصالة الحرف وجرأة المعالجة</h2>
+        <p>مخطوطة عربية مخصّصة، بكتل حروف قوية وانحناءات مرنة، تُنشئ توازنًا بين الثبات والحركة، وبين الوضوح والتعبير الفني. والنقاط الثلاث فوق الشين تكوينٌ ماسيٌّ يضيف إلى الخط بُعدًا هندسيًا.</p></div>
+      <div class="art"><div class="ring"></div><div class="ring r2"></div><svg viewBox="0 0 314 279" class="spin"><use href="#dots"/></svg></div>
+    </article>
+    <article class="panel">
+      <div><span class="k">الامتداد البصري</span><h2>من الشعار… إلى وحدة تتكرّر بلا حدود</h2>
+        <p>امتدادُ السطر في الشعار تحوّل إلى موجة، والموجة إلى نقشٍ يرافق الهوية في كل مكان؛ كحكايةٍ لا تنتهي، كلما ظننّا أنها اكتملت بدأت من جديد.</p></div>
+      <div class="art"><div class="ring"></div><div class="wvr" aria-hidden="true"></div></div>
+    </article>
+  </div>
+  <div class="prog"><i id="philProg"></i></div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<style>
+.svc{background:var(--ivo2);padding:clamp(90px,14vh,160px) 0}
+.svc .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:50px}
+.svc h2{font-size:clamp(32px,4.4vw,52px);color:var(--bur)}
+.svc .head p{max-width:28em;margin:0;color:#4a3a3e}
+.list{border-top:1px solid rgba(102,30,49,.25)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 44px;gap:24px;align-items:center;padding:30px 4px;border-bottom:1px solid rgba(102,30,49,.25);overflow:hidden;isolation:isolate;color:var(--ink)}
+.row::before{content:"";position:absolute;inset:0;background:var(--bur);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.row:hover::before{transform:scaleY(1);transform-origin:top}
+.row h3{font-size:clamp(22px,2.6vw,34px);transition:color .4s,transform .6s var(--ease)}
+.row p{margin:0;font-size:16px;color:#4a3a3e;transition:color .4s}
+.row .ic{width:30px;height:30px;fill:var(--bur);transition:fill .4s,transform .6s var(--ease)}
+.row:hover h3,.row:hover p{color:var(--ivo)}.row:hover h3{transform:translateX(-14px)}
+.row:hover .ic{fill:var(--ivo);transform:rotate(90deg)}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) 34px}.row p{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="svc" id="work">
+  <div class="wrap">
+    <div class="head"><div><div class="lbl" style="color:var(--bur);margin-bottom:16px">ماذا نصنع</div><h2>نصنع المحتوى الذي يُشبهنا</h2></div>
+      <p>شركة تسويق وإعلان ثقافي، تنتج محتوى أدبيًا وثقافيًا يحتفي بالموروث السعودي ويروي قصص الناس.</p></div>
+    <div class="list" id="svcList">
+      <div class="row"><h3>الإنتاج الثقافي والأدبي</h3><p>مقالات، نصوص، وسلاسل محتوى تقرّب الأدب من الناس بلغة اليوم.</p><svg class="ic"><use href="#dots"/></svg></div>
+      <div class="row"><h3>حكايات الناس</h3><p>نلتقط القصص التي تمرّ دون أن يلتفت إليها أحد، ونمنحها صوتًا وصورة.</p><svg class="ic"><use href="#dots"/></svg></div>
+      <div class="row"><h3>الموروث السعودي</h3><p>توثيق التراث والعادات والأمكنة، وتقديمها بروح معاصرة تليق بها.</p><svg class="ic"><use href="#dots"/></svg></div>
+      <div class="row"><h3>الحملات الإعلانية الثقافية</h3><p>حملات تسويقية للجهات والعلامات، تنطلق من الثقافة وتصل إلى القلب.</p><svg class="ic"><use href="#dots"/></svg></div>
+      <div class="row"><h3>المحتوى المرئي والسينمائي</h3><p>أفلام قصيرة، بودكاست، ومحتوى سوشيال يمزج بين الفن والسينما والكلمة.</p><svg class="ic"><use href="#dots"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<style>
+.letter{background:var(--bur);color:var(--ivo);padding:clamp(100px,16vh,180px) 0;position:relative;overflow:hidden}
+.letter .stage{display:grid;place-items:center;position:relative}
+.paper{position:relative;width:min(92vw,760px);aspect-ratio:1737/1296;background:url(assets/parchment.webp) center/contain no-repeat;display:grid;place-items:center;padding:16% 13% 10%;color:var(--bur);text-align:center;filter:drop-shadow(0 40px 60px rgba(0,0,0,.35))}
+.paper .q{font-size:clamp(20px,3.4vw,40px);line-height:1.6;font-weight:500}
+.paper .q .ln{display:block;overflow:hidden}.paper .q .ln span{display:inline-block}
+.paper .sig{font-family:Talheen,serif;font-size:clamp(15px,1.8vw,21px);margin-top:12px;opacity:.85}
+.letter .bgw{position:absolute;inset-inline:0;height:120px;opacity:.1;background:url(assets/wave-ivory.webp) 0 0/730px 120px repeat-x}
+.letter .bgw.t{top:40px}.letter .bgw.b{bottom:40px}
+</style>
+<section class="letter" id="letter">
+  <div class="bgw t" aria-hidden="true"></div>
+  <div class="bgw b" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="paper" id="paper">
+      <div>
+        <p class="q" style="margin:0"><span class="ln"><span>الحكايات…</span></span><span class="ln"><span>مساحةُ الحكايات التي تُرى ولا تُروى،</span></span><span class="ln"><span>فنحن سنرويها، بإذن الله.</span></span></p>
+        <div class="sig">— هامش</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<style>
+.mq{background:var(--ivo);color:var(--bur);padding:clamp(40px,7vh,70px) 0;overflow:hidden;border-block:1px solid rgba(102,30,49,.2)}
+.mq-row{display:flex;width:max-content;gap:0;white-space:nowrap;font-size:clamp(48px,9vw,128px);line-height:1.15;font-weight:500}
+.mq-row span{display:inline-flex;align-items:center;gap:.35em;padding-inline:.35em}
+.mq-row svg{width:.38em;height:.38em;fill:currentColor}
+.mq-row.out{color:transparent;-webkit-text-stroke:1px var(--bur)}
+</style>
+<section class="mq" aria-label="ثقافة، أدب، موروث، حكايات، سينما">
+  <div class="mq-row" id="mq1"></div>
+  <div class="mq-row out" id="mq2"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.contact{background:var(--ivo);padding:clamp(90px,14vh,170px) 0 60px;text-align:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(40px,7vw,96px);color:var(--bur);line-height:1.15}
+.contact h2 em{font-style:normal;font-family:Talheen,serif;font-weight:400}
+.contact p.lead{max-width:34em;margin:22px auto 0;color:#4a3a3e}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 30px;border-radius:999px;text-decoration:none;font-size:17px;border:1px solid var(--bur);color:var(--bur);position:relative;overflow:hidden;isolation:isolate;transition:color .45s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--bur);border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.btn:hover{color:var(--ivo)}.btn:hover::before{transform:none}
+.btn.solid{background:var(--bur);color:var(--ivo)}.btn.solid::before{background:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--bur);outline-offset:4px}
+.note{font-size:13px;opacity:.6;margin-top:18px}
+.contact .seal{width:120px;height:auto;margin:0 auto 28px;display:block}
+footer{background:var(--ink);color:var(--ivo);padding:56px 0 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer svg.fl{width:120px;height:38px;fill:var(--ivo)}
+footer p{margin:0;font-size:15px;opacity:.75}
+footer .bigw{height:90px;margin-top:40px;opacity:.12;background:url(assets/wave-ivory.webp) 0 0/550px 90px repeat-x}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="lbl" style="justify-content:center;color:var(--bur);margin-bottom:18px">تواصل معنا</div>
+    <h2 id="ctaTitle">عندك <em>حكاية</em>؟<br>نحن نرويها.</h2>
+    <p class="lead">جهة ثقافية، علامة تجارية، أو صاحب قصة تستحق أن تُروى… اكتب لنا، ودعنا نصنع من الهامش متنًا.</p>
+    <div class="btns">
+      <a class="btn solid mag" href="mailto:hello@hamesh.sa">hello@hamesh.sa</a>
+      <a class="btn mag" href="https://wa.me/966500000000">واتساب</a>
+      <a class="btn mag" href="https://instagram.com/">انستغرام</a>
+    </div>
+    <p class="note">بيانات التواصل مؤقتة لحين اعتماد الدومين والحسابات الرسمية.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <svg class="fl" aria-label="هامش"><use href="#logo"/></svg>
+    <p>هامش.. لأن ما وراء السطور يستحق أن يُروى.</p>
+    <p>© <span id="yr">2026</span> هامش. جميع الحقوق محفوظة.</p>
+  </div>
+  <div class="bigw" aria-hidden="true"></div>
+</footer>
+
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// marquee content
+const words=['ثقافة','أدب','موروث','حكايات','سينما','فن'];
+const mqHTML=(words.map(w=>`<span>${w}<svg><use href="#dots"/></svg></span>`).join('')).repeat(4);
+$('#mq1').innerHTML=mqHTML;$('#mq2').innerHTML=mqHTML;
+
+// manifesto: split into words
+const mt=$('#maniText');
+mt.innerHTML=mt.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pre=$('#pre');
+if(!window.gsap||reduce){
+  pre.remove();$$('.mani .w').forEach(w=>w.style.opacity=1);
+}else{
+  gsap.registerPlugin(ScrollTrigger);
+
+  // smooth scroll
+  let lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({duration:1.15,smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1&&$(t)){e.preventDefault();lenis.scrollTo(t==='#top'?0:t,{offset:-10})}}));
+    lenis.stop();
+  }
+
+  // ---- preloader: draw logo, count, lift curtain
+  const pp=$('#prePath');const L=pp.getTotalLength();
+  gsap.set(pp,{strokeDasharray:L,strokeDashoffset:L});
+  const counter={v:0};
+  const intro=gsap.timeline({onComplete:()=>{pre.remove();lenis&&lenis.start()}});
+  intro.to(pp,{strokeDashoffset:0,duration:2,ease:'power2.inOut'})
+       .to(counter,{v:100,duration:2,ease:'power2.inOut',onUpdate:()=>{$('#pc').textContent=Math.round(counter.v)}},0)
+       .to('#pbar',{scaleX:1,duration:2,ease:'power2.inOut'},0)
+       .to(pp,{fill:'#661E31',strokeWidth:0,duration:.5},'-=.2')
+       .to('#pre svg',{scale:1.08,opacity:0,duration:.6,ease:'power2.in'},'+=.15')
+       .to(pre,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut'},'-=.2')
+       .from('#heroLogo',{scale:.82,opacity:0,y:40,filter:'blur(10px)',duration:1.4,ease:'expo.out'},'-=.6')
+       .from('#heroTag span',{y:30,opacity:0,stagger:.07,duration:.9,ease:'power3.out'},'-=1')
+       .from('.hero .sub,.scroll-hint,#nav',{opacity:0,y:16,duration:.8,stagger:.1},'-=.6')
+       .from('.floaty',{scale:0,rotate:-90,opacity:0,stagger:.12,duration:1,ease:'back.out(2)'},'-=1');
+  gsap.set(pre,{clipPath:'inset(0 0 0% 0)'});
+
+  // ---- hero: mouse parallax + glow
+  const hero=$('#hero');
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    hero.style.setProperty('--mx',(x+.5)*100+'%');hero.style.setProperty('--my',(y+.5)*100+'%');
+    gsap.to('#heroLogo',{x:x*-30,y:y*-20,rotateY:x*8,duration:1.2,ease:'power3.out'});
+    gsap.to('.f1',{x:x*60,y:y*60,duration:1.4});gsap.to('.f2',{x:x*-80,y:y*-50,duration:1.4});gsap.to('.f3',{x:x*40,y:y*-70,duration:1.4});
+  });
+  gsap.to('.floaty',{rotate:'+=360',duration:40,repeat:-1,ease:'none'});
+  gsap.to('.waves.w1',{backgroundPositionX:'-=730px',duration:16,repeat:-1,ease:'none'});
+  gsap.to('.waves.w2',{backgroundPositionX:'+=730px',duration:24,repeat:-1,ease:'none'});
+  gsap.to('.hero-in',{yPercent:30,opacity:0,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#heroLogo',{scale:.85,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+
+  // ---- nav hide on scroll down
+  let lastY=0;ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const y=s.scroll();$('#nav').classList.toggle('hide',y>lastY&&y>200);lastY=y}});
+
+  // ---- manifesto word light-up
+  gsap.to('.mani .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#maniText',start:'top 80%',end:'bottom 45%',scrub:true}});
+  gsap.from('.mani .foot',{y:30,opacity:0,duration:1,scrollTrigger:{trigger:'.mani .foot',start:'top 90%'}});
+
+  // ---- philosophy horizontal scroll (RTL: track moves right)
+  const track=$('#track');
+  const dist=()=>track.scrollWidth-innerWidth;
+  const hz=gsap.to(track,{x:()=>dist(),ease:'none',scrollTrigger:{trigger:'#phil',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1,
+    onUpdate:s=>gsap.set('#philProg',{scaleX:s.progress})}});
+  $$('.panel').slice(1).forEach(p=>{
+    gsap.from(p.querySelectorAll('.k,h2,p'),{y:50,opacity:0,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:p,containerAnimation:hz,start:'right 60%'}});
+    gsap.from(p.querySelector('.art svg,.wvr'),{scale:.6,rotate:-20,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:p,containerAnimation:hz,start:'right 55%'}});
+  });
+  gsap.from('.panel:first-child .k,.panel:first-child h2,.panel:first-child p',{y:50,opacity:0,stagger:.12,duration:1,scrollTrigger:{trigger:'#phil',start:'top 60%'}});
+  gsap.to('.spin',{rotate:360,duration:24,repeat:-1,ease:'none',transformOrigin:'50% 50%'});
+  gsap.to('.wvr',{backgroundPositionX:'-=520px',duration:10,repeat:-1,ease:'none'});
+  gsap.to('.ring',{rotate:360,duration:60,repeat:-1,ease:'none'});
+
+  // ---- services rows
+  gsap.from('#svcList .row',{y:60,opacity:0,stagger:.1,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#svcList',start:'top 82%'}});
+
+  // ---- letter: rises, unfolds, lines reveal
+  const lt=gsap.timeline({scrollTrigger:{trigger:'#letter',start:'top 65%'}});
+  lt.from('#paper',{y:160,rotate:-6,scale:.85,opacity:0,duration:1.4,ease:'expo.out'})
+    .from('#paper .ln span',{yPercent:110,stagger:.18,duration:1,ease:'power4.out'},'-=.7')
+    .from('#paper .sig',{opacity:0,x:-20,duration:.8},'-=.4');
+  gsap.to('#paper',{y:-60,rotate:1.5,ease:'none',scrollTrigger:{trigger:'#letter',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.to('.bgw.t',{backgroundPositionX:'-=730px',ease:'none',scrollTrigger:{trigger:'#letter',scrub:true}});
+  gsap.to('.bgw.b',{backgroundPositionX:'+=730px',ease:'none',scrollTrigger:{trigger:'#letter',scrub:true}});
+  gsap.to('footer .bigw',{backgroundPositionX:'-=550px',duration:18,repeat:-1,ease:'none'});
+
+  // ---- marquee with scroll velocity
+  const m1=gsap.to('#mq1',{xPercent:25,duration:30,repeat:-1,ease:'none'});
+  const m2=gsap.fromTo('#mq2',{xPercent:25},{xPercent:0,duration:30,repeat:-1,ease:'none'});
+  ScrollTrigger.create({onUpdate:s=>{const v=gsap.utils.clamp(-6,6,s.getVelocity()/300);gsap.to([m1,m2],{timeScale:1+Math.abs(v),duration:.3,overwrite:true});gsap.to([m1,m2],{timeScale:1,duration:1.2,delay:.3})}});
+
+  // ---- contact
+  gsap.from('#ctaTitle',{y:80,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#contact',start:'top 70%'}});
+  gsap.from('.btns .btn',{y:30,opacity:0,stagger:.1,duration:.8,scrollTrigger:{trigger:'.btns',start:'top 92%'}});
+
+  // ---- magnetic buttons + cursor
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const cur=$('#cur');const xs=gsap.quickTo(cur,'x',{duration:.25,ease:'power3'}),ys=gsap.quickTo(cur,'y',{duration:.25,ease:'power3'});
+    addEventListener('pointermove',e=>{xs(e.clientX);ys(e.clientY);cur.style.opacity=1});
+    $$('a,.row').forEach(el=>{el.addEventListener('pointerenter',()=>gsap.to(cur,{scale:3.2,duration:.3}));el.addEventListener('pointerleave',()=>gsap.to(cur,{scale:1,duration:.3}))});
+    $$('.mag').forEach(b=>{
+      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.4})});
+      b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'}));
+    });
+  }
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
