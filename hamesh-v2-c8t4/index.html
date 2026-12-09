@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>هامش | مساحة للأفكار التي تستحق أن تُرى وتُروى</title>
+<meta name="claude:search" content="Arabic website for Hamesh, a Saudi cultural, literary and heritage content and marketing studio. Visitors scroll an animated story: a wax seal intro, a night Riyadh hero, a hanging lamp lighting a manifesto, a stack of old TVs introducing its programmes, the calligraphic logo assembling from its parts, a sealed parchment letter, services, a moving gallery of brand mockups and a contact section. Burgundy, ivory and charcoal with wave patterns, animated with GSAP.">
+<meta name="description" content="هامش — مساحة للأفكار التي تستحق أن تُرى وتُروى. منصة إنتاج ثقافي وأدبي تروي حكايات الناس وتحتفي بالموروث السعودي.">
+<meta name="theme-color" content="#111111">
+<meta property="og:title" content="هامش | مساحة للأفكار التي تستحق أن تُرى وتُروى">
+<meta property="og:description" content="منصة إنتاج ثقافي وأدبي تروي حكايات الناس وتحتفي بالموروث السعودي.">
+<meta property="og:image" content="assets/img/logo-3.webp">
+<link rel="icon" href="assets/img/logo-3.webp">
+<link rel="preload" href="assets/lyon-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/seal.webp" as="image">
+<link rel="preload" href="assets/img/cover-m.webp" as="image" media="(max-width:899px)">
+<style>
+/* VOICE: أدبي، هادئ، فخم — كتاب قديم يُفتح ليلًا على حكاية.
+   IDEA: الهامش: المساحة حول المتن حيث تولد الحكايات الأخرى؛ كل قسم «صفحة» من دليل الهوية نفسه.
+   PICTURE: صور الهوية الأصلية (الرياض ليلًا، المصباح، التلفزيونات، القلم، الختم، الورقة) تتحرك وتُبنى أمام الزائر.
+   COLOUR+TYPE: Deep Burgundy #661E31، Warm Ivory #EBDED2، Charcoal #111111؛ Lyon Arabic Display (400–900) + Talheen Brush/Pencil.
+   LAYOUT: الجوال أولًا؛ مشاهد كاملة العرض، عناوين «هامش | …» كما في الدليل. */
+@font-face{font-family:Lyon;src:url(assets/lyon-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lyon;src:url(assets/lyon-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Lyon;src:url(assets/lyon-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Lyon;src:url(assets/lyon-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Brush;src:url(assets/talheen-brush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pencil;src:url(assets/talheen-pencil.woff2) format("woff2");font-display:swap}
+:root{--bur:#661E31;--ivo:#EBDED2;--lamp:#E8DED1;--ink:#111111;--mut:#5b4a4e;--e:cubic-bezier(.76,0,.24,1);--pad:clamp(20px,5.5vw,72px);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--ivo);color:var(--ink);font:400 17px/1.95 Lyon,"Noto Naskh Arabic",Tahoma,serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}h2,h3{font-weight:500;line-height:1.3;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.kicker{font-size:15px;display:flex;gap:.5em;align-items:center;opacity:.8;margin-bottom:22px}.kicker b{font-weight:500}
+.h2{font-size:clamp(30px,6.6vw,60px)}
+.wv{pointer-events:none;overflow:hidden}
+.wv::before{content:"";position:absolute;top:0;bottom:0;left:-628px;right:0;background:var(--wi) 0 0/628px 100% repeat-x;animation:wv var(--sp,28s) linear infinite;will-change:transform}
+.wv.r::before{animation-direction:reverse}
+@keyframes wv{to{transform:translateX(628px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');window.__ldKill=setTimeout(function(){var l=document.getElementById('ld');if(l){l.remove();document.documentElement.classList.add('nojs-anim')}},4500)</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 621 193"><path fill-rule="evenodd" d="M258.5 187.5C267.5 185.6 279.8 179.5 287.7 173.0C298.3 164.2 308.6 148.7 313.4 134.5C315.0 129.7 315.3 129.4 322.9 125.8C327.1 123.8 332.9 120.1 335.7 117.5C340.7 113.1 340.9 113.0 341.6 115.2C344.1 123.2 351.3 128.9 359.1 129.0C366.2 129.0 377.0 121.3 384.6 110.7L386.6 107.8L386.2 114.3C386.0 117.9 386.3 122.4 386.9 124.3C389.3 131.4 398.2 139.4 413.2 147.8L418.8 151.0L426.6 138.3C435.6 123.6 437.6 117.2 436.0 108.0C434.4 99.4 429.4 90.3 422.0 82.8C416.5 77.1 414.9 76.0 412.1 76.0C407.2 76.0 405.6 77.3 398.5 86.9C387.7 101.7 380.3 106.9 369.5 107.7C358.8 108.5 352.7 103.1 351.4 91.9L350.7 86.0L347.3 91.5C344.5 95.9 342.6 97.7 338.1 100.0C329.9 104.1 321.5 106.0 311.6 106.0C300.5 106.0 291.3 103.9 281.9 99.2C275.3 95.9 274.2 95.0 271.8 90.3L269.2 85.0L266.1 91.6C262.5 99.3 260.0 107.3 260.0 111.0C260.0 120.9 278.0 129.6 299.6 130.2C304.8 130.4 309.0 130.8 309.0 131.1C309.0 131.5 306.2 134.4 302.8 137.5C295.2 144.5 284.3 150.0 270.5 153.7C261.5 156.1 258.8 156.3 243.0 156.4C216.7 156.4 202.7 153.1 150.3 134.2C109.1 119.4 92.6 115.4 68.9 114.3C41.1 113.1 22.3 118.7 7.5 132.5C3.5 136.2 4.1 136.0 12.1 131.2C14.1 130.0 18.8 127.9 22.6 126.4C42.8 118.8 64.5 119.3 91.0 128.0C105.6 132.8 115.7 137.4 154.3 156.6C187.2 173.1 200.7 179.0 215.6 183.4C235.5 189.2 245.6 190.2 258.5 187.5ZM382.2 185.5C412.6 183.6 438.6 181.9 439.9 181.8C442.0 181.5 441.6 181.0 436.5 177.6L430.6 173.7L373.0 177.4C341.4 179.5 315.4 181.3 315.2 181.5C314.9 181.8 325.2 188.9 326.2 189.0C326.6 189.0 351.8 187.4 382.2 185.5ZM524.8 159.4C534.0 157.5 547.4 152.8 556.3 148.3L563.1 144.9L568.0 148.5C576.4 154.7 586.2 158.1 598.8 159.4C605.5 160.1 606.7 159.0 612.3 147.2C616.2 139.1 616.5 137.9 616.5 130.0C616.5 122.2 616.2 120.9 612.7 114.0C607.8 104.1 600.9 95.1 591.3 85.9C577.2 72.5 566.0 66.8 560.0 70.0C558.0 71.1 539.6 94.9 540.3 95.6C540.5 95.8 542.2 95.5 544.1 95.0C548.2 93.8 553.7 93.7 554.4 94.8C554.7 95.3 553.8 98.3 552.5 101.6C549.9 107.9 549.2 117.7 550.9 123.7C552.0 127.5 552.5 127.3 535.7 129.5C506.6 133.3 484.3 129.8 474.1 119.8C467.6 113.5 466.9 109.3 464.0 60.8C462.9 41.9 461.9 25.6 461.7 24.5C461.6 23.2 459.3 25.6 453.7 33.0C449.3 38.9 446.2 44.1 446.4 44.9C447.5 48.6 450.2 73.6 452.4 101.6C455.2 135.4 456.2 139.5 463.2 147.4C474.2 160.0 498.5 164.6 524.8 159.4ZM592.0 128.9C583.5 127.5 583.6 127.6 586.4 122.2C587.7 119.6 589.1 115.7 589.5 113.7C589.9 111.7 590.4 110.0 590.7 110.0C591.6 110.0 605.8 120.1 610.0 123.8C612.5 126.0 614.1 128.2 613.7 128.6C612.5 129.9 598.5 130.0 592.0 128.9ZM419.0 120.5C411.1 116.5 403.7 110.1 399.8 104.1C398.3 101.6 397.0 99.2 397.0 98.8C397.0 97.2 408.7 103.9 413.7 108.5C418.7 112.9 426.6 122.7 425.9 123.4C425.7 123.6 422.6 122.3 419.0 120.5ZM561.6 118.5C558.4 116.7 555.3 114.5 554.8 113.5C553.1 110.6 554.8 105.4 558.5 102.1C564.3 97.1 566.1 97.1 576.7 102.3C581.8 104.9 586.0 107.6 586.0 108.2C586.0 110.9 581.9 116.0 577.7 118.4C571.1 122.3 568.4 122.3 561.6 118.5ZM344.2 68.3C346.6 66.8 348.7 65.5 348.9 65.3C349.1 65.2 347.7 63.1 345.8 60.8C343.8 58.4 340.9 54.4 339.3 51.8L336.3 47.0L334.4 49.2C333.3 50.3 329.5 53.4 325.9 55.9L319.3 60.6L322.2 64.0C323.8 65.9 326.7 69.9 328.6 72.8L332.2 78.1L336.0 74.6C338.2 72.7 341.8 69.9 344.2 68.3ZM369.5 76.0C369.8 74.9 372.5 71.0 375.4 67.2L380.7 60.3L376.5 57.7C374.2 56.2 370.2 53.2 367.8 51.0C363.3 47.1 363.3 47.1 362.3 49.3C361.7 50.6 358.9 54.7 356.1 58.4C353.2 62.2 351.0 65.3 351.2 65.4C353.8 66.7 363.2 73.6 365.0 75.5C367.8 78.5 368.7 78.6 369.5 76.0ZM354.2 52.2C355.4 50.2 358.4 46.2 360.6 43.4L364.8 38.2L362.5 37.2C361.2 36.6 357.3 33.7 353.8 30.7L347.4 25.3L345.3 28.9C344.1 30.9 341.2 34.8 338.7 37.6L334.2 42.6L338.3 45.3C340.6 46.7 344.5 49.7 347.0 51.9C349.5 54.1 351.6 55.9 351.7 56.0C351.8 56.0 352.9 54.3 354.2 52.2ZM514.0 43.9C514.0 40.3 514.7 40.0 518.8 41.7C523.2 43.6 536.5 43.9 542.6 42.2C549.3 40.3 554.4 35.8 557.9 28.9C564.2 16.2 561.2 5.4 550.9 4.3C542.4 3.3 534.9 9.2 528.9 21.7L525.9 28.0L522.2 26.5C520.2 25.6 516.1 23.3 513.2 21.4C510.2 19.4 507.6 18.1 507.3 18.4C507.0 18.6 505.8 21.7 504.5 25.3L502.2 31.7L506.0 35.4C508.7 37.9 510.2 40.6 511.1 44.1C512.4 49.1 514.0 49.0 514.0 43.9ZM529.9 27.3C533.5 20.5 543.0 17.4 549.6 20.6C551.7 21.7 553.6 23.1 553.8 23.8C554.4 25.9 547.0 28.2 537.6 28.8C529.0 29.3 528.8 29.2 529.9 27.3Z"/></symbol></defs></svg>
+
+<!-- ===================== LOADER ===================== -->
+<style>
+#ld{position:fixed;inset:0;z-index:200;background:var(--ivo);display:none;place-items:center;overflow:hidden}
+.js #ld{display:grid}
+#ld .seal{width:min(46vw,230px);will-change:transform}
+#ld .cnt{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;font-family:Pencil,Lyon;color:var(--bur);font-size:18px}
+#ld .wv{position:absolute;inset-inline:0;bottom:-2px;height:103px;--wi:url(assets/img/wave-2.webp);--sp:6s;opacity:.18}
+</style>
+<div id="ld" aria-hidden="true">
+  <img class="seal" src="assets/img/seal.webp" alt="" width="400" height="375">
+  <div class="wv" id="ldw"></div>
+  <div class="cnt"><span id="ldn">٠</span></div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<style>
+.hd{position:fixed;top:0;inset-inline:0;z-index:60;padding:calc(10px + env(safe-area-inset-top)) var(--pad) 10px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--ivo);transition:background .5s,color .5s,transform .6s var(--e),box-shadow .5s}
+.hd.solid{background:var(--ivo);color:var(--bur);box-shadow:0 1px 0 rgba(102,30,49,.12)}
+.hd.up{transform:translateY(-105%)}
+.hd .lg{display:block;width:92px;height:44px;fill:currentColor}
+.hd nav{display:none;gap:30px;font-size:16px}
+.hd nav a{position:relative;padding:10px 0}
+.hd nav a::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--e)}
+.hd nav a:hover::after{transform:scaleX(1);transform-origin:right}
+.mb{width:48px;height:48px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;margin-inline-end:-10px}
+.mb i{display:block;width:26px;height:1.6px;background:currentColor;transition:transform .5s var(--e)}
+.mb i+i{margin-top:7px;width:18px;justify-self:end}
+.mb span{display:grid}
+.open .mb i:first-child{transform:translateY(4.3px) rotate(45deg)}.open .mb i+i{width:26px;transform:translateY(-4.3px) rotate(-45deg);margin-top:0}
+.open .hd{color:var(--ivo);background:transparent;box-shadow:none}
+@media(min-width:900px){.hd nav{display:flex}.mb{display:none}.hd .lg{width:110px}}
+/* mobile menu */
+.mm{position:fixed;inset:0;z-index:55;background:var(--bur);color:var(--ivo);display:flex;flex-direction:column;justify-content:center;padding:100px var(--pad) 60px;clip-path:inset(0 0 100% 0);visibility:hidden}
+.mm a{font-size:clamp(34px,10vw,52px);font-weight:500;line-height:1.5;display:block;overflow:hidden}
+.mm a span{display:inline-block}
+.mm small{font-family:Pencil,Lyon;font-size:17px;opacity:.75;margin-top:28px}
+.mm .wv{position:absolute;inset-inline:0;bottom:0;height:103px;--wi:url(assets/img/wave-1.webp);opacity:.3}
+</style>
+<header class="hd" id="hd">
+  <a href="#top" aria-label="هامش — الرئيسية"><svg class="lg"><use href="#logo"/></svg></a>
+  <nav aria-label="القائمة"><a href="#top">الرئيسية</a><a href="#programs">البرامج</a><a href="#library">المكتبة البصرية</a><a href="#about">عن هامش</a><a href="#contact">تواصل معنا</a></nav>
+  <button class="mb" id="mb" aria-label="فتح القائمة" aria-expanded="false"><span><i></i><i></i></span></button>
+</header>
+<div class="mm" id="mm" aria-hidden="true">
+  <a href="#top"><span>الرئيسية</span></a><a href="#programs"><span>البرامج</span></a><a href="#library"><span>المكتبة البصرية</span></a><a href="#about"><span>عن هامش</span></a><a href="#contact"><span>تواصل معنا</span></a>
+  <small>مساحةٌ للأفكار التي تستحق أن تُرى وتُروى</small>
+  <div class="wv"></div>
+</div>
+
+<main id="top">
+<!-- ===================== HERO (cover) ===================== -->
+<style>
+.hero{position:relative;height:100svh;min-height:560px;background:var(--ink);color:var(--ivo);overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.hero .bg{position:absolute;inset:-6% 0 0;z-index:-2}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:24% 35%;filter:saturate(.95) brightness(1.15)}
+@media(min-width:900px){.hero .bg img{object-position:50% 40%}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 55% at 50% 48%,rgba(17,17,17,.55),rgba(17,17,17,.1) 70%),linear-gradient(rgba(17,17,17,.35),transparent 30%,transparent 60%,var(--ink))}
+.hero .in{text-align:center;padding:0 20px;transform:translateY(-3vh)}
+.hero .logo{width:min(78vw,660px);aspect-ratio:621/193;margin-inline:auto;overflow:visible}
+.hero .logo path{fill:var(--ivo);stroke:var(--ivo);stroke-width:1.2}
+.hero .tg{font-family:Pencil,Lyon;font-size:clamp(19px,4.6vw,28px);line-height:1.7;margin-top:clamp(18px,4vh,34px);opacity:.9}
+.hero .tg span{display:block;overflow:hidden}.hero .tg span i{display:block;font-style:normal}
+.hero .wv{position:absolute;inset-inline:0;bottom:0;height:103px;--wi:url(assets/img/wave-3.webp);opacity:.09;--sp:24s}
+.hero .wv.b{bottom:60px;opacity:.05;--sp:34s}
+.cue{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;opacity:.75}
+.cue i{width:1px;height:40px;background:linear-gradient(var(--ivo),transparent);transform-origin:top;animation:cue 2.2s var(--e) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<section class="hero" id="hero">
+  <div class="bg" id="heroBg"><img src="assets/img/cover-m.webp" srcset="assets/img/cover-m.webp 900w, assets/img/cover.webp 1600w" sizes="100vw" alt="" width="900" height="773" fetchpriority="high"></div>
+  <div class="in">
+    <h1 aria-label="هامش"><svg class="logo" id="heroLogo" viewBox="0 0 621 193" aria-hidden="true"><path id="heroPath" fill-rule="evenodd" d="M258.5 187.5C267.5 185.6 279.8 179.5 287.7 173.0C298.3 164.2 308.6 148.7 313.4 134.5C315.0 129.7 315.3 129.4 322.9 125.8C327.1 123.8 332.9 120.1 335.7 117.5C340.7 113.1 340.9 113.0 341.6 115.2C344.1 123.2 351.3 128.9 359.1 129.0C366.2 129.0 377.0 121.3 384.6 110.7L386.6 107.8L386.2 114.3C386.0 117.9 386.3 122.4 386.9 124.3C389.3 131.4 398.2 139.4 413.2 147.8L418.8 151.0L426.6 138.3C435.6 123.6 437.6 117.2 436.0 108.0C434.4 99.4 429.4 90.3 422.0 82.8C416.5 77.1 414.9 76.0 412.1 76.0C407.2 76.0 405.6 77.3 398.5 86.9C387.7 101.7 380.3 106.9 369.5 107.7C358.8 108.5 352.7 103.1 351.4 91.9L350.7 86.0L347.3 91.5C344.5 95.9 342.6 97.7 338.1 100.0C329.9 104.1 321.5 106.0 311.6 106.0C300.5 106.0 291.3 103.9 281.9 99.2C275.3 95.9 274.2 95.0 271.8 90.3L269.2 85.0L266.1 91.6C262.5 99.3 260.0 107.3 260.0 111.0C260.0 120.9 278.0 129.6 299.6 130.2C304.8 130.4 309.0 130.8 309.0 131.1C309.0 131.5 306.2 134.4 302.8 137.5C295.2 144.5 284.3 150.0 270.5 153.7C261.5 156.1 258.8 156.3 243.0 156.4C216.7 156.4 202.7 153.1 150.3 134.2C109.1 119.4 92.6 115.4 68.9 114.3C41.1 113.1 22.3 118.7 7.5 132.5C3.5 136.2 4.1 136.0 12.1 131.2C14.1 130.0 18.8 127.9 22.6 126.4C42.8 118.8 64.5 119.3 91.0 128.0C105.6 132.8 115.7 137.4 154.3 156.6C187.2 173.1 200.7 179.0 215.6 183.4C235.5 189.2 245.6 190.2 258.5 187.5ZM382.2 185.5C412.6 183.6 438.6 181.9 439.9 181.8C442.0 181.5 441.6 181.0 436.5 177.6L430.6 173.7L373.0 177.4C341.4 179.5 315.4 181.3 315.2 181.5C314.9 181.8 325.2 188.9 326.2 189.0C326.6 189.0 351.8 187.4 382.2 185.5ZM524.8 159.4C534.0 157.5 547.4 152.8 556.3 148.3L563.1 144.9L568.0 148.5C576.4 154.7 586.2 158.1 598.8 159.4C605.5 160.1 606.7 159.0 612.3 147.2C616.2 139.1 616.5 137.9 616.5 130.0C616.5 122.2 616.2 120.9 612.7 114.0C607.8 104.1 600.9 95.1 591.3 85.9C577.2 72.5 566.0 66.8 560.0 70.0C558.0 71.1 539.6 94.9 540.3 95.6C540.5 95.8 542.2 95.5 544.1 95.0C548.2 93.8 553.7 93.7 554.4 94.8C554.7 95.3 553.8 98.3 552.5 101.6C549.9 107.9 549.2 117.7 550.9 123.7C552.0 127.5 552.5 127.3 535.7 129.5C506.6 133.3 484.3 129.8 474.1 119.8C467.6 113.5 466.9 109.3 464.0 60.8C462.9 41.9 461.9 25.6 461.7 24.5C461.6 23.2 459.3 25.6 453.7 33.0C449.3 38.9 446.2 44.1 446.4 44.9C447.5 48.6 450.2 73.6 452.4 101.6C455.2 135.4 456.2 139.5 463.2 147.4C474.2 160.0 498.5 164.6 524.8 159.4ZM592.0 128.9C583.5 127.5 583.6 127.6 586.4 122.2C587.7 119.6 589.1 115.7 589.5 113.7C589.9 111.7 590.4 110.0 590.7 110.0C591.6 110.0 605.8 120.1 610.0 123.8C612.5 126.0 614.1 128.2 613.7 128.6C612.5 129.9 598.5 130.0 592.0 128.9ZM419.0 120.5C411.1 116.5 403.7 110.1 399.8 104.1C398.3 101.6 397.0 99.2 397.0 98.8C397.0 97.2 408.7 103.9 413.7 108.5C418.7 112.9 426.6 122.7 425.9 123.4C425.7 123.6 422.6 122.3 419.0 120.5ZM561.6 118.5C558.4 116.7 555.3 114.5 554.8 113.5C553.1 110.6 554.8 105.4 558.5 102.1C564.3 97.1 566.1 97.1 576.7 102.3C581.8 104.9 586.0 107.6 586.0 108.2C586.0 110.9 581.9 116.0 577.7 118.4C571.1 122.3 568.4 122.3 561.6 118.5ZM344.2 68.3C346.6 66.8 348.7 65.5 348.9 65.3C349.1 65.2 347.7 63.1 345.8 60.8C343.8 58.4 340.9 54.4 339.3 51.8L336.3 47.0L334.4 49.2C333.3 50.3 329.5 53.4 325.9 55.9L319.3 60.6L322.2 64.0C323.8 65.9 326.7 69.9 328.6 72.8L332.2 78.1L336.0 74.6C338.2 72.7 341.8 69.9 344.2 68.3ZM369.5 76.0C369.8 74.9 372.5 71.0 375.4 67.2L380.7 60.3L376.5 57.7C374.2 56.2 370.2 53.2 367.8 51.0C363.3 47.1 363.3 47.1 362.3 49.3C361.7 50.6 358.9 54.7 356.1 58.4C353.2 62.2 351.0 65.3 351.2 65.4C353.8 66.7 363.2 73.6 365.0 75.5C367.8 78.5 368.7 78.6 369.5 76.0ZM354.2 52.2C355.4 50.2 358.4 46.2 360.6 43.4L364.8 38.2L362.5 37.2C361.2 36.6 357.3 33.7 353.8 30.7L347.4 25.3L345.3 28.9C344.1 30.9 341.2 34.8 338.7 37.6L334.2 42.6L338.3 45.3C340.6 46.7 344.5 49.7 347.0 51.9C349.5 54.1 351.6 55.9 351.7 56.0C351.8 56.0 352.9 54.3 354.2 52.2ZM514.0 43.9C514.0 40.3 514.7 40.0 518.8 41.7C523.2 43.6 536.5 43.9 542.6 42.2C549.3 40.3 554.4 35.8 557.9 28.9C564.2 16.2 561.2 5.4 550.9 4.3C542.4 3.3 534.9 9.2 528.9 21.7L525.9 28.0L522.2 26.5C520.2 25.6 516.1 23.3 513.2 21.4C510.2 19.4 507.6 18.1 507.3 18.4C507.0 18.6 505.8 21.7 504.5 25.3L502.2 31.7L506.0 35.4C508.7 37.9 510.2 40.6 511.1 44.1C512.4 49.1 514.0 49.0 514.0 43.9ZM529.9 27.3C533.5 20.5 543.0 17.4 549.6 20.6C551.7 21.7 553.6 23.1 553.8 23.8C554.4 25.9 547.0 28.2 537.6 28.8C529.0 29.3 528.8 29.2 529.9 27.3Z"/></svg></h1>
+    <p class="tg" id="heroTg"><span><i>مساحةٌ للأفكار التي</i></span><span><i>تستحق أن تُرى وتُروى</i></span></p>
+  </div>
+  <div class="wv b r"></div><div class="wv" id="heroWv"></div>
+  <div class="cue"><span>انزل للحكاية</span><i></i></div>
+</section>
+
+<!-- ===================== LAMP / MANIFESTO ===================== -->
+<style>
+.lampS{position:relative;background:var(--lamp);color:var(--bur);overflow:hidden;padding-bottom:clamp(80px,14vh,150px)}
+.lampS .lp{width:min(84vw,420px);margin-inline:auto;transform-origin:50% 0;position:relative;z-index:2}
+.lampS .lp img{width:100%;margin-top:-8%;-webkit-mask:linear-gradient(#000 62%,transparent 98%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 62%,transparent 98%) intersect,linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.lampS .light{position:absolute;left:50%;top:clamp(150px,40vw,300px);translate:-50% 0;width:min(140vw,1000px);aspect-ratio:1.3;background:radial-gradient(50% 55% at 50% 0,rgba(255,244,214,.75),rgba(255,240,210,.25) 45%,transparent 72%);pointer-events:none;opacity:0;z-index:1}
+.lampS .txt{position:relative;z-index:3;text-align:center;max-width:860px;margin:clamp(-10px,-2vw,0px) auto 0;padding-inline:var(--pad)}
+.lampS .logoS{width:min(56vw,300px);aspect-ratio:621/193;fill:var(--bur);margin:0 auto 26px}
+.lampS .big{font-size:clamp(22px,5.4vw,38px);line-height:1.8}
+.lampS .big .word{opacity:.13}
+.lampS .end{font-family:Pencil,Lyon;font-size:clamp(17px,4vw,22px);margin-top:30px;opacity:.85}
+</style>
+<section class="lampS" id="about">
+  <div class="lp" id="lamp"><img src="assets/img/lamp.webp" alt="مصباح معلّق" width="900" height="592" loading="lazy"></div>
+  <div class="light" id="light"></div>
+  <div class="txt">
+    <svg class="logoS" aria-hidden="true"><use href="#logo"/></svg>
+    <p class="big" id="mani">في هامش، نرى الإبداع في التفاصيل التي قد تمرّ دون أن يلتفت إليها أحد، ونؤمن بأن وراء كل فكرة عالمًا يستحق الاكتشاف. نعيد صياغة الحكايات، ونمنح الكلمات روحًا والصور معنى، لنصنع محتوى يمزج بين الثقافة والفن والأدب والسينما، ويأخذك إلى مساحات جديدة من التأمل والدهشة.</p>
+    <p class="end">هنا لا نكتفي برواية الحكايات، بل نمنحها حياةً تُرى، وأثرًا يبقى.</p>
+  </div>
+</section>
+
+<!-- ===================== TVs / PLATFORM ===================== -->
+<style>
+.tv{position:relative;background:#fff;overflow:hidden;padding:clamp(70px,12vh,140px) 0 clamp(60px,10vh,120px)}
+.tv .grid{display:grid;gap:30px;align-items:center}
+.tv .stack{position:relative;width:min(88vw,520px);margin-inline:auto}
+.tv .stack img{width:100%}
+.tv .glow{position:absolute;inset:4%;background:radial-gradient(closest-side,rgba(255,205,150,.45),transparent);opacity:0;z-index:-1}
+.tv .off{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.tv .bigL{position:absolute;top:clamp(60px,10vh,120px);inset-inline-start:0;width:clamp(520px,120vw,1300px);aspect-ratio:621/193;fill:var(--bur);opacity:.07;pointer-events:none}
+.tv .copy{color:var(--ink);text-align:center}
+.tv .copy .kicker{justify-content:center;color:var(--bur)}
+.tv .copy h2{color:var(--bur)}
+.tv .copy p{max-width:30em;margin:18px auto 0;color:var(--mut)}
+@media(min-width:900px){.tv .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.tv .copy{text-align:start}.tv .copy .kicker{justify-content:flex-start}.tv .copy p{margin-inline:0}}
+</style>
+<section class="tv" id="platform">
+  <svg class="bigL" id="tvLogo" aria-hidden="true"><use href="#logo"/></svg>
+  <div class="wrap grid">
+    <div class="copy">
+      <div class="kicker"><b>هامش</b>|<span>المنصة</span></div>
+      <h2 class="h2">الروح العربية،<br>بلغةٍ فنية جديدة</h2>
+      <p>منصة ترى في الثقافة والأدب والفلسفة والسينما مساحاتٍ متصلة للإبداع. لا نكتفي بتقديم المعرفة أو سرد الحكايات، بل نعيد صياغتها بأساليب معاصرة تجمع بين الكلمة والصورة والحركة.</p>
+    </div>
+    <div class="stack" id="tvStack"><div class="glow" id="tvGlow"></div><img src="assets/img/tvs.webp" alt="شاشات تلفزيون قديمة تعرض برامج هامش" width="700" height="911" loading="lazy"><div class="off" id="tvOff"></div></div>
+  </div>
+</section>
+
+<!-- ===================== PROGRAMS ===================== -->
+<style>
+.pg{background:var(--bur);color:var(--ivo);position:relative;overflow:hidden}
+.pg .head{padding:clamp(70px,12vh,120px) var(--pad) 30px;max-width:1240px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.pg .head p{max-width:26em;opacity:.8;font-size:16px}
+.rail{display:flex;gap:16px;padding:10px var(--pad) clamp(70px,12vh,120px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(78vw,340px);scroll-snap-align:center;background:var(--ivo);color:var(--ink);border-radius:18px;overflow:hidden;position:relative}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.card .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.2s var(--e)}
+.card:hover .ph img{transform:scale(1.22)}
+.card .ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.6}
+.card .play{position:absolute;bottom:14px;inset-inline-start:14px;width:46px;height:46px;border-radius:50%;background:var(--ivo);display:grid;place-items:center;z-index:2;transition:transform .5s var(--e)}
+.card .play::before{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--bur);margin-left:4px}
+.card:hover .play{transform:scale(1.12)}
+.card .tx{padding:18px 20px 22px}
+.card .tag{display:inline-block;font-size:13px;background:var(--bur);color:var(--ivo);border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.card h3{font-size:22px}
+.card p{font-size:15px;line-height:1.8;color:var(--mut);margin-top:6px}
+.pg .wv{position:absolute;inset-inline:0;top:0;height:103px;--wi:url(assets/img/wave-1.webp);opacity:.1}
+.pg .hint{font-size:14px;opacity:.7;padding-inline:var(--pad);margin-top:-50px;padding-bottom:40px}
+@media(min-width:900px){.pg .hint{display:none}.pin-on .rail{overflow:visible;scroll-snap-type:none;width:max-content}}
+</style>
+<section class="pg" id="programs">
+  <div class="wv"></div>
+  <div class="head">
+    <div><div class="kicker"><b>هامش</b>|<span>البرامج</span></div><h2 class="h2">برامج هامش</h2></div>
+    <p>صيغٌ متعددة لحكاية واحدة: صوتٌ يُصغى إليه، وحوارٌ يُفكَّر فيه، وصورةٌ تبقى.</p>
+  </div>
+  <div class="rail" id="rail">
+    <article class="card"><div class="ph"><img src="assets/img/tv-podcast.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="tx"><span class="tag">بودكاست</span><h3>بودكاست هامش</h3><p>أحاديث هادئة عن الكتب والأفكار والناس، لمن يحب أن يستمع لما وراء السطور.</p></div></article>
+    <article class="card"><div class="ph"><img src="assets/img/tv-talk.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="tx"><span class="tag">برنامج حواري</span><h3>على هامش الفكرة</h3><p>حوارات معمّقة مع مبدعين ومفكرين حول الثقافة والإبداع وتجاربهم الإنسانية.</p></div></article>
+    <article class="card"><div class="ph"><img src="assets/img/tv-film.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="tx"><span class="tag">وثائقي</span><h3>كواليس الإنتاج</h3><p>كيف تولد الحكاية؟ رحلة خلف الكاميرا من الفكرة الأولى حتى الشاشة.</p></div></article>
+    <article class="card"><div class="ph"><img src="assets/img/tv-food.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="tx"><span class="tag">موروث</span><h3>حكاية المائدة</h3><p>الموروث السعودي كما تحكيه الأطباق والبيوت والأيادي التي تصنعها.</p></div></article>
+    <article class="card"><div class="ph"><img src="assets/img/tv-social.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="tx"><span class="tag">محتوى رقمي</span><h3>هامش القصير</h3><p>قصص الناس في دقيقة: محتوى قصير للمنصات، بروح أدبية وإيقاع اليوم.</p></div></article>
+    <article class="card"><div class="ph"><img src="assets/img/tv-sport.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><div class="tx"><span class="tag">حكايات</span><h3>ما وراء الملعب</h3><p>الرياضة كحكاية إنسانية: الجمهور، والذاكرة، واللحظات التي لا تُنسى.</p></div></article>
+  </div>
+  <p class="hint">اسحب لمشاهدة البرامج ←</p>
+</section>
+
+<!-- ===================== LOGO ANATOMY ===================== -->
+<style>
+.an{background:var(--ivo);color:var(--bur);position:relative;overflow:hidden}
+.an .pinbox{min-height:100svh;display:grid;align-content:center;gap:clamp(26px,5vh,48px);padding:90px var(--pad) 60px;text-align:center}
+.an .stage{position:relative;width:min(90vw,820px);aspect-ratio:621/193;margin-inline:auto}
+.an .ghost{position:absolute;inset:0;width:100%;height:100%;fill:transparent;stroke:rgba(102,30,49,.35);stroke-width:1;stroke-dasharray:4 5}
+.an .full{position:absolute;inset:0;width:100%;height:100%;fill:var(--bur);opacity:0}
+.an .pc{position:absolute;will-change:transform}
+.an .pc img{width:100%}
+.an .lab{position:absolute;font-size:clamp(11px,2.6vw,15px);white-space:nowrap;color:var(--ink);opacity:0;display:flex;align-items:center;gap:6px}
+.an .lab::before{content:"";width:clamp(14px,3vw,30px);height:1px;background:var(--bur)}
+.an .cap p{max-width:34em;margin:14px auto 0;color:var(--mut);font-size:16px}
+.an .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(102,30,49,.18) 1px,transparent 1.4px);background-size:22px 22px;opacity:.5;pointer-events:none;-webkit-mask:radial-gradient(60% 55% at 50% 50%,#000,transparent);mask:radial-gradient(60% 55% at 50% 50%,#000,transparent)}
+</style>
+<section class="an" id="anatomy">
+  <div class="grid"></div>
+  <div class="pinbox" id="anPin">
+    <div class="cap"><div class="kicker" style="justify-content:center"><b>هامش</b>|<span>بناء الشعار والخط العربي</span></div>
+      <h2 class="h2">أصالة الحرف، وجرأة المعالجة</h2></div>
+    <div class="stage" id="stage">
+      <svg class="ghost" viewBox="0 0 621 193" aria-hidden="true"><use href="#logo"/></svg>
+      <svg class="full" id="fullLogo" viewBox="0 0 621 193" aria-hidden="true"><use href="#logo"/></svg>
+      <div class="pc" id="pc1" style="left:51.53%;top:12.95%;width:9.5%"><img src="assets/img/piece-1.webp" alt=""></div>
+      <div class="pc" id="pc2" style="left:51.2%;top:89.6%;width:19.97%"><img src="assets/img/piece-2.webp" alt=""></div>
+      <div class="pc" id="pc3" style="left:78.74%;top:39.4%;width:20.77%"><img src="assets/img/piece-3.webp" alt=""></div>
+      <span class="lab" id="lb1" style="left:62%;top:-6%">هندسة النقاط</span>
+      <span class="lab" id="lb2" style="left:72%;top:104%">انسيابية الخط</span>
+      <span class="lab" id="lb3" style="left:2%;top:96%">كتل الحروف</span>
+    </div>
+    <div class="cap"><p>مخطوطة عربية مخصّصة، بكتل حروف قوية وانحناءات مرنة تُنشئ توازنًا بين الثبات والحركة. النقاط الثلاث تكوينٌ ماسيٌّ متوازن، يضيف إلى الحرف بُعدًا هندسيًا يتباين مع حريته.</p></div>
+  </div>
+</section>
+
+<!-- ===================== PENCIL / TYPE ===================== -->
+<style>
+.pen{background:#fff;overflow:hidden;padding:clamp(40px,8vh,90px) 0 clamp(60px,10vh,110px)}
+.pen .ph{width:min(100%,1200px);margin-inline:auto;overflow:hidden}
+.pen .ph img{width:100%;transform-origin:50% 60%}
+.pen .fonts{display:grid;gap:12px;margin-top:20px}
+.pen .f{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid rgba(17,17,17,.12);padding:12px 0;color:var(--ink)}
+.pen .f b{font-weight:inherit;font-size:clamp(26px,6vw,44px);color:var(--bur);line-height:1.3}
+.pen .f span{font-size:14px;color:var(--mut);white-space:nowrap}
+</style>
+<section class="pen">
+  <div class="ph"><img id="pencil" src="assets/img/pencil.webp" alt="قلم رصاص يكتب شعار هامش" width="1400" height="935" loading="lazy"></div>
+  <div class="wrap">
+    <div class="fonts" id="fonts">
+      <div class="f"><b style="font-family:Brush">أبجد هوز — حكايات</b><span>Talheen Brush</span></div>
+      <div class="f"><b style="font-family:Pencil">أبجد هوز — حكايات</b><span>Talheen Pencil</span></div>
+      <div class="f"><b style="font-weight:400">أبجد هوز — حكايات</b><span>Lyon Arabic Display</span></div>
+      <div class="f"><b style="font-weight:900">أبجد هوز — حكايات</b><span>Lyon Arabic Black</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LETTER + PATTERN ===================== -->
+<style>
+.lt{background:var(--bur);color:var(--ivo);position:relative;overflow:hidden;padding:clamp(110px,16vh,170px) 0 clamp(70px,10vh,120px)}
+.lt .wv{position:absolute;inset-inline:0;height:103px;--wi:url(assets/img/wave-1.webp);opacity:.22}
+.lt .wv.t{top:0}.lt .wv.b{bottom:0}
+.paper{position:relative;width:min(94vw,720px);margin-inline:auto;aspect-ratio:1737/1296}
+@media(min-width:900px){.paper{filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}}
+.paper>img.pp{position:absolute;inset:0;width:100%;height:100%}
+.paper .sl{position:absolute;left:38.57%;top:0;width:23.03%;z-index:3}
+.paper .tx{position:absolute;inset:27% 10% 9%;color:#3d1320;font-size:clamp(11.5px,2.25vw,17px);line-height:1.95;text-align:justify;display:flex;flex-direction:column;justify-content:center;gap:.7em}
+.paper .tx p{overflow:hidden}
+@media(max-width:600px){.paper .tx{inset:26% 9% 8%;font-size:clamp(12.5px,3.5vw,14px);line-height:1.85}.paper .tx p+p{display:none}}
+.lt .pat{display:grid;gap:30px;align-items:center;margin-top:clamp(70px,12vh,130px)}
+.lt .pat .blk{height:clamp(150px,34vw,300px);background:url(assets/img/wave-1.webp) 0 0/auto 33.4% repeat;border-radius:4px;clip-path:inset(0 0 0 100%)}
+.lt .pat p{opacity:.85;max-width:30em}
+.lt .pat svg{width:min(60vw,300px);aspect-ratio:621/193;fill:var(--ivo)}
+@media(min-width:900px){.lt .pat{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+</style>
+<section class="lt" id="letter">
+  <div class="wv t" id="ltw1"></div>
+  <div class="wrap">
+    <div class="kicker" style="justify-content:center;margin-bottom:46px"><b>هامش</b>|<span>الفكرة والفلسفة</span></div>
+    <div class="paper" id="paper">
+      <img class="pp" src="assets/img/paper.webp" alt="" loading="lazy">
+      <img class="sl" id="seal2" src="assets/img/seal.webp" alt="ختم هامش" loading="lazy">
+      <div class="tx">
+        <p><span>يجسّد شعار «هامش» فلسفةً تنطلق من إعادة تعريف الهامش؛ فهو ليس مجرد مساحة جانبية تحيط بالنص، بل فضاءٌ حرّ تولد فيه الأفكار، وتتكشّف من خلاله زوايا جديدة للحكايات والمعرفة والإبداع.</span></p>
+        <p><span>«هامش» ليس ما يبقى خارج الحكاية، بل مساحةٌ تبدأ منها حكايةٌ أخرى؛ مساحةٌ لما وراء السطور، حيث تتحوّل الأفكار إلى حكايات تستحق أن تُرى وتُروى.</span></p>
+      </div>
+    </div>
+    <div class="pat">
+      <div><div class="kicker"><b>هامش</b>|<span>الباترن</span></div><svg aria-hidden="true"><use href="#logo"/></svg>
+        <p style="margin-top:18px">امتدادُ السطر في الشعار صار موجة، والموجة صارت نقشًا يرافقنا في كل مكان؛ كحركة السرد وتدفّق الأفكار التي لا تتوقف عند نهاية السطر.</p></div>
+      <div class="blk" id="patBlk" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="wv b r" id="ltw2"></div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<style>
+.sv{background:var(--ivo);padding:clamp(80px,13vh,150px) 0;position:relative}
+.sv .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:34px;color:var(--bur)}
+.sv .head p{max-width:26em;color:var(--mut);font-size:16px}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:20px 0;border-top:1px solid rgba(102,30,49,.2);position:relative}
+.row:last-child{border-bottom:1px solid rgba(102,30,49,.2)}
+.row .th{width:76px;height:76px;border-radius:12px;overflow:hidden}
+.row .th img{width:100%;height:100%;object-fit:cover}
+.row h3{font-size:clamp(21px,5vw,32px);color:var(--bur);transition:transform .7s var(--e)}
+.row p{font-size:15px;color:var(--mut);line-height:1.8;margin-top:4px}
+@media(min-width:900px){
+ .row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:34px 0;cursor:default}
+ .row .th{position:absolute;width:250px;height:180px;left:12%;top:50%;translate:0 -50%;opacity:0;scale:.85;rotate:-4deg;transition:opacity .45s,scale .7s var(--e),rotate .7s var(--e);z-index:3;pointer-events:none;box-shadow:0 30px 60px rgba(60,10,20,.25)}
+ .row:hover .th{opacity:1;scale:1;rotate:0deg}
+ .row:hover h3{transform:translateX(-18px)}
+ .row p{margin-top:0}
+}
+</style>
+<section class="sv" id="services">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker"><b>هامش</b>|<span>ماذا نصنع</span></div><h2 class="h2">من الفكرة إلى الأثر</h2></div>
+      <p>شركة تسويق وإعلان ثقافي، تنتج محتوى أدبيًا وثقافيًا، وتروي قصص الناس، وتحتفي بالموروث السعودي.</p></div>
+    <div id="rows">
+      <div class="row"><div class="th"><img src="assets/img/sketch.webp" alt="" loading="lazy"></div><div><h3>الإنتاج الثقافي والأدبي</h3><p>نصوص، مقالات وسلاسل تقرّب الأدب والفكر من الناس بلغة اليوم.</p></div></div>
+      <div class="row"><div class="th"><img src="assets/img/tv-talk.webp" alt="" loading="lazy"></div><div><h3>حكايات الناس</h3><p>نلتقط القصص التي تمرّ دون أن يلتفت إليها أحد، ونمنحها صوتًا وصورة.</p></div></div>
+      <div class="row"><div class="th"><img src="assets/img/tv-food.webp" alt="" loading="lazy"></div><div><h3>الموروث السعودي</h3><p>توثيق التراث والعادات والأمكنة، وتقديمها بروح معاصرة تليق بها.</p></div></div>
+      <div class="row"><div class="th"><img src="assets/img/chameleon.webp" alt="" loading="lazy" style="object-position:50% 20%"></div><div><h3>الحملات الإعلانية الثقافية</h3><p>نلوّن الفكرة بلون جمهورها: حملات للجهات والعلامات تنطلق من الثقافة وتصل إلى القلب.</p></div></div>
+      <div class="row"><div class="th"><img src="assets/img/tv-film.webp" alt="" loading="lazy"></div><div><h3>المحتوى المرئي والسينمائي</h3><p>أفلام قصيرة، بودكاست، ومحتوى للمنصات يمزج الصورة والحركة والكلمة.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LIBRARY (gallery marquee) ===================== -->
+<style>
+.lib{background:var(--ink);color:var(--ivo);padding:clamp(80px,13vh,140px) 0;overflow:hidden}
+.lib .head{margin-bottom:40px}
+.lib .head p{opacity:.75;max-width:30em;margin-top:12px;font-size:16px}
+.track{display:flex;gap:14px;width:max-content;padding-block:7px}
+.track figure{margin:0;flex:none;height:clamp(170px,42vw,330px);aspect-ratio:var(--r,1.4);border-radius:14px;overflow:hidden;background:#222}
+.track figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.lib .chip{display:inline-flex;gap:10px;align-items:center;margin-top:34px;font-family:Pencil,Lyon;font-size:18px;opacity:.85}
+</style>
+<section class="lib" id="library">
+  <div class="wrap head"><div class="kicker"><b>هامش</b>|<span>المكتبة البصرية</span></div><h2 class="h2">هويةٌ تُرى في كل التفاصيل</h2><p>من الدفتر إلى الشاشة، ومن الكوب إلى الشارع: هامش حاضرٌ بنفس الروح.</p></div>
+  <div class="track" id="tr1">
+    <figure style="--r:1.05"><img src="assets/img/notebook.webp" alt="دفتر وجهاز لوحي بهوية هامش" loading="lazy"></figure>
+    <figure style="--r:1.85"><img src="assets/img/laptops.webp" alt="موقع هامش على أجهزة لابتوب" loading="lazy"></figure>
+    <figure style="--r:.9"><img src="assets/img/bag.webp" alt="حقيبة هامش" loading="lazy"></figure>
+    <figure style="--r:1.46"><img src="assets/img/stationery.webp" alt="مطبوعات هامش" loading="lazy"></figure>
+    <figure style="--r:1"><img src="assets/img/logo-1.webp" alt="شعار هامش على العاجي" loading="lazy"></figure>
+  </div>
+  <div class="track" id="tr2">
+    <figure style="--r:1.3"><img src="assets/img/cards.webp" alt="بطاقات هامش على الخشب" loading="lazy"></figure>
+    <figure style="--r:1"><img src="assets/img/logo-3.webp" alt="شعار هامش على النبيتي" loading="lazy"></figure>
+    <figure style="--r:1.86"><img src="assets/img/sketch.webp" alt="رسم شعار هامش على جهاز لوحي" loading="lazy"></figure>
+    <figure style="--r:1.3"><img src="assets/img/mug.webp" alt="أكواب هامش" loading="lazy"></figure>
+    <figure style="--r:1.86"><img src="assets/img/phone.webp" alt="حساب هامش على الجوال" loading="lazy"></figure>
+    <figure style="--r:1"><img src="assets/img/logo-4.webp" alt="شعار هامش على الأسود" loading="lazy"></figure>
+  </div>
+  <div class="wrap"><span class="chip">هامش.. لأن بعض الأفكار العظيمة تبدأ خارج السطور</span></div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<style>
+.ct{background:var(--bur);color:var(--ivo);text-align:center;position:relative;overflow:hidden;padding:clamp(90px,14vh,160px) 0 clamp(70px,10vh,110px)}
+.ct .seal3{width:clamp(96px,22vw,140px);margin:0 auto 26px}
+.ct h2{font-size:clamp(40px,11vw,100px);line-height:1.15;font-weight:700}
+.ct h2 em{font-style:normal;font-family:Brush,Lyon;font-weight:400}
+.ct p.l{max-width:30em;margin:20px auto 0;opacity:.85}
+.btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:36px}
+.btn{min-height:56px;min-width:min(100%,300px);display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;padding:0 30px;font-size:17px;border:1px solid rgba(235,222,210,.6);position:relative;overflow:hidden;isolation:isolate;transition:color .5s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ivo);transform:translateY(101%);transition:transform .6s var(--e);z-index:-1;border-radius:inherit}
+.btn:hover{color:var(--bur)}.btn:hover::before{transform:none}
+.btn.s{background:var(--ivo);color:var(--bur);border-color:var(--ivo)}.btn.s::before{background:var(--ink)}.btn.s:hover{color:var(--ivo)}
+.btn:focus-visible,.mb:focus-visible,.hd a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.ct .note{font-size:13px;opacity:.6;margin-top:18px}
+@media(min-width:700px){.btns{flex-direction:row;justify-content:center}.btn{min-width:0}}
+.ct .wv{position:absolute;inset-inline:0;top:0;height:103px;--wi:url(assets/img/wave-1.webp);opacity:.12}
+footer{background:var(--ink);color:var(--ivo);padding:56px 0 calc(28px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+footer .wrap{display:grid;gap:18px;justify-items:center;text-align:center}
+footer svg{width:150px;aspect-ratio:621/193;fill:var(--ivo)}
+footer p{font-size:15px;opacity:.75}
+footer .bw{position:relative;height:103px;margin-top:30px;--wi:url(assets/img/wave-3.webp);opacity:.08}
+@media(min-width:900px){footer .wrap{grid-template-columns:auto 1fr auto;text-align:start;align-items:center}}
+</style>
+<section class="ct" id="contact">
+  <div class="wv"></div>
+  <div class="wrap">
+    <img class="seal3" id="seal3" src="assets/img/seal.webp" alt="" loading="lazy">
+    <h2 id="ctH">عندك <em>حكاية</em>؟<br>نحن نرويها.</h2>
+    <p class="l">جهةٌ ثقافية، علامةٌ تجارية، أو صاحبُ قصةٍ تستحق أن تُروى… اكتب لنا، ودعنا نصنع من الهامش متنًا.</p>
+    <div class="btns">
+      <a class="btn s" href="mailto:hello@hamesh.sa">hello@hamesh.sa</a>
+      <a class="btn" href="https://wa.me/966500000000">واتساب</a>
+      <a class="btn" href="https://instagram.com/">انستغرام</a>
+    </div>
+    <p class="note">بيانات التواصل مؤقتة لحين اعتماد الحسابات الرسمية.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <svg aria-label="هامش"><use href="#logo"/></svg>
+    <p>هامش.. لأن ما وراء السطور يستحق أن يُروى.</p>
+    <p>© <span id="yr">2026</span> هامش</p>
+  </div>
+  <div class="bw wv" id="fw"></div>
+</footer>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/SplitText.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#yr').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const killLoader=()=>{clearTimeout(window.__ldKill);const l=$('#ld');if(l)l.remove()};
+const staticMode=()=>{killLoader();$$('.an .full,.lab').forEach(e=>e.style.opacity=1);$$('.an .pc').forEach(e=>e.style.opacity=0);const p=$('#patBlk');if(p)p.style.clipPath='none';
+  addEventListener('scroll',()=>$('#hd').classList.toggle('solid',scrollY>innerHeight*.8),{passive:true})};
+
+// ---------- mobile menu (works without GSAP too)
+const mb=$('#mb'),mm=$('#mm');let menuOpen=false;
+function setMenu(o){
+  menuOpen=o;document.body.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mm.setAttribute('aria-hidden',!o);
+  document.documentElement.style.overflow=o?'hidden':'';
+  if(window.gsap&&!reduce){
+    if(o){gsap.set(mm,{visibility:'visible'});gsap.to(mm,{clipPath:'inset(0 0 0% 0)',duration:.7,ease:'expo.inOut'});gsap.fromTo('#mm a span',{yPercent:110},{yPercent:0,stagger:.05,duration:.7,ease:'power4.out',delay:.2})}
+    else gsap.to(mm,{clipPath:'inset(0 0 100% 0)',duration:.6,ease:'expo.inOut',onComplete:()=>gsap.set(mm,{visibility:'hidden'})});
+  }else{mm.style.visibility=o?'visible':'hidden';mm.style.clipPath=o?'none':'inset(0 0 100% 0)'}
+}
+mb.addEventListener('click',()=>setMenu(!menuOpen));
+$$('#mm a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+if(!window.gsap||!window.ScrollTrigger||reduce){staticMode();return}
+try{
+gsap.registerPlugin(ScrollTrigger);
+const hasSplit=!!window.SplitText; if(hasSplit)gsap.registerPlugin(SplitText);
+ScrollTrigger.config({ignoreMobileResize:true});
+const mq=gsap.matchMedia(),desk='(min-width:900px)';
+
+// ---------- loader (≈2.2s)
+const ld=$('#ld'),cnt={v:0},hp=$('#heroPath'),L=hp.getTotalLength();
+gsap.set(hp,{strokeDasharray:L,strokeDashoffset:L,fillOpacity:0});
+gsap.set('#heroTg i',{yPercent:110});gsap.set('#hd',{yPercent:-120});
+gsap.set(ld,{clipPath:'inset(0 0 0% 0)'});
+gsap.timeline({onComplete:killLoader})
+  .from('#ld .seal',{scale:2.4,rotate:-28,opacity:0,duration:.7,ease:'power4.in'})
+  .to('#ld .seal',{scaleX:1.07,scaleY:.93,duration:.08,yoyo:true,repeat:1})
+  .to(cnt,{v:100,duration:.9,ease:'power2.inOut',onUpdate:()=>{$('#ldn').textContent=ar(Math.round(cnt.v))}},'-=.3')
+  .to('#ld .seal',{scale:.85,opacity:0,duration:.35,ease:'power2.in'})
+  .to(ld,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'},'-=.05')
+  .fromTo('#heroBg',{scale:1.2},{scale:1,duration:2,ease:'expo.out'},'-=.6')
+  .to(hp,{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'},'-=1.8')
+  .to(hp,{fillOpacity:1,strokeWidth:0,duration:.6},'-=.4')
+  .to('#heroTg i',{yPercent:0,stagger:.1,duration:.9,ease:'power4.out'},'-=.6')
+  .to('#hd',{yPercent:0,duration:.8,ease:'expo.out'},'-=.7');
+
+// ---------- header
+ScrollTrigger.create({trigger:'#hero',start:'bottom 70px',onEnter:()=>$('#hd').classList.add('solid'),onLeaveBack:()=>$('#hd').classList.remove('solid')});
+let ly=0;ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const y=s.scroll();if(!menuOpen)$('#hd').classList.toggle('up',y>ly+4&&y>innerHeight);if(y<ly-4)$('#hd').classList.remove('up');ly=y}});
+
+// ---------- hero parallax
+gsap.to('#heroBg',{yPercent:15,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero .in',{yPercent:-35,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+
+// ---------- lamp
+gsap.from('#lamp',{yPercent:-60,duration:1.4,ease:'elastic.out(1,.5)',scrollTrigger:{trigger:'.lampS',start:'top 80%'}});
+gsap.fromTo('#lamp',{rotate:5},{rotate:-5,ease:'none',scrollTrigger:{trigger:'.lampS',start:'top bottom',end:'bottom top',scrub:1}});
+gsap.timeline({scrollTrigger:{trigger:'.lampS',start:'top 50%'}})
+  .to('#light',{opacity:.9,duration:.07}).to('#light',{opacity:.15,duration:.07}).to('#light',{opacity:1,duration:.08}).to('#light',{opacity:.3,duration:.05}).to('#light',{opacity:1,duration:.4});
+const words=()=>{
+  let w;
+  if(hasSplit){w=new SplitText('#mani',{type:'words',wordsClass:'word'}).words}
+  else{const m=$('#mani');m.innerHTML=m.textContent.trim().split(/\s+/).map(x=>'<span class="word">'+x+'</span>').join(' ');w=$$('#mani .word')}
+  gsap.to(w,{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'#mani',start:'top 75%',end:'bottom 55%',scrub:true}});
+  ScrollTrigger.refresh();
+};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(words);
+gsap.from('.lampS .logoS,.lampS .end',{opacity:0,y:24,duration:1,stagger:.2,scrollTrigger:{trigger:'.lampS .logoS',start:'top 85%'}});
+
+// ---------- TVs power on
+gsap.timeline({scrollTrigger:{trigger:'#tvStack',start:'top 80%'}})
+  .from('#tvStack img',{y:100,opacity:0,duration:1,ease:'expo.out'})
+  .to('#tvOff',{opacity:.85,duration:.06},'-=.35').to('#tvOff',{opacity:0,duration:.06}).to('#tvOff',{opacity:.5,duration:.05}).to('#tvOff',{opacity:0,duration:.4})
+  .to('#tvGlow',{opacity:1,duration:.8},'<');
+gsap.fromTo('#tvLogo',{xPercent:25},{xPercent:-20,ease:'none',scrollTrigger:{trigger:'#platform',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('#platform .copy > *',{y:36,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#platform .copy',start:'top 82%'}});
+
+// ---------- programs
+mq.add(desk,()=>{
+  const sec=$('#programs'),rail=$('#rail');sec.classList.add('pin-on');
+  const dist=()=>Math.max(0,rail.scrollWidth-innerWidth);
+  gsap.to(rail,{x:()=>dist(),ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+  return()=>{sec.classList.remove('pin-on');gsap.set(rail,{clearProps:'x'})};
+});
+gsap.from('#rail .card',{y:60,opacity:0,stagger:.07,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#rail',start:'top 88%'}});
+gsap.from('#programs .head > *',{y:26,opacity:0,stagger:.1,duration:.8,scrollTrigger:{trigger:'#programs',start:'top 75%'}});
+
+// ---------- logo anatomy (pinned on desktop, simple scrub on phones)
+const anTl=()=>gsap.timeline()
+  .from('#pc1',{xPercent:-260,yPercent:-260,rotate:-140,scale:2.2,opacity:0,ease:'power2.out'},0)
+  .from('#pc2',{xPercent:120,yPercent:700,rotate:40,scale:1.6,opacity:0,ease:'power2.out'},.05)
+  .from('#pc3',{xPercent:160,yPercent:-120,rotate:90,scale:1.8,opacity:0,ease:'power2.out'},.1)
+  .to('#lb1',{opacity:1,duration:.2},.55).to('#lb2',{opacity:1,duration:.2},.6)
+  .to('#fullLogo',{opacity:1,duration:.35},.75).to('#lb3',{opacity:1,duration:.2},.8)
+  .to('.an .ghost',{opacity:0,duration:.3},.8).to('.an .pc',{opacity:0,duration:.25},.82);
+mq.add(desk,()=>{ScrollTrigger.create({trigger:'#anatomy',start:'top top',end:'+=130%',pin:'#anPin',scrub:1,animation:anTl()})});
+mq.add('(max-width:899px)',()=>{ScrollTrigger.create({trigger:'#stage',start:'top 85%',end:'top 25%',scrub:.6,animation:anTl()})});
+
+// ---------- pencil + fonts
+gsap.fromTo('#pencil',{scale:1.2},{scale:1,ease:'none',scrollTrigger:{trigger:'.pen',start:'top bottom',end:'center center',scrub:true}});
+gsap.from('#fonts .f',{x:50,opacity:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#fonts',start:'top 88%'}});
+
+// ---------- letter + seal
+gsap.timeline({scrollTrigger:{trigger:'#paper',start:'top 78%'}})
+  .from('#paper',{y:120,rotate:-4,opacity:0,duration:1,ease:'expo.out'})
+  .from('#seal2',{scale:3,rotate:-40,opacity:0,duration:.5,ease:'power4.in'},'-=.3')
+  .to('#paper',{keyframes:{x:[-5,4,-2,0]},duration:.25})
+  .from('#paper .tx p span',{yPercent:100,opacity:0,stagger:.18,duration:.9,ease:'power4.out'},'-=.1');
+gsap.to('#patBlk',{clipPath:'inset(0 0 0 0%)',ease:'none',scrollTrigger:{trigger:'#patBlk',start:'top 88%',end:'top 40%',scrub:true}});
+
+// ---------- services
+gsap.from('#rows .row',{y:40,opacity:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#rows',start:'top 88%'}});
+
+// ---------- library marquee (transform only, paused off-screen)
+const mk=(el,dir)=>{const t=$(el);t.innerHTML+=t.innerHTML;$$(el+' img').forEach(i=>i.loading='eager');const w=t.scrollWidth/2;return gsap.fromTo(t,{x:dir>0?0:w},{x:dir>0?w:0,duration:40,ease:'none',repeat:-1,paused:true})};
+const r1=mk('#tr1',1),r2=mk('#tr2',-1);
+ScrollTrigger.create({trigger:'#library',start:'top bottom',end:'bottom top',onToggle:s=>{[r1,r2].forEach(t=>s.isActive?t.play():t.pause())},
+  onUpdate:s=>{const v=Math.min(5,Math.abs(s.getVelocity())/400);gsap.to([r1,r2],{timeScale:1+v,duration:.3,overwrite:true});gsap.to([r1,r2],{timeScale:1,duration:1.2,delay:.3})}});
+gsap.from('#library .head > *',{y:26,opacity:0,stagger:.1,duration:.8,scrollTrigger:{trigger:'#library',start:'top 78%'}});
+
+// ---------- contact
+gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 70%'}})
+  .from('#seal3',{scale:2.4,rotate:-30,opacity:0,duration:.6,ease:'power4.in'})
+  .from('#ctH',{y:50,opacity:0,duration:1,ease:'expo.out'},'-=.1')
+  .from('.btns .btn',{y:20,opacity:0,stagger:.08,duration:.6},'-=.6');
+
+// ---------- magnetic buttons
+mq.add('(hover:hover) and (pointer:fine)',()=>{
+  $$('.btn').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});
+    b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.9,ease:'elastic.out(1,.4)'}));
+  });
+});
+addEventListener('load',()=>ScrollTrigger.refresh());
+}catch(err){console.error(err);try{ScrollTrigger.getAll().forEach(t=>t.kill());gsap.globalTimeline.clear();gsap.set('main *,#hd,#heroPath',{clearProps:'transform,opacity,clipPath,filter,fillOpacity,strokeDashoffset,strokeDasharray,visibility'})}catch(e){}staticMode()}
+})();
+</script>
+</body>
+</html>
