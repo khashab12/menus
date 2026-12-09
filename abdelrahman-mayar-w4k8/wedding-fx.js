@@ -29,8 +29,8 @@
     '#wx .wx-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1400px;',
     '  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(5svh,40px);padding-bottom:9svh;box-sizing:border-box;background:#dfe3cf}',
     '#wx .wx-bg{position:absolute;inset:-6%;background:url(' + ASSET + '/invitation/page.jpg) center 54%/cover no-repeat;',
-    '  filter:saturate(.9);transform-origin:50% 40%}',
-    '#wx .wx-veil{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,rgba(244,237,224,.0),rgba(223,227,207,.55) 70%,rgba(150,165,120,.55))}',
+    '  filter:blur(7px) saturate(.85);transform-origin:50% 40%}',
+    '#wx .wx-veil{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,rgba(244,237,224,.35),rgba(223,227,207,.6) 70%,rgba(150,165,120,.6))}',
     '#wx .wx-flw{position:absolute;inset:0;pointer-events:none}',
     '#wx .wx-fl{position:absolute;top:50%;width:min(46vw,300px);pointer-events:none;filter:drop-shadow(0 10px 18px rgba(31,42,31,.18))}',
     '#wx .wx-envwrap{position:relative;flex:none;transform-style:preserve-3d}',
@@ -234,7 +234,7 @@
       // envelope falls away, card comes forward
       .to([q('.wx-back'), q('.wx-liner'), q('.wx-front'), q('.wx-flap')], { y: '60vh', rotate: 6, opacity: 0, duration: 2, ease: 'power2.in' }, 4.4)
       .to(q('.wx-card'), { yPercent: -10, scale: 1.55, duration: 2.2, ease: 'power2.inOut' }, 4.5)
-      .to(q('.wx-title'), { y: -60, opacity: 0, duration: 1.4 }, 4.4)
+      .to(q('.wx-title'), { y: -60, opacity: 0, filter: 'blur(6px)', duration: 1.2 }, 2.2)
       .to(q('.wx-fl.l'), { x: '-8vw', scale: 1.25, duration: 3 }, 4.2)
       .to(q('.wx-fl.r'), { x: '8vw', scale: 1.25, duration: 3 }, 4.2)
       // card dissolves and the whole scene crossfades into the invitation,
