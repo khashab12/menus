@@ -28,10 +28,13 @@
     '#wx .wx-stage>*{pointer-events:auto}',
     '#wx .wx-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1400px;',
     '  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(5svh,40px);padding-bottom:9svh;box-sizing:border-box;background:#dfe3cf}',
-    '#wx .wx-bg{position:absolute;inset:-6%;background:url(' + ASSET + '/invitation/page.jpg) center top/cover no-repeat;',
+    '#wx .wx-bg{position:absolute;inset:-6%;background:url(' + ASSET + '/invitation/page.jpg) center 54%/cover no-repeat;',
     '  filter:saturate(.9);transform-origin:50% 40%}',
     '#wx .wx-veil{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,rgba(244,237,224,.0),rgba(223,227,207,.55) 70%,rgba(150,165,120,.55))}',
+    '#wx .wx-flw{position:absolute;inset:0;pointer-events:none}',
     '#wx .wx-fl{position:absolute;top:50%;width:min(46vw,300px);pointer-events:none;filter:drop-shadow(0 10px 18px rgba(31,42,31,.18))}',
+    '#wx .wx-envwrap{position:relative;flex:none;transform-style:preserve-3d}',
+    '#wx .wx-hint-in{display:flex;flex-direction:column;align-items:center;gap:12px}',
     '#wx .wx-fl.l{left:-4%;transform:translateY(-58%)}',
     '#wx .wx-fl.r{right:-4%;transform:translateY(-42%)}',
     '#wx .wx-title{position:relative;z-index:2;text-align:center;color:' + INK + '}',
@@ -49,7 +52,7 @@
     '#wx .wx-card .c2{font-family:' + SCRIPT + ';font-size:clamp(28px,8vw,40px);line-height:1.02;margin:.25em 0 .2em}',
     '#wx .wx-card .c3{font-family:' + SERIF + ';font-weight:600;font-size:12px;letter-spacing:.3em;padding-left:.3em;color:' + INK + '}',
     '#wx .wx-liner{position:absolute;left:0;right:0;top:0;height:60%;clip-path:polygon(0 0,100% 0,50% 100%);',
-    '  background:url(' + ASSET + '/invitation/page.jpg) center 8%/220% auto;opacity:.9}',
+    '  background:url(' + ASSET + '/invitation/page.jpg) center 54%/220% auto;opacity:.9}',
     '#wx .wx-front{position:absolute;inset:0;border-radius:3px;background:linear-gradient(165deg,#f3ecdd 0%,#eae1cd 100%);',
     '  clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);box-shadow:0 -1px 0 rgba(0,0,0,.03) inset}',
     '#wx .wx-front:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%),',
@@ -58,7 +61,7 @@
     '#wx .wx-flap{position:absolute;left:0;right:0;top:0;height:60%;transform-origin:50% 0;transform-style:preserve-3d;z-index:4}',
     '#wx .wx-flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}',
     '#wx .wx-flap .o{background:linear-gradient(180deg,#efe7d6,#e4dac5);filter:drop-shadow(0 3px 2px rgba(0,0,0,.08))}',
-    '#wx .wx-flap .in{transform:rotateX(180deg);background:url(' + ASSET + '/invitation/page.jpg) center 8%/220% auto}',
+    '#wx .wx-flap .in{transform:rotateX(180deg);background:url(' + ASSET + '/invitation/page.jpg) center 54%/220% auto}',
     '#wx .wx-seal{position:absolute;left:50%;top:60%;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:6}',
     '#wx .wx-seal b{position:absolute;inset:0;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;',
     '  background:radial-gradient(circle at 34% 30%,#9c6a6e,#7f5155 45%,#5c3639 100%);',
@@ -96,21 +99,21 @@
   wx.innerHTML =
     '<div class="wx-stage">' +
     '  <div class="wx-bg"></div><div class="wx-veil"></div>' +
-    '  <img class="wx-fl l" src="' + ASSET + '/art/disc/left-flowers.png" alt="">' +
-    '  <img class="wx-fl r" src="' + ASSET + '/art/disc/right-flowers.png" alt="">' +
+    '  <div class="wx-flw fl1"><img class="wx-fl l" src="' + ASSET + '/art/disc/left-flowers.png" alt=""></div>' +
+    '  <div class="wx-flw fl2"><img class="wx-fl r" src="' + ASSET + '/art/disc/right-flowers.png" alt=""></div>' +
     '  <div class="wx-title"><div class="wx-kicker">Mini Wedding</div>' +
     '    <div class="wx-names"><span>Abdelrahman</span> <span>&amp;</span> <span>Mayar</span></div></div>' +
-    '  <div class="wx-env">' +
+    '  <div class="wx-envwrap"><div class="wx-env">' +
     '    <div class="wx-back"></div>' +
     '    <div class="wx-liner"></div>' +
     '    <div class="wx-card"><div class="c1">Together with love</div><div class="c2">Abdelrahman<br>&amp; Mayar</div><div class="c3">11 · 12 · 2026</div></div>' +
     '    <div class="wx-front"><div class="wx-to">to our dearest guest</div></div>' +
     '    <div class="wx-flap"><i class="o"></i><i class="in"></i></div>' +
     '    <div class="wx-seal"><b class="l"></b><b class="r"></b><em>AM</em></div>' +
-    '  </div>' +
+    '  </div></div>' +
     '  <div class="Dove_dove__HwCzZ wx-dove d1" style="--flap:.9s;--nod:2s;--delay:0s">' + dove() + '</div>' +
     '  <div class="Dove_dove__HwCzZ wx-dove d2" style="--flap:1s;--nod:2.3s;--delay:-.4s">' + dove() + '</div>' +
-    '  <div class="wx-hint"><span>Scroll to open</span><i></i></div>' +
+    '  <div class="wx-hint"><div class="wx-hint-in"><span>Scroll to open</span><i></i></div></div>' +
     '</div>';
   host.insertBefore(wx, main || null);
   // keep the script/serif fonts available (they live on the next/font wrapper)
@@ -190,11 +193,13 @@
     /* idle state before scrolling */
     gsap.from(q('.wx-names').children, { opacity: 0, y: 30, filter: 'blur(10px)', duration: 1.4, stagger: .18, ease: 'power3.out', delay: .2 });
     gsap.from(q('.wx-kicker'), { opacity: 0, letterSpacing: '1.2em', duration: 1.6, ease: 'power3.out' });
-    gsap.from(q('.wx-env'), { opacity: 0, y: 80, rotateX: 30, duration: 1.5, ease: 'power3.out', delay: .3 });
-    gsap.from([q('.wx-fl.l'), q('.wx-fl.r')], { opacity: 0, x: function (i) { return i ? 120 : -120; }, duration: 1.8, ease: 'power3.out', delay: .4 });
+    // entrance + idle live on wrapper elements so they never fight the scroll timeline
+    var envWrap = q('.wx-envwrap');
+    gsap.from(envWrap, { opacity: 0, y: 80, rotateX: 30, duration: 1.5, ease: 'power3.out', delay: .3 });
+    gsap.from([q('.fl1'), q('.fl2')], { opacity: 0, x: function (i) { return i ? 120 : -120; }, duration: 1.8, ease: 'power3.out', delay: .4 });
     var idle = gsap.to(q('.wx-env'), { y: -10, rotateZ: -1.2, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     var hintLine = gsap.fromTo(q('.wx-hint i'), { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: 'power2.inOut', repeat: -1, repeatDelay: .2 });
-    gsap.from(q('.wx-hint'), { opacity: 0, y: 16, duration: 1, delay: 1.1 });
+    gsap.from(q('.wx-hint-in'), { opacity: 0, y: 16, duration: 1, delay: 1.1 });
     gsap.set(q('.wx-dove.d1'), { xPercent: -200, x: 0, left: 0, top: '62%', rotate: -10 });
     gsap.set(q('.wx-dove.d2'), { xPercent: 100, left: '100%', top: '22%', scaleX: -1, rotate: 8 });
 
@@ -204,13 +209,13 @@
       scrollTrigger: {
         trigger: wx, start: 'top top', end: 'bottom bottom', scrub: 1.1,
         onUpdate: function (self) {
-          if (self.progress > .02) { idle.pause(); hintLine.pause(); }
-          else { idle.play(); hintLine.play(); }
+          if (self.progress > .01) {
+            if (!idle.paused()) { idle.pause(); hintLine.pause(); gsap.to(q('.wx-env'), { y: 0, rotateZ: 0, duration: .5, overwrite: 'auto' }); }
+          } else if (idle.paused()) { idle.play(); hintLine.play(); }
         }
       }
     });
-    tl.to(q('.wx-hint'), { opacity: 0, y: 20, duration: .4 }, 0)
-      .to(q('.wx-env'), { y: 0, rotateZ: 0, duration: .4 }, 0)
+    tl.fromTo(q('.wx-hint'), { opacity: 1, y: 0 }, { opacity: 0, y: 20, duration: .4, immediateRender: false }, 0)
       .to(q('.wx-bg'), { scale: 1.12, duration: 10 }, 0)
       // seal cracks and falls apart
       .to(q('.wx-seal'), { scale: 1.15, duration: .4, ease: 'power2.out' }, .2)
