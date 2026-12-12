@@ -29,7 +29,7 @@
 
     function settingsNav() {
       return '<nav class="card settings-nav" aria-label="' + TH('settings.title') + '">' + SETTINGS_NAV.map(function (sec) {
-        return '<div class="side-group"><h4>' + TH(sec.k).toUpperCase() + '</h4>' + sec.tabs.map(function (tab) {
+        return '<div class="side-group"><h4>' + TH(sec.k) + '</h4>' + sec.tabs.map(function (tab) {
           var active = S.settingsSection === sec.id && S.settingsTab === tab.id;
           return '<button class="side-link' + (active ? ' active' : '') + '" data-sa="nav" data-sec="' + sec.id + '" data-tab="' + tab.id + '"' +
             (active ? ' aria-current="page"' : '') + '><span>' + TH(tab.k) + '</span></button>';
@@ -75,12 +75,6 @@
 
     function deviceTimezone() {
       return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-    }
-
-    // ownerName is stored whole; the form splits it at the first space.
-    function splitName(full) {
-      var name = String(full || '').trim(), i = name.indexOf(' ');
-      return i < 0 ? [name, ''] : [name.slice(0, i), name.slice(i + 1).trim()];
     }
 
     function profileCard(account) {
@@ -238,16 +232,16 @@
       });
       if (!order.length) return '<p class="set-help">—</p>';
       return order.map(function (termGroup) {
-        return '<div class="section-label">' + TH('termgroup.' + termGroup).toUpperCase() + '</div>' + groups[termGroup].map(termRow).join('');
+        return '<div class="section-label">' + TH('termgroup.' + termGroup) + '</div>' + groups[termGroup].map(termRow).join('');
       }).join('');
     }
 
     function settingsTerminology() {
       return settingsCard(TH('termgroup.term'), TH('terminology.help'), Terminology.CORE_TERMS.map(termRow).join('')) +
-        '<div class="card" style="margin-top:1rem"><div class="tpl-head"><h3>' + TH('terminology.showAll') + '</h3><span class="spacer"></span>' +
-        '<button class="btn sm" data-sa="term-reset-all">' + TH('terminology.resetAll') + '</button></div>' +
+        '<details class="card advanced"' + (S.termQ ? ' open' : '') + '><summary><h3>' + TH('terminology.showAll') + '</h3><span class="spacer"></span>' +
+        '<button class="btn sm" data-sa="term-reset-all">' + TH('terminology.resetAll') + '</button></summary>' +
         '<div class="searchbox" style="margin:.6rem 0"><span class="mag">' + I.search + '</span><input class="input" id="term-q" type="search" placeholder="' + TH('terminology.search') + '" value="' + esc(S.termQ) + '" /></div>' +
-        '<div id="term-list">' + termListHtml() + '</div></div>';
+        '<div id="term-list">' + termListHtml() + '</div></details>';
     }
 
     function settingsWorkspace() {
@@ -264,18 +258,13 @@
       return '<div class="grid c2">' +
         settingsCard(TH('settings.workspaceGeneral'), TH('workspace.help'),
           '<div class="set-fields"><div><label class="field" for="ws-name">' + TH('workspace.name') + '</label><input class="input" id="ws-name" value="' + esc(workspace.name) + '" /></div>' +
-          select('ws-tz', 'workspace.timezone', workspace.timezone, ['Africa/Cairo', 'Asia/Riyadh', 'Asia/Dubai', 'Europe/London', 'America/New_York', 'UTC']) +
-          select('ws-date', 'workspace.dateFormat', workspace.dateFormat, ['DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD']) +
           select('ws-week', 'workspace.weekStart', workspace.weekStart, ['Saturday', 'Sunday', 'Monday']) + '</div>' +
           '<button class="btn primary" data-sa="ws-save">' + TH('common.save') + '</button>') +
         settingsCard(TH('workspace.team'), TH('workspace.teamHelp'), team +
           '<button class="btn sm" style="margin-top:.6rem" data-sa="team-add">' + ic('plus') + ' ' + TH('workspace.addMember') + '</button>') +
         settingsCard(TH('workspace.install'), TH('workspace.installHelp'), '<button class="btn primary" type="button" data-install>' + TH('workspace.installBtn') + '</button>') +
         settingsCard(TH('workspace.data'), TH('workspace.dataHelp'),
-          '<div class="btn-row"><button class="btn primary" data-act="create-user">Create New User</button>' +
-          '<button class="btn" data-act="import">Import users (CSV)</button>' +
-          '<button class="btn" data-admin="users">' + TH('nav.users') + '</button>' +
-          '<button class="btn danger" data-sa="reset-all">' + TH('workspace.resetAll') + '</button></div>') +
+          '<button class="btn danger" data-sa="reset-all">' + TH('workspace.resetAll') + '</button>') +
       '</div>';
     }
 

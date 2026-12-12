@@ -20,15 +20,14 @@ var Terminology = (function () {
     'termgroup.share': 'Social sharing', 'termgroup.workspace': 'WorkSpace', 'termgroup.integration': 'Integration', 'termgroup.workout': '{Workout} settings', 'termgroup.customization': '{Workout} customization', 'termgroup.mealplan': '{Mealplan} settings', 'termgroup.highlights': 'Highlights', 'termgroup.features': 'All features switch', 'termgroup.error': 'Error messages', 'termgroup.client': '{Client} profile', 'termgroup.level': 'Training levels', 'termgroup.member': 'Member app',
     'termgroup.custom': 'Custom items', 'termgroup.terminology': 'User terminology page', 'termgroup.common': 'Buttons and messages', 'termgroup.termgroup': 'Terminology groups',
 
-    'nav.overview': 'OVERVIEW', 'nav.members': 'MEMBERS', 'nav.training': 'TRAINING', 'nav.nutrition': 'NUTRITION',
-    'nav.engagement': 'ENGAGEMENT', 'nav.support': 'SUPPORT & FOLLOW-UP', 'nav.system': 'SYSTEM',
-    'nav.dashboard': 'Dashboard', 'nav.daily': 'Daily summary', 'nav.users': 'User Management', 'nav.openapp': 'Open the app',
-    'nav.programs': '{Workout} {Programs}', 'nav.exercises': 'Exercise Library', 'nav.mealplans': '{Mealplans}', 'nav.recipes': 'Recipes',
-    'nav.chat': 'Chat inbox', 'nav.followups': 'My follow-ups', 'nav.issues': 'Issue Management', 'nav.help': 'Help & explanation',
+    'nav.coaching': 'Coaching', 'nav.library': 'Library', 'nav.system': 'App',
+    'nav.dashboard': 'Dashboard', 'nav.users': '{Clients}', 'nav.openapp': 'Open the app',
+    'nav.programs': '{Programs}', 'nav.exercises': 'Exercises', 'nav.mealplans': '{Mealplans}', 'nav.recipes': 'Recipes',
+    'nav.chat': 'Chat', 'nav.followups': 'Follow-ups', 'nav.issues': 'Issues', 'nav.help': 'Help',
     'nav.settings': 'Settings',
 
     'settings.title': 'Settings',
-    'settings.sub': 'Owner settings for your website. Only the admin (owner) can change these. Everything here is saved in this browser.',
+    'settings.sub': 'Only you can change these. Saved in this browser.',
     'settings.yourAccount': 'Your Account', 'settings.workspace': 'WorkSpace',
     'settings.accountDetails': 'Account Details', 'settings.notification': 'Notification', 'settings.defaults': 'Default settings',
     'settings.sharing': 'Social Sharing', 'settings.terminology': 'User Terminology', 'settings.workspaceGeneral': 'Workspace', 'settings.integration': 'Integration',
@@ -42,9 +41,9 @@ var Terminology = (function () {
     'common.saveFailed': 'Could not save — this browser blocked storage. Changes last until you refresh.',
     'common.customTag': 'Custom',
 
-    'profile.card': 'Profile', 'profile.help': 'Your own details as the account owner.',
+    'profile.card': 'Profile', 'profile.help': '',
     'profile.photo': 'Profile photo', 'profile.photoChoose': 'Choose photo', 'profile.photoRemove': 'Remove photo',
-    'profile.photoHelp': 'JPG or PNG. It is resized and kept in this browser.', 'profile.photoSaved': 'Profile photo updated.',
+    'profile.photoHelp': 'JPG or PNG.', 'profile.photoSaved': 'Profile photo updated.',
     'profile.photoRemoved': 'Profile photo removed.', 'profile.photoBad': 'Choose an image file (JPG, PNG, WebP or GIF).',
     'profile.photoTooBig': 'That image is too large to keep here. Try a smaller one.',
     'profile.firstName': 'First name', 'profile.lastName': 'Last name', 'profile.birthdate': 'Birthdate',
@@ -64,27 +63,27 @@ var Terminology = (function () {
     'password.same': 'The new password must be different from the current one.', 'password.wrong': 'The current password is not correct.',
     'password.unavailable': 'Passwords can only be changed on a secure (https) page.', 'password.saved': 'Password changed.',
     'account.waCard': 'WhatsApp number',
-    'account.waHelp': 'Every WhatsApp button across the site (member app, chat inbox, {client} contacts) opens a chat on this number.',
+    'account.waHelp': 'Every WhatsApp button in the app opens a chat on this number.',
     'account.waField': 'Current WhatsApp number', 'account.waSave': 'Save WhatsApp number', 'account.waSaved': 'WhatsApp number updated across the whole site.',
-    'account.brandCard': 'Branding', 'account.brandHelp': 'Your name and colors as {clients} see them in the app.',
+    'account.brandCard': 'Branding', 'account.brandHelp': '',
     'account.businessName': 'Business name', 'account.supportEmail': 'Support email', 'account.primaryColor': 'Primary color',
     'account.brandSave': 'Save branding', 'account.brandSaved': 'Branding saved.',
 
-    'notif.help': 'What the console flags for you automatically. Switches save as you flip them.',
+    'notif.help': '',
     'notif.subEnding': 'Subscription ending within 7 days', 'notif.newIssue': 'New issue created',
     'notif.inactive': '{Client} inactive for 7 days', 'notif.newMessage': 'New message from a {client}',
     'notif.workoutDone': '{Client} completed a {workout}', 'notif.workoutComment': '{Client} left a {workout} comment',
     'notif.dailyEmail': 'Daily summary by email', 'notif.addLabel': 'New notification name',
 
-    'defaults.help': 'Build one {template} per {client} type, then apply it to a {client}. {Clients} follow their {template}: edit it and every {client} on it updates. {Clients} with no {template} get the default.',
+    'defaults.help': 'One {template} per type of {client}. Edit a {template} and every {client} on it follows.',
     'defaults.listTitle': '{Templates}', 'defaults.new': 'New {template}', 'defaults.duplicate': 'Duplicate', 'defaults.delete': 'Delete',
     'defaults.makeDefault': 'Make default', 'defaults.isDefault': 'Default for new {clients}',
     'defaults.name': '{Template} name', 'defaults.clientType': '{Client} type', 'defaults.clientsOn': '{count} {clients} on this {template}',
-    'defaults.units': 'Units', 'defaults.unitsHelp': 'Units the {client} sees in {workouts}, metrics and the app.',
-    'defaults.features': 'Features', 'defaults.featuresHelp': 'Turn each feature on or off. A disabled feature disappears from the {client}\'s app, except Macros. A group switch turns its whole group off; items keep their own setting for when you turn it back on.',
+    'defaults.units': 'Units', 'defaults.unitsHelp': '',
+    'defaults.features': 'Features', 'defaults.featuresHelp': 'A feature you turn off disappears from the {client}\'s app, except Macros.',
     'defaults.others': 'Others', 'defaults.highlights': 'Highlights',
-    'defaults.highlightsHelp': 'Pin up to {max} metrics on the {client} home screen.', 'defaults.highlightsFull': 'You can pin up to {max} metrics. Unpin one first.',
-    'defaults.apply': 'Apply to a {client}', 'defaults.applyHelp': 'Pick a {client} and apply this {template}.',
+    'defaults.highlightsHelp': 'Pin up to {max} numbers to the top of the {client}\'s Today screen.', 'defaults.highlightsFull': 'You can pin up to {max} metrics. Unpin one first.',
+    'defaults.apply': 'Apply to a {client}', 'defaults.applyHelp': '',
     'defaults.applyBtn': 'Apply {template}', 'defaults.applied': '{template} applied to {name}.',
     'defaults.created': '{Template} created.', 'defaults.deleted': '{Template} deleted.', 'defaults.cantDelete': 'Keep at least one {template}.',
     'defaults.confirmDelete': 'Delete this {template}? {Clients} on it move to the default.',
@@ -103,11 +102,11 @@ var Terminology = (function () {
     'mealplan.allowReplace': 'Allow {client} to replace recipes',
     'mealplan.displayTitle': 'Display preference', 'mealplan.display.mealPlan': '{Mealplan}', 'mealplan.display.mealGuidance': 'Meal Guidance',
     'mealplan.autoRegenerate': 'Auto-regenerate {Mealplan}', 'mealplan.autoRegenerateHelp': 'Rebuild the {mealplan} from the latest Nutrition Check-In.',
-    'workout.rangeTitle': 'Date range visible to {clients}', 'workout.rangeHelp': '{Clients} see their {workouts} only inside this range.',
+    'workout.rangeTitle': 'Date range visible to {clients}', 'workout.rangeHelp': '',
     'workout.range.previousWeeks': 'Previous Weeks', 'workout.range.currentWeek': 'Current Week', 'workout.range.nextWeek': 'Next Week',
     'workout.range.plus2': '+2 Weeks', 'workout.range.plus3': '+3 Weeks', 'workout.range.plus4': '+4 Weeks',
-    'workout.rearrange': 'Allow {clients} to rearrange {workouts}', 'workout.rearrangeHelp': 'Flexibility to move {workouts} to other days within the visible range.',
-    'customization.help': 'What {clients} may change in their own {workouts}.',
+    'workout.rearrange': 'Allow {clients} to rearrange {workouts}', 'workout.rearrangeHelp': 'Within the visible range.',
+    'customization.help': '',
     'customization.createHelp': 'From the list of exercises you specify.',
     'customization.needsTraining': 'Turn on Training in the Features tab to use these.',
 
@@ -153,29 +152,29 @@ var Terminology = (function () {
     'metric.weight': 'Weight', 'metric.bodyFat': 'Body fat', 'metric.steps': 'Steps', 'metric.sleep': 'Sleep',
     'metric.water': 'Water', 'metric.waist': 'Waist', 'metric.restingHr': 'Resting heart rate', 'metric.calories': 'Calories',
 
-    'share.help': 'What {clients} can share to social media from the app.',
+    'share.help': '',
     'share.workout': 'Share {workout} summaries', 'share.progressPhotos': 'Share progress photos',
     'share.milestones': 'Share milestones and streaks', 'share.branding': 'Show your branding on shared images',
     'share.message': 'Default share caption', 'share.messagePh': 'Training with {business} 💪',
     'share.messageSaved': 'Share caption saved.', 'share.addLabel': 'New sharing option',
 
-    'terminology.help': 'Rename any label in the app. Core terms are used inside other labels, so renaming "{Client}" updates every label that says {client}. Leave a field empty to go back to the default.',
+    'terminology.help': 'Rename the words {clients} and your team see. A blank field goes back to the default.',
     'terminology.search': 'Search labels', 'terminology.resetAll': 'Reset all labels', 'terminology.resetDone': 'All labels are back to their defaults.',
-    'terminology.default': 'Default: {value}', 'terminology.saved': 'Label updated everywhere.', 'terminology.showAll': 'All labels',
+    'terminology.default': 'Default: {value}', 'terminology.saved': 'Label updated everywhere.', 'terminology.showAll': 'Advanced: every label',
 
-    'workspace.help': 'Workspace basics. More workspace tools come later.',
+    'workspace.help': '',
     'workspace.name': 'Workspace name', 'workspace.timezone': 'Timezone', 'workspace.dateFormat': 'Date format', 'workspace.weekStart': 'Week starts on',
-    'workspace.team': '{Coaches} & team', 'workspace.teamHelp': 'The {coaches} {clients} get assigned to for follow-ups.',
+    'workspace.team': '{Coaches} & team', 'workspace.teamHelp': '',
     'workspace.memberName': 'Name', 'workspace.memberRole': 'Role', 'workspace.addMember': 'Add team member',
     'workspace.install': 'Install app',
-    'workspace.installHelp': 'ZF Coaching can be added to the phone home screen. Opened from that icon it runs standalone, without the browser bar.',
+    'workspace.installHelp': 'Adds ZF Coaching to the phone home screen so it opens like an app.',
     'workspace.installBtn': 'Add ZF Coaching to Home Screen',
-    'workspace.data': 'Your data',
-    'workspace.dataHelp': 'Enter your own {clients}: create them one by one or import them in bulk, then assign {workout} plans, {mealplans} and subscriptions.',
+    'workspace.data': 'Danger zone',
+    'workspace.dataHelp': 'Puts every setting, {template} and label back to its default.',
     'workspace.resetAll': 'Reset all settings', 'workspace.resetConfirm': 'Reset every setting, {template} and label to the defaults?', 'workspace.resetDone': 'All settings reset.',
     'workspace.saved': 'WorkSpace saved.',
 
-    'integration.help': 'Apps connected to your workspace. Connecting new apps is not available yet.',
+    'integration.help': '',
     'integration.whatsapp': 'WhatsApp', 'integration.whatsappDesc': 'Chat buttons open {number}. Change it in Account Details.',
     'integration.calendar': 'Google Calendar', 'integration.calendarDesc': 'Sync check-ins and calls to your calendar.',
     'integration.zapier': 'Zapier', 'integration.zapierDesc': 'Send new {clients} and check-ins to other apps.',
@@ -193,9 +192,15 @@ var Terminology = (function () {
 
   var warned = {};
 
+  // A plural term follows its renamed singular (Trainee -> Trainees) unless the plural was renamed too.
+  var PLURAL_OF = { 'term.clients': 'term.client', 'term.coaches': 'term.coach', 'term.workouts': 'term.workout', 'term.programs': 'term.program',
+    'term.mealplans': 'term.mealplan', 'term.tasks': 'term.task', 'term.templates': 'term.template' };
+  function pluralize(word) { return /(s|x|ch|sh)$/i.test(word) ? word + 'es' : word + 's'; }
+
   function raw(key) {
     var overrides = SettingsStore.termOverrides();
     if (Object.prototype.hasOwnProperty.call(overrides, key)) return overrides[key];
+    if (PLURAL_OF[key] && Object.prototype.hasOwnProperty.call(overrides, PLURAL_OF[key])) return pluralize(overrides[PLURAL_OF[key]]);
     if (Object.prototype.hasOwnProperty.call(DEFAULT_TERMS, key)) return DEFAULT_TERMS[key];
     if (!warned[key]) { warned[key] = true; AppErrors.report('termMissing', key, false); }
     return key;

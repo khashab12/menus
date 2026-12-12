@@ -72,7 +72,7 @@
       'term-reset-all': function () { saved(SettingsStore.resetTerms(), 'terminology.resetDone'); renderAdmin(); },
       'ws-save': function () {
         var workspace = SettingsStore.section('workspace');
-        workspace.name = fieldValue('ws-name'); workspace.timezone = fieldValue('ws-tz'); workspace.dateFormat = fieldValue('ws-date'); workspace.weekStart = fieldValue('ws-week');
+        workspace.name = fieldValue('ws-name'); workspace.weekStart = fieldValue('ws-week');
         saved(SettingsStore.save(), 'workspace.saved');
       },
       'team-add': function () { SettingsStore.section('workspace').team.push({ name: '', role: '' }); SettingsStore.save(); renderAdmin(); },

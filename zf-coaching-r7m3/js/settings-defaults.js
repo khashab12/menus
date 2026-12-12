@@ -45,7 +45,7 @@
       return picker + head +
         '<div class="tabs def-tabs" role="tablist" aria-label="' + TH('settings.defaults') + '">' + tabs + '</div>' +
         '<div role="tabpanel">' + current.render(tpl) + '</div>' +
-        '<div class="section-label">' + TH('defaults.apply').toUpperCase() + '</div>' + tplApply(tpl);
+        '<div class="section-label">' + TH('defaults.apply') + '</div>' + tplApply(tpl);
     }
 
     // Order matches the Everfit reference video.

@@ -1,23 +1,10 @@
     function pageOpenApp() {
-      var tiles = MEMBER_PAGES.map(function (memberPage) {
-        return '<button class="app-tile" data-member="' + memberPage.id + '"><span class="icon-tile">' + ic('app') + '</span><span>' + memberPage.t + '</span><small>' + esc(memberPage.d) + '</small></button>';
-      }).join('');
-      var extra = [
-        { id: 'recipes', t: 'Recipes', d: 'The 2,000+ recipe database' },
-        { id: 'videos', t: 'Exercise Videos', d: 'Filmed sessions and YouTube embeds' },
-        { id: 'programs', t: 'Workout Programs', d: 'ZF Coaching training programs' },
-        { id: 'builder', t: 'Workout Builder', d: 'Build a custom session' },
-        { id: 'mealplans', t: 'Meal Plans', d: 'ZF Coaching meal plans' },
-        { id: 'progress', t: 'Progress', d: 'Weight and measurements tracking' },
-        { id: 'messages', t: 'Messages', d: 'Chat with your coach' },
-        { id: 'subscription', t: 'Subscription & Payments', d: 'Plan, renewal and invoices' },
-        { id: 'quizzes', t: 'Quizzes', d: 'Check-in quizzes and updates' }
-      ].map(function (field) {
-        return '<button class="app-tile" data-member="' + field.id + '"><span class="icon-tile blue">' + ic('spark') + '</span><span>' + field.t + '</span><small>' + esc(field.d) + '</small></button>';
-      }).join('');
-      return '<div class="page-head"><div><h1>Open the app</h1><p class="sub">Open any page as members see it.</p></div></div>' +
-      '<div class="app-grid">' + tiles + '</div>' +
-      '<div class="section-label">MORE FROM ZF COACHING</div><div class="app-grid">' + extra + '</div>';
+      return '<div class="page-head"><div><h1>Open the app</h1><p class="sub">Every page exactly as the demo member sees it.</p></div></div>' +
+        MEMBER_NAV.map(function (navGroup) {
+          return '<div class="section-label">' + navGroup.g + '</div><div class="app-grid">' + navGroup.links.map(function (navItem) {
+            return '<button class="app-tile" data-member="' + navItem.id + '"><span class="icon-tile">' + ic(navItem.i) + '</span><span>' + navItem.t + '</span></button>';
+          }).join('') + '</div>';
+        }).join('');
     }
 
     function createUserModal() {
@@ -111,52 +98,63 @@
     function userRow(user, i) {
       var digits = user.ph.replace(/[^0-9]/g, '');
       return '<tr><td data-l="#">' + (i + 1) + '</td>' +
-        '<td data-l="FOLLOW-UP">' + (user.coach ? '<span class="badge green">' + esc(user.coach) + '</span>' : '<button class="btn sm" data-act="assign" data-i="' + i + '">+ Assign</button>') + '</td>' +
-        '<td data-l="USER"><button class="u-name-link" data-act="view-client" data-i="' + i + '">' + esc(user.n) + '</button><div class="u-mail">' + esc(user.e) + '</div></td>' +
-        '<td data-l="CONTACT"><span class="phone-cell"><a class="wa-ic" href="' + waLink(digits) + '" target="_blank" rel="noopener" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">' + I.wa + '</a>' + esc(user.ph) + '</span></td>' +
-        '<td data-l="SUBSCRIPTION"><div>' + esc(user.sub) + '</div><span class="badge amber">' + esc(user.left) + '</span></td>' +
-        '<td data-l="CALL">' + statusBadge(user.call) + '</td>' +
-        '<td data-l="LATEST QUIZ">' + statusBadge(user.quiz) + '</td>' +
-        '<td data-l="LATEST WORKOUT">' + statusBadge(user.wo) + '</td>' +
-        '<td data-l="LATEST DIET">' + statusBadge(user.diet) + '</td>' +
-        '<td data-l="ACTIONS"><span style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="btn sm" data-act="view-client" data-i="' + i + '">View profile</button><button class="btn sm" data-act="assign" data-i="' + i + '">Plans &amp; assignment</button></span></td></tr>';
+        '<td data-l="Coach">' + (user.coach ? '<span class="badge green">' + esc(user.coach) + '</span>' : '<button class="btn sm" data-act="assign" data-i="' + i + '">+ Assign</button>') + '</td>' +
+        '<td data-l="Client"><button class="u-name-link" data-act="view-client" data-i="' + i + '">' + esc(user.n) + '</button><div class="u-mail">' + esc(user.e) + '</div></td>' +
+        '<td data-l="Contact"><span class="phone-cell"><a class="wa-ic" href="' + waLink(digits) + '" target="_blank" rel="noopener" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">' + I.wa + '</a>' + esc(user.ph) + '</span></td>' +
+        '<td data-l="Subscription"><div>' + esc(user.sub) + '</div><span class="badge amber">' + esc(user.left) + '</span></td>' +
+        '<td data-l="Call">' + statusBadge(user.call) + '</td>' +
+        '<td data-l="Quiz">' + statusBadge(user.quiz) + '</td>' +
+        '<td data-l="Workout">' + statusBadge(user.wo) + '</td>' +
+        '<td data-l="Diet">' + statusBadge(user.diet) + '</td>' +
+        '<td data-l="Actions"><span style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="btn sm" data-act="view-client" data-i="' + i + '">View profile</button><button class="btn sm" data-act="assign" data-i="' + i + '">Plans &amp; assignment</button></span></td></tr>';
+    }
+
+    var USER_FILTERS = [
+      { key: 'uTime', label: 'Time left', options: [['', 'Any time left'], ['week', 'Ending this week'], ['month', 'Under 30 days'], ['long', '30 days or more']],
+        test: function (user, value) { var left = daysLeft(user); return value === 'week' ? left <= 7 : value === 'month' ? left < 30 : left >= 30; } },
+      { key: 'uPlan', label: 'Plan', options: [['', 'Any plan'], ['Premium', 'Premium'], ['Basic', 'Basic']],
+        test: function (user, value) { return user.sub.indexOf(value) === 0; } },
+      { key: 'uCoach', label: 'Coach', options: null,
+        test: function (user, value) { return value === 'none' ? !user.coach : user.coach === value; } },
+      { key: 'uCall', label: 'Call', options: [['', 'Any call status'], ['Call First', 'Call First'], ['No Call', 'No Call'], ['DONE', 'Done']],
+        test: function (user, value) { return user.call === value; } },
+      { key: 'uPending', label: 'Updates', options: [['', 'Any updates'], ['quiz', 'Quiz pending'], ['wo', 'Workout pending'], ['diet', 'Diet pending']],
+        test: function (user, value) { return user[value] === 'Pending'; } }
+    ];
+    function coachOptions() {
+      var coaches = USERS.map(function (user) { return user.coach; }).filter(function (coach, i, all) { return coach && all.indexOf(coach) === i; }).sort();
+      return [['', 'Any coach'], ['none', 'No coach yet']].concat(coaches.map(function (coach) { return [coach, coach]; }));
+    }
+    function filteredUsers() {
+      var query = (S.userQ || '').toLowerCase();
+      return USERS.map(function (user, i) { return { u: user, i: i }; }).filter(function (entry) {
+        var user = entry.u;
+        if (query && user.n.toLowerCase().indexOf(query) < 0 && user.e.toLowerCase().indexOf(query) < 0 && user.ph.replace(/\s/g, '').indexOf(query.replace(/\s/g, '')) < 0) return false;
+        return USER_FILTERS.every(function (filter) { return !S[filter.key] || filter.test(user, S[filter.key]); });
+      });
     }
 
     function pageUsers() {
-      var query = S.userQ.toLowerCase();
-      var rows = USERS.map(function (user, i) { return { u: user, i: i }; })
-        .filter(function (entry) { return !query || entry.u.n.toLowerCase().indexOf(query) > -1 || entry.u.e.toLowerCase().indexOf(query) > -1 || entry.u.ph.indexOf(query) > -1; })
-        .map(function (entry) { return userRow(entry.u, entry.i); }).join('');
-      if (!rows) rows = '<tr><td colspan="10" style="text-align:center;color:var(--ink-3);padding:1.4rem">No members match your search.</td></tr>';
-      return '<div class="page-head"><div><h1>User Management</h1><p class="sub">1-50 of 3692 &nbsp;·&nbsp; <strong>49362 Total</strong></p></div>' +
+      var matches = filteredUsers();
+      var rows = matches.map(function (entry) { return userRow(entry.u, entry.i); }).join('') ||
+        '<tr><td colspan="10" class="empty-row">No clients match these filters.</td></tr>';
+      var anyFilter = USER_FILTERS.some(function (filter) { return S[filter.key]; }) || S.userQ;
+      return '<div class="page-head"><div><h1>' + TH('nav.users') + '</h1><p class="sub">Showing ' + matches.length + ' of ' + USERS.length + '</p></div>' +
         '<div class="spacer"></div>' +
-        '<button class="btn" data-act="stats">Statistics</button>' +
-        '<button class="btn" data-act="import">Import users</button>' +
-        '<button class="btn primary" data-act="create-user">Create New User</button></div>' +
-        '<div class="card" style="margin-bottom:1rem"><div class="filter-row">' +
-          '<div class="searchbox"><span class="mag">' + I.search + '</span><input class="input" id="user-q" type="text" placeholder="Search by name, email, phone" value="' + esc(S.userQ) + '" /></div>' +
-          '<select class="input" aria-label="Status"><option>Active Now</option><option>All statuses</option><option>Expired</option><option>Not started</option></select>' +
-          '<select class="input" aria-label="Service"><option>All Services</option><option>Premium coaching</option><option>Basic coaching</option></select>' +
-          '<select class="input" aria-label="Time Remaining"><option>All Timeframes</option><option>Ending this week</option><option>Under 30 days</option><option>Over 30 days</option></select>' +
-          '<input class="input" type="text" placeholder="Code" aria-label="Code" style="flex:0 1 130px" />' +
+        '<button class="btn" data-act="import">Import</button>' +
+        '<button class="btn primary" data-act="create-user">' + ic('plus') + ' New client</button></div>' +
+        '<div class="toolbar">' +
+          '<div class="searchbox"><span class="mag">' + I.search + '</span><input class="input" id="user-q" type="search" placeholder="Name, email or phone" aria-label="Search clients" value="' + esc(S.userQ) + '" /></div>' +
+          USER_FILTERS.map(function (filter) {
+            return '<select class="input" data-ufilter="' + filter.key + '" aria-label="' + filter.label + '">' + (filter.options || coachOptions()).map(function (option) {
+              return '<option value="' + esc(option[0]) + '"' + ((S[filter.key] || '') === option[0] ? ' selected' : '') + '>' + esc(option[1]) + '</option>';
+            }).join('') + '</select>';
+          }).join('') +
+          (anyFilter ? '<button class="btn ghost sm" data-act="clear-filters">Clear</button>' : '') +
         '</div>' +
-        '<div style="margin-top:1.1rem"><div class="mini" style="font-size:.72rem;letter-spacing:.07em;font-weight:800;color:var(--ink-3);margin-bottom:.45rem">QUIZ FILTERS</div>' +
-        '<div class="chip-row">' + chip('First Quiz - W&D Not Set') + chip('Workout update - not set') + chip('Diet update - not set') + chip('All Users', true) + chip('More') + '</div></div></div>' +
-        '<div class="quiz-panels" style="margin-bottom:1rem">' +
-          quizPanel('New Quiz', 'quiz') + quizPanel('Workout Update', 'dumbbell') + quizPanel('Diet Update', 'food') +
-        '</div>' +
-        '<div class="card" style="margin-bottom:1rem"><div class="filter-row">' +
-          '<strong style="font-size:.9rem">Follow-ups</strong>' +
-          '<select class="input" aria-label="Coach"><option>Any coach</option><option>Coach Karim</option><option>Coach Nour</option><option>Coach Salma</option></select>' +
-          '<select class="input" aria-label="Group task"><option>Any group task</option><option>Assign workout</option><option>Assign diet</option><option>Renewal call</option></select>' +
-          '<select class="input" aria-label="Follow-up status"><option>Any status</option><option>Open</option><option>Done</option></select>' +
-          '<button class="btn sm" data-act="select10">Select first 10</button>' +
-          '<span class="seg" role="group" aria-label="Page size"><button class="on">10</button><button>25</button><button>50</button><button>100</button></span>' +
-        '</div></div>' +
         '<div class="table-wrap"><table class="users"><thead><tr>' +
-          '<th>#</th><th>FOLLOW-UP</th><th>USER</th><th>CONTACT</th><th>SUBSCRIPTION</th><th>CALL</th><th>LATEST QUIZ</th><th>LATEST WORKOUT</th><th>LATEST DIET</th><th>ACTIONS</th>' +
-        '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<p style="color:var(--ink-3);font-size:.83rem;margin-top:.7rem">Open any member to see everything about them in one place — subscription, plans, quizzes, payments and follow-ups.</p>';
+          '<th>#</th><th>Coach</th><th>' + TH('term.client') + '</th><th>Contact</th><th>Subscription</th><th>Call</th><th>Quiz</th><th>Workout</th><th>Diet</th><th class="col-actions">Actions</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>';
     }
 
     function clientLevelSelect(email) {

@@ -22,9 +22,8 @@
     function openModal(html) {
       var modalRoot = document.getElementById('modal-root');
       if (!modalRoot) return;
-      modalRoot.innerHTML = '<div style="position:fixed;inset:0;background:rgba(10,18,14,.5);z-index:90;display:flex;align-items:flex-end;justify-content:center" data-modal-bg>' +
-        '<div style="background:var(--surface);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:18px 18px 0 0;padding:1.4rem;margin:0 auto" role="dialog" aria-modal="true">' + html + '</div></div>';
-      if (window.innerWidth > 760) modalRoot.firstChild.style.alignItems = 'center';
+      modalRoot.innerHTML = '<div class="modal-bg" data-modal-bg><div class="modal" role="dialog" aria-modal="true">' + html + '</div></div>';
+      Motion.modal(modalRoot.firstChild);
       modalRoot.querySelector('[data-modal-bg]').addEventListener('click', function (event) { if (event.target === event.currentTarget) closeModal(); });
       modalRoot.querySelectorAll('[data-close]').forEach(function (closeButton) { closeButton.addEventListener('click', closeModal); });
     }

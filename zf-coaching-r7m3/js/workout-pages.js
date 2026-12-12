@@ -62,7 +62,7 @@
     function exModal(i) {
       var exercise = EXERCISES_LIB[i]; if (!exercise) return;
       openModal(modalHead(esc(exercise.n)) +
-      '<div class="video-frame"><div><button class="play" id="ex-play" aria-label="Play video for ' + esc(exercise.n) + '">' + I.play + '</button>' +
+      '<div class="video-frame"><div><span class="badge grey">Video coming soon</span>' +
       '<div style="font-weight:700">' + esc(exercise.n) + '</div><div style="font-size:.83rem;opacity:.75">' + esc(exercise.src) + '</div></div></div>' +
       '<div style="margin-top:1rem"><div class="kv"><span>Muscle group</span><b>' + esc(exercise.muscle) + '</b></div>' +
       '<div class="kv"><span>Equipment</span><b>' + esc(exercise.equip) + '</b></div>' +
@@ -71,8 +71,6 @@
       '<ol style="margin:0 0 0 1.2rem;padding:0;color:var(--ink-2);font-size:.92rem;line-height:1.6">' +
       exercise.steps.map(function (step) { return '<li>' + esc(step) + '</li>'; }).join('') + '</ol>' +
       '<button class="btn primary" style="width:100%;margin-top:1.2rem" data-close>Done</button>');
-      var pb = document.getElementById('ex-play');
-      if (pb) pb.addEventListener('click', function () { toast('Exercise video is loading…'); });
     }
 
     function createProgramModal() {

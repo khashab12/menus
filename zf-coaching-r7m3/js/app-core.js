@@ -64,11 +64,6 @@
       nutQ: '',
       nutCat: 'All',
       userQ: '',
-      waterMl: 1250,
-      meals: [
-        { name: 'Grilled chicken breast + rice', kcal: 540, p: 48, c: 52, f: 12 },
-        { name: 'Greek yogurt + honey + walnuts', kcal: 310, p: 18, c: 28, f: 14 }
-      ]
     };
 
     var USERS = [
@@ -183,41 +178,20 @@
       { n: 'Low Carb — 1,900 kcal', kcal: 1900, p: 175, c: 90, f: 92, members: 256, desc: 'Lower-carb plan keeping protein high: carbs are placed around training, the rest of the day runs on protein, vegetables and healthy fats.', meals: [['Breakfast', 'Foul Medames Protein Style', 350, 19, 40, 12], ['Lunch', 'Chicken Caesar Wrap', 450, 38, 30, 18], ['Snack', 'Cottage Cheese & Zaatar Toast', 260, 20, 24, 8], ['Dinner', 'Grilled Sea Bass with vegetables', 840, 98, 0, 54]] }
     ];
 
-    var MEMBER_PAGES = [
-      { id: 'home', t: 'Home page', d: 'Daily overview, today\'s workout and meals' },
-      { id: 'features', t: 'Features', d: 'Everything included in your plan' },
-      { id: 'workout', t: 'Workout Dashboard', d: 'Today\'s session, week schedule and history' },
-      { id: 'diet', t: 'Diet Dashboard', d: 'Calories, macros and today\'s meals' },
-      { id: 'add-diet', t: 'Add Diet Entry', d: 'Log a meal from the recipes database' },
-      { id: 'sleep', t: 'Sleep Analysis', d: 'Sleep duration, quality and stages' },
-      { id: 'weight', t: 'Weight Tracker', d: 'Weight log and progress chart' },
-      { id: 'water', t: 'Water Tracker', d: 'Daily water intake vs goal' },
-      { id: 'activity', t: 'Activity & Steps', d: 'Steps, distance and active minutes' },
-      { id: 'insights', t: 'Progress Insights', d: 'Insights on your progress' },
-      { id: 'scanner', t: 'Nutrition Scanner', d: 'Scan food and get calories and macros' },
-      { id: 'physique', t: 'Physique Analyzer', d: 'Estimate body composition from photos' },
-      { id: 'alternatives', t: 'Food Alternatives', d: 'Swap any food for a healthier option' },
-      { id: 'bio-age', t: 'Biological Age', d: 'Your biological vs chronological age' },
-      { id: 'strength', t: 'Strength Test', d: 'Bench press and leg press 1RM (ACSM)' },
-      { id: 'endurance', t: 'Endurance Test', d: '12-minute Cooper run test' },
-      { id: 'mobility', t: 'Mobility Test', d: 'Joint mobility screening' },
-      { id: 'water-calc', t: 'Water Intake Calculator', d: 'Your personal daily water target' },
-      { id: 'bmr', t: 'BMR Calculator', d: 'Basal metabolic rate' },
-      { id: 'mifflin', t: 'Mifflin Calc', d: 'Mifflin-St Jeor calories and TDEE' }
-    ];
 
     var app = document.getElementById('app');
     function esc(text) { return String(text == null ? '' : text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function initials(fullName) { return fullName.split(' ').map(function (word) { return word[0]; }).slice(0, 2).join('').toUpperCase(); }
     function toast(msg) {
       var toastRoot = document.getElementById('toast-root');
-      toastRoot.innerHTML = '<div class="toast">' + esc(msg) + '</div>';
+      toastRoot.innerHTML = '<div class="toast" role="status">' + esc(msg) + '</div>';
+      Motion.toast(toastRoot.firstChild);
       setTimeout(function () { toastRoot.innerHTML = ''; }, 3200);
     }
     function waLink(num) { return 'https://wa.me/' + String(num).replace(/[^0-9]/g, ''); }
     function statusBadge(status) {
-      if (status === 'COMPLETED') return '<span class="badge green">' + I.check + ' COMPLETED</span>';
-      if (status === 'DONE') return '<span class="badge red">DONE</span>';
+      if (status === 'COMPLETED') return '<span class="badge green">' + I.check + ' Completed</span>';
+      if (status === 'DONE') return '<span class="badge green">Called</span>';
       if (status === 'Call First') return '<span class="badge amber">Call First</span>';
       if (status === 'No Call') return '<span class="badge grey">No Call</span>';
       return '<span class="badge amber">' + esc(status) + '</span>';
@@ -237,39 +211,39 @@
     function applyBranding() {
       var color = SettingsStore.section('account').primaryColor;
       if (/^#[0-9a-f]{6}$/i.test(color || '')) {
-        document.documentElement.style.setProperty('--green', color);
+        document.documentElement.style.setProperty('--accent', color);
         var themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.setAttribute('content', color);
-      }
+              }
     }
     applyBranding();
 
     function renderLogin() {
       S.role = null;
       app.innerHTML =
-      '<div class="login-wrap"><div class="login-card">' +
+      '<div class="login-wrap"><div class="login-art" aria-hidden="true"><div class="plates"><span class="plate blue"></span><span class="plate yellow"></span><span class="plate green"></span></div>' +
+        '<h2>Plans, meals and check-ins for every client.</h2><p>Write the program once, follow every client from one console, and give them an app that shows today\'s work.</p></div>' +
+      '<div class="login-card">' +
         '<div class="brand"><div class="brand-mark">ZF</div><div><div class="brand-name">ZF Coaching</div><div class="brand-sub">Fitness coaching platform</div></div></div>' +
         '<h1>Welcome back</h1>' +
-        '<p class="lede">Sign in with your email. The admin email opens the Admin console; any other email opens the Member app.</p>' +
+        '<p class="lede">The coach email opens the coach console. Any other email opens the client app.</p>' +
         '<form class="login-form" id="login-form">' +
           '<div><label class="field" for="login-email">Email address</label>' +
           '<input class="input" id="login-email" type="email" required placeholder="you@example.com" autocomplete="email" /></div>' +
           '<div><label class="field" for="login-pass">Password</label>' +
           '<input class="input" id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" /></div>' +
-          '<button class="btn primary" type="submit" style="width:100%">Sign in</button>' +
+          '<button class="btn primary" type="submit">Sign in</button>' +
         '</form>' +
-        '<div class="access-box"><h3>Accounts — tap to fill</h3>' +
-          '<div class="access-acct"><div><div class="who">Admin (owner)</div><div class="mail">' + ADMIN_EMAIL + '</div></div>' +
-          '<button class="btn sm" type="button" data-fill="' + ADMIN_EMAIL + '">Use admin</button></div>' +
-          '<div class="access-acct"><div><div class="who">Member</div><div class="mail">' + MEMBER_EMAIL + '</div></div>' +
-          '<button class="btn sm" type="button" data-fill="' + MEMBER_EMAIL + '">Use member</button></div>' +
+        '<div class="access-box"><h3>Demo accounts</h3>' +
+          '<div class="access-acct"><div><div class="who">Coach</div><div class="mail">' + ADMIN_EMAIL + '</div></div>' +
+          '<button class="btn sm" type="button" data-fill="' + ADMIN_EMAIL + '">Use</button></div>' +
+          '<div class="access-acct"><div><div class="who">Client</div><div class="mail">' + MEMBER_EMAIL + '</div></div>' +
+          '<button class="btn sm" type="button" data-fill="' + MEMBER_EMAIL + '">Use</button></div>' +
         '</div>' +
-        '<p class="login-note">Sign in with the email address registered for your account.</p>' +
         '<button class="btn install-btn-inline" type="button" data-install>' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>' +
-          ' Install app — Add to Home Screen</button>' +
-        '<p class="login-note" style="margin-top:.55rem">Add ZF Coaching to your phone home screen and open it like an app, without the browser bar.</p>' +
+          ' Install on this phone</button>' +
       '</div></div>';
+      Motion.login(app);
       if (typeof bindInstallButtons === 'function') bindInstallButtons();
       document.querySelectorAll('[data-fill]').forEach(function (button) {
         button.addEventListener('click', function () { document.getElementById('login-email').value = button.getAttribute('data-fill'); document.getElementById('login-pass').focus(); });
@@ -301,18 +275,10 @@
     function daysBadge(user) {
       var days = daysLeft(user);
       var cls = days <= 7 ? 'red' : days <= 30 ? 'amber' : 'green';
-      return '<span class="badge ' + cls + '">' + esc(user.left) + '</span>';
+      return '<span class="badge ' + cls + '">' + (days === 9999 ? esc(user.left) : days + (days === 1 ? ' day left' : ' days left')) + '</span>';
     }
 
-    function chip(label, active) { return '<button class="chip' + (active ? ' on' : '') + '" data-chip>' + esc(label) + '</button>'; }
 
-    function quizPanel(title, icon) {
-      return '<div class="card quiz-panel"><h3><span class="icon-tile" style="width:32px;height:32px">' + ic(icon) + '</span>' + title + '</h3>' +
-        '<div class="mini">STATUS</div><div class="chip-row">' + chip('All', true) + chip('Completed') + chip('Pending') + chip('Not started') + '</div>' +
-        '<div class="mini">WORKOUT</div><div class="chip-row">' + chip('Assigned') + chip('Not assigned') + '</div>' +
-        '<div class="mini">DIET</div><div class="chip-row">' + chip('Assigned') + chip('Not assigned') + '</div>' +
-        '<div class="mini">CALL STATUS</div><div class="chip-row">' + chip('No Call') + chip('Call First') + chip('Done') + chip('No Call or Done') + '</div></div>';
-    }
 
     function followRow(name, desc, badge) {
       return '<div class="follow-row"><div class="avatar">' + initials(name) + '</div><div style="flex:1;min-width:180px"><div style="font-weight:700;font-size:.92rem">' + esc(name) + '</div><div style="color:var(--ink-2);font-size:.86rem">' + esc(desc) + '</div></div>' + statusBadge(badge) + '</div>';
@@ -321,3 +287,9 @@
     function dayWord(count) { return count + ' day' + (count === 1 ? '' : 's'); }
 
     function countLine(shown, total, noun) { return (shown ? '1 - ' + shown : '0') + ' of ' + total + ' ' + noun; }
+
+    // ownerName is stored whole; the form splits it at the first space.
+    function splitName(full) {
+      var name = String(full || '').trim(), i = name.indexOf(' ');
+      return i < 0 ? [name, ''] : [name.slice(0, i), name.slice(i + 1).trim()];
+    }

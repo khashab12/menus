@@ -1,32 +1,25 @@
     var ADMIN_NAV = [
-      { g: 'nav.overview', links: [
+      { g: 'nav.coaching', links: [
         { id: 'dashboard', k: 'nav.dashboard', i: 'grid' },
-        { id: 'daily', k: 'nav.daily', i: 'calendar' }
-      ]},
-      { g: 'nav.members', links: [
         { id: 'users', k: 'nav.users', i: 'users' },
-        { id: 'openapp', k: 'nav.openapp', i: 'app' }
+        { id: 'chat', k: 'nav.chat', i: 'chat' },
+        { id: 'followups', k: 'nav.followups', i: 'follow' },
+        { id: 'issues', k: 'nav.issues', i: 'alert', count: function () { return ISSUES.filter(function (issue) { return issue.status === 'OPEN'; }).length; } }
       ]},
-      { g: 'nav.training', links: [
+      { g: 'nav.library', links: [
         { id: 'programs', k: 'nav.programs', i: 'layers' },
-        { id: 'exercises', k: 'nav.exercises', i: 'dumbbell' }
-      ]},
-      { g: 'nav.nutrition', links: [
+        { id: 'exercises', k: 'nav.exercises', i: 'dumbbell' },
         { id: 'mealplans', k: 'nav.mealplans', i: 'food' },
         { id: 'recipes', k: 'nav.recipes', i: 'book' }
       ]},
-      { g: 'nav.engagement', links: [
-        { id: 'chat', k: 'nav.chat', i: 'chat' },
-        { id: 'followups', k: 'nav.followups', i: 'follow' }
-      ]},
-      { g: 'nav.support', links: [
-        { id: 'issues', k: 'nav.issues', i: 'alert', count: '2 open' }
-      ]},
       { g: 'nav.system', links: [
+        { id: 'openapp', k: 'nav.openapp', i: 'app' },
         { id: 'help', k: 'nav.help', i: 'help' },
         { id: 'settings', k: 'nav.settings', i: 'gear' }
       ]}
     ];
+    // Old page ids (bookmarked state, links in older copy) land on the page that replaced them.
+    var ADMIN_PAGE_ALIASES = { daily: 'dashboard' };
 
     var SETTINGS_NAV = [
       { id: 'account', k: 'settings.yourAccount', tabs: [
@@ -44,41 +37,49 @@
 
     function adminSidebar() {
       var html = '<aside class="sidebar">' +
-        '<div class="brand"><div class="brand-mark">ZF</div><div><div class="brand-name" style="font-size:1.08rem">ZF Coaching</div></div></div>' +
-        '<div class="admin-tag">Admin console</div>' +
+        '<div class="brand"><div class="brand-mark">ZF</div><div><div class="brand-name">' + esc(SettingsStore.section('account').businessName || 'ZF Coaching') + '</div><div class="brand-sub">Coach console</div></div></div>' +
         '<div class="side-search"><span class="mag">' + I.search + '</span><input id="side-q" type="text" placeholder="Search..." aria-label="Search" /><kbd>Ctrl K</kbd></div>' +
         '<nav class="side-nav">';
       ADMIN_NAV.forEach(function (navGroup) {
         html += '<div class="side-group"><h4>' + TH(navGroup.g) + '</h4>';
         navGroup.links.forEach(function (navItem) {
           var active = S.adminPage === navItem.id || (S.adminPage === 'client' && navItem.id === 'users') || (S.adminPage === 'program' && navItem.id === 'programs') || (S.adminPage === 'mealplan' && navItem.id === 'mealplans');
+          var count = navItem.count ? navItem.count() : 0;
           html += '<button class="side-link' + (active ? ' active' : '') + '" data-admin="' + navItem.id + '">' + ic(navItem.i) + '<span>' + TH(navItem.k) + '</span>' +
-            (navItem.count ? '<span class="count badge red">' + navItem.count + '</span>' : '') + '</button>';
+            (count ? '<span class="count">' + count + '</span>' : '') + '</button>';
         });
         html += '</div>';
       });
       html += '</nav>' +
-        '<div class="side-user"><div class="avatar">AD</div><div style="min-width:0"><div class="nm">Admin</div><div class="rl">' + ADMIN_EMAIL + '</div></div>' +
-        '<button class="btn ghost sm" data-logout title="Sign out" style="margin-left:auto">' + I.logout + '</button></div>' +
+        sideUser() +
       '</aside>';
       return html;
     }
 
+    function sideUser() {
+      var account = SettingsStore.section('account');
+      var avatar = account.photo ? '<img class="avatar" src="' + esc(account.photo) + '" alt="" />' : '<div class="avatar">' + esc(initials(account.ownerName || 'Admin')) + '</div>';
+      return '<div class="side-user">' + avatar + '<div style="min-width:0"><div class="nm">' + esc(account.ownerName || 'Admin') + '</div><div class="rl">' + esc(account.ownerEmail) + '</div></div>' +
+        '<button class="btn ghost sm" data-logout title="Sign out" aria-label="Sign out" style="margin-left:auto">' + I.logout + '</button></div>';
+    }
+
     function renderAdmin() {
+      if (ADMIN_PAGE_ALIASES[S.adminPage]) S.adminPage = ADMIN_PAGE_ALIASES[S.adminPage];
       var pages = {
-        dashboard: pageDashboard, users: pageUsers, client: pageClient, daily: pageDaily, issues: pageIssues,
+        dashboard: pageDashboard, users: pageUsers, client: pageClient, issues: pageIssues,
         chat: pageChat, followups: pageFollowups, help: pageHelp, openapp: pageOpenApp, settings: pageSettings,
         programs: pagePrograms, program: pageProgram, exercises: pageExercises,
         mealplans: pageMealPlans, mealplan: pageMealPlan, recipes: pageRecipesAdmin
       };
-      var titles = { dashboard: 'Dashboard', users: T('nav.users'), client: 'Client profile', daily: 'Daily summary', issues: 'Issue Management', chat: 'Chat inbox', followups: 'My follow-ups', help: 'Help & explanation', openapp: 'Open the app', settings: T('nav.settings'), programs: T('nav.programs'), program: 'Program', exercises: 'Exercise Library', mealplans: T('nav.mealplans'), mealplan: T('term.mealplan'), recipes: 'Recipes' };
+      var titles = { client: 'Client profile', program: T('term.program'), mealplan: T('term.mealplan') };
+      ADMIN_NAV.forEach(function (navGroup) { navGroup.links.forEach(function (navItem) { titles[navItem.id] = T(navItem.k); }); });
       app.innerHTML = '<div class="shell">' + adminSidebar() +
         '<div class="main"><div class="topbar"><button class="btn ghost sm" data-menu="admin" aria-label="Open menu">' + I.menu + '</button>' +
-        '<span class="tb-title">' + esc(titles[S.adminPage] || 'Admin console') + '</span><span style="flex:1"></span>' +
-        '<button class="btn primary sm" data-act="create-user">Create New User</button></div>' +
+        '<span class="tb-title">' + esc(titles[S.adminPage] || 'Admin console') + '</span></div>' +
         '<div class="content">' + (pages[S.adminPage] || pageDashboard)() + '</div></div></div>' +
         '<div class="scrim" data-scrim></div><div id="modal-root"></div>';
       bindShell('admin');
+      Motion.page(app, 'admin/' + S.adminPage + '/' + (S.adminPage === 'settings' ? S.settingsTab : ''));
     }
 
     function bindShell(kind) {
@@ -108,9 +109,6 @@
       S.role = 'member'; S.memberPage = page || 'home'; closeDrawers(); renderMember(); window.scrollTo(0, 0);
     }
 
-    function toolCard(icon, cls, title, desc, page) {
-      return '<button class="tool-card" data-admin="' + page + '"><span class="icon-tile ' + cls + '">' + ic(icon) + '</span><span><h3>' + title + '</h3><p>' + desc + '</p></span></button>';
-    }
     function expRow(entry) {
       var user = entry.u, digits = user.ph.replace(/[^0-9]/g, '');
       return '<div class="member-row"><button class="exp-main" data-act="view-client" data-i="' + entry.i + '"><span class="avatar ' + user.color + '">' + initials(user.n) + '</span>' +
@@ -119,43 +117,34 @@
         '<a class="wa-ic" href="' + waLink(digits) + '" target="_blank" rel="noopener" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">' + I.wa + '</a></span></div>';
     }
     function pageDashboard() {
-      var sorted = USERS.map(function (user, i) { return { u: user, i: i }; }).sort(function (first, second) { return daysLeft(first.u) - daysLeft(second.u); });
-      var endingSoon = sorted.filter(function (entry) { return daysLeft(entry.u) <= 14; }).slice(0, 5);
-      var stillTime = sorted.filter(function (entry) { return daysLeft(entry.u) > 14; }).sort(function (first, second) { return daysLeft(second.u) - daysLeft(first.u); }).slice(0, 5);
-      return '<div class="page-head"><div><h1>Welcome back</h1><p class="sub">Subscriptions first: who is about to finish, who still has time, then your tools.</p></div>' +
-        '<div class="spacer"></div><button class="btn" data-admin="openapp">' + ic('app') + ' Open the app</button>' +
-        '<button class="btn primary" data-act="create-user">' + ic('users') + ' Create New User</button></div>' +
+      var byDaysLeft = USERS.map(function (user, i) { return { u: user, i: i }; }).sort(function (first, second) { return daysLeft(first.u) - daysLeft(second.u); });
+      var active = USERS.filter(function (user) { return daysLeft(user) > 0; }).length;
+      var endingWeek = USERS.filter(function (user) { return daysLeft(user) <= 7; }).length;
+      var callFirst = byDaysLeft.filter(function (entry) { return entry.u.call === 'Call First'; });
+      var pending = byDaysLeft.filter(function (entry) { return entry.u.quiz === 'Pending' || entry.u.wo === 'Pending' || entry.u.diet === 'Pending'; });
+      var openIssues = ISSUES.filter(function (issue) { return issue.status !== 'RESOLVED'; });
+      var name = splitName(SettingsStore.section('account').ownerName)[0];
+      return '<div class="page-head hero-head"><div><p class="eyebrow">' + new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + '</p><h1>' + (name && name !== 'Admin' ? 'Hi ' + esc(name) : 'Today') + '</h1></div>' +
+        '<div class="spacer"></div><button class="btn primary" data-act="create-user">' + ic('plus') + ' New client</button></div>' +
         '<div class="grid c4">' +
-          statCard('Active subscriptions', '3,693', 'Currently paying members') +
-          statCard('Ending this week', '218', 'Renewals to follow up', 'red') +
-          statCard('Ending this month', '764', 'Plan renewal calls early', 'amber') +
-          statCard('New this week', '98', 'Joined in the last 7 days') +
+          statCard('Active clients', String(active), 'of ' + USERS.length + ' on your list') +
+          statCard('Ending this week', String(endingWeek), 'renewals to follow up', endingWeek ? 'red' : '') +
+          statCard('To call first', String(callFirst.length), 'marked Call First', callFirst.length ? 'amber' : '') +
+          statCard('Open issues', String(openIssues.length), 'support tickets', openIssues.length ? 'amber' : '') +
         '</div>' +
-        '<div class="section-label">SUBSCRIPTIONS ENDING SOON — SOONEST FIRST</div>' +
-        '<div class="card">' + endingSoon.map(expRow).join('') +
-          '<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem"><button class="btn" data-admin="followups">Go to My follow-ups</button><button class="btn" data-admin="users">Open User Management</button></div></div>' +
-        '<div class="grid c2" style="margin-top:1rem">' +
-          '<div class="card"><h3 style="margin-bottom:.4rem">Still have time</h3><p style="color:var(--ink-2);font-size:.88rem">Members with the most time left on their subscription.</p>' + stillTime.map(expRow).join('') + '</div>' +
-          '<div class="card"><h3 style="margin-bottom:.4rem">User Engagement</h3><p style="color:var(--ink-2);font-size:.9rem">1400 users haven\'t logged in this week. Send them a follow-up before they drop off.</p>' +
-          '<div style="margin-top:.6rem">' + followRow('Ahmed Samy', 'Renewal call — subscription ends in 8 days', 'Call First') + followRow('Omar Adel', 'Subscription ends in 3 days', 'Call First') + followRow('Hana Tarek', 'Diet update not submitted yet', 'No Call') + '</div>' +
-          '<button class="btn" style="margin-top:.6rem" data-admin="daily">Open Daily summary</button></div>' +
-        '</div>' +
-        '<div class="section-label">TOOLS</div>' +
-        '<div class="grid c3">' +
-          toolCard('users', '', 'User Management', 'Every client in one place — open a member to see everything about them', 'users') +
-          toolCard('layers', 'blue', 'Workout Programs', 'Your training programs — open one to see its weeks, days and exercises', 'programs') +
-          toolCard('dumbbell', 'purple', 'Exercise Library', 'Every exercise with its video and instructions', 'exercises') +
-          toolCard('food', '', 'Meal Plans', 'The diet plans you assign, built from the recipes database', 'mealplans') +
-          toolCard('book', 'amber', 'Recipes', 'The 2,014-recipe database behind every meal plan', 'recipes') +
-          toolCard('calendar', 'blue', 'Daily summary', 'Today\'s new members, check-ins and follow-ups', 'daily') +
-          toolCard('chat', '', 'Chat inbox', 'Pick a member and the chat opens in your real WhatsApp', 'chat') +
-          toolCard('follow', 'amber', 'My follow-ups', 'Call First, No Call and Done — set by you', 'followups') +
-          toolCard('alert', 'red', 'Issue Management', '2 open issues to handle', 'issues') +
-          toolCard('help', 'purple', 'Help & explanation', 'Video tutorials for every part of the console', 'help') +
-        '</div>' +
-        '<div class="section-label">OPEN THE APP</div>' +
-        '<div class="card" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center"><div style="flex:1;min-width:220px"><strong>Open any page as members see it</strong><p style="color:var(--ink-2);font-size:.9rem">Preview the member app exactly the way your members use it.</p></div>' +
-        '<button class="btn primary" data-admin="openapp">Open the app</button></div>';
+        '<div class="grid c2-wide section-gap">' +
+          '<div class="card"><div class="card-head"><h3>Renewals coming up</h3><button class="btn ghost sm" data-admin="followups">All follow-ups</button></div>' +
+            byDaysLeft.slice(0, 5).map(expRow).join('') + '</div>' +
+          '<div class="card"><div class="card-head"><h3>Waiting on updates</h3><button class="btn ghost sm" data-admin="users">All clients</button></div>' +
+            (pending.length ? pending.slice(0, 5).map(function (entry) {
+              var missing = [['Quiz', entry.u.quiz], ['Workout', entry.u.wo], ['Diet', entry.u.diet]].filter(function (part) { return part[1] === 'Pending'; }).map(function (part) { return part[0]; }).join(', ');
+              return '<button class="list-row" data-act="view-client" data-i="' + entry.i + '"><span class="avatar ' + entry.u.color + '">' + initials(entry.u.n) + '</span><span class="grow"><span class="nm">' + esc(entry.u.n) + '</span><span class="em">' + missing + ' pending</span></span></button>';
+            }).join('') : '<p class="muted">Everyone is up to date.</p>') +
+            (openIssues.length ? '<div class="card-head section-gap"><h3>Open issues</h3><button class="btn ghost sm" data-admin="issues">All issues</button></div>' + openIssues.slice(0, 3).map(function (issue) {
+              return '<div class="kv"><span><strong>' + esc(issue.t) + '</strong><small>' + esc(issue.id) + ' · ' + esc(issue.to) + '</small></span>' + (issue.status === 'OPEN' ? '<span class="badge red">Open</span>' : '<span class="badge amber">Waiting</span>') + '</div>';
+            }).join('') : '') +
+          '</div>' +
+        '</div>';
     }
 
     function bindPage() {
@@ -163,13 +152,6 @@
         levelSelect.addEventListener('change', function () {
           saved(SettingsStore.setClientLevel(levelSelect.dataset.clevel, levelSelect.value), 'client.levelSaved');
           renderAdmin();
-        });
-      });
-      document.querySelectorAll('[data-chip]').forEach(function (chipButton) {
-        chipButton.addEventListener('click', function () {
-          var row = chipButton.closest('.chip-row');
-          if (row) row.querySelectorAll('.chip').forEach(function (sibling) { sibling.classList.remove('on'); });
-          chipButton.classList.add('on');
         });
       });
       document.querySelectorAll('.seg button').forEach(function (segButton) {
@@ -184,11 +166,10 @@
         S.userQ = uq.value;
         var tbody = document.querySelector('table.users tbody');
         if (tbody) {
-          var query = S.userQ.toLowerCase();
-          var rows = USERS.map(function (user, i) { return { u: user, i: i }; })
-            .filter(function (entry) { return !query || entry.u.n.toLowerCase().indexOf(query) > -1 || entry.u.e.toLowerCase().indexOf(query) > -1 || entry.u.ph.indexOf(query) > -1; })
-            .map(function (entry) { return userRow(entry.u, entry.i); }).join('');
-          tbody.innerHTML = rows || '<tr><td colspan="10" style="text-align:center;color:var(--ink-3);padding:1.4rem">No members match your search.</td></tr>';
+          var matches = filteredUsers();
+          tbody.innerHTML = matches.map(function (entry) { return userRow(entry.u, entry.i); }).join('') || '<tr><td colspan="10" class="empty-row">No clients match these filters.</td></tr>';
+          var count = document.querySelector('.page-head .sub');
+          if (count) count.textContent = 'Showing ' + matches.length + ' of ' + USERS.length;
           bindActions();
         }
       });
@@ -216,6 +197,9 @@
         if (tbody) { tbody.innerHTML = nutRowsHtml(); bindActions(); }
         var counter = document.getElementById('nut-count');
         if (counter) counter.textContent = nutCountText();
+      });
+      document.querySelectorAll('[data-ufilter]').forEach(function (filterSelect) {
+        filterSelect.addEventListener('change', function () { S[filterSelect.getAttribute('data-ufilter')] = filterSelect.value; renderAdmin(); });
       });
       document.querySelectorAll('[data-nutcat]').forEach(function (button) {
         button.addEventListener('click', function () { S.nutCat = button.getAttribute('data-nutcat'); renderAdmin(); });
@@ -270,11 +254,9 @@
           else if (act === 'import') importModal();
           else if (act === 'assign') assignModal(parseInt(button.getAttribute('data-i'), 10));
           else if (act === 'create-issue') createIssueModal();
-          else if (act === 'stats') toast('Statistics: 49,362 total members · 3,693 active subscriptions · 218 ending this week.');
-          else if (act === 'select10') toast('First 10 members selected for a group task.');
+          else if (act === 'clear-filters') { S.userQ = ''; ['uTime', 'uPlan', 'uCoach', 'uCall', 'uPending'].forEach(function (key) { S[key] = ''; }); renderAdmin(); }
           else if (act === 'resolve') { var i = parseInt(button.getAttribute('data-i'), 10); ISSUES[i].status = ISSUES[i].status === 'RESOLVED' ? 'OPEN' : 'RESOLVED'; renderAdmin(); }
           else if (act === 'fu-done') { button.textContent = 'Done ✓'; button.disabled = true; }
-          else if (act === 'play') toast('Tutorial video will play here.');
           else if (act === 'help-prev') { if (S.helpIdx > 0) { S.helpIdx--; renderAdmin(); } }
           else if (act === 'help-next') { if (S.helpIdx < HELP_VIDEOS.length - 1) { S.helpIdx++; renderAdmin(); } }
           else if (act === 'imp-example') { var textarea = document.getElementById('imp-text'); if (textarea) textarea.value = 'Omar Adel, omar.adel@mail.com, +20 102 778 3315\nHana Tarek, hana.t@mail.com, +20 112 630 5518'; }

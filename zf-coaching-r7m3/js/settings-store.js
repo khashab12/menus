@@ -122,7 +122,7 @@ var SettingsStore = (function () {
         photo: '', birthdate: '', gender: '', passwordHash: '',
         timezone: 'Africa/Cairo', autoTimezone: false, dateFormat: 'DD/MM/YYYY',
         waDisplay: '+20 100 000 0000',
-        businessName: 'ZF Coaching', supportEmail: 'support@zfcoaching.com', primaryColor: '#1da463'
+        businessName: 'ZF Coaching', supportEmail: 'support@zfcoaching.com', primaryColor: '#3e6bff'
       },
       notifications: { subEnding: true, newIssue: true, inactive: true, newMessage: true, workoutDone: true, workoutComment: true, dailyEmail: false },
       sharing: { shareWorkout: true, shareProgressPhotos: false, shareMilestones: true, showBranding: true, message: '' },
@@ -208,6 +208,8 @@ var SettingsStore = (function () {
   }
 
   function normalize(savedState) {
+    // The old green default would clash with the dark theme; a colour the coach picked stays.
+    if (savedState.account && savedState.account.primaryColor === '#1da463') savedState.account.primaryColor = '#3e6bff';
     savedState.catalog = normalizeCatalog(savedState.catalog);
     savedState.templates.forEach(function (template) { normalizeTemplate(template, savedState.catalog); });
     return savedState;

@@ -1,29 +1,3 @@
-    function pageDaily() {
-      var endingWeek = USERS.filter(function (user) { return daysLeft(user) <= 7; });
-      var due = USERS.filter(function (user) { return user.call === 'Call First'; });
-      var openIssues = ISSUES.filter(function (i) { return i.status !== 'RESOLVED'; });
-      var pending = USERS.filter(function (user) { return user.quiz === 'Pending' || user.wo === 'Pending' || user.diet === 'Pending'; });
-      var follow = USERS.slice().sort(function (first, second) { return daysLeft(first) - daysLeft(second); }).slice(0, 3).map(function (user) {
-        return followRow(user.n, 'Subscription ends in ' + dayWord(daysLeft(user)) + ' · ' + user.sub, user.call);
-      }).join('');
-      var activity = USERS.filter(function (user) { return user.quiz === 'COMPLETED' && user.diet === 'COMPLETED'; }).slice(0, 3).map(function (user) {
-        return followRow(user.n, 'Quiz and diet update completed · ' + user.sub, 'COMPLETED');
-      }).join('');
-      return '<div class="page-head"><div><h1>Daily summary</h1><p class="sub">Today at a glance — renewals, follow-ups and open issues, straight from your member list.</p></div></div>' +
-      '<div class="grid c4">' +
-        statCard('Ending this week', String(endingWeek.length), 'Subscriptions finishing within 7 days', 'amber') +
-        statCard('Follow-ups due', String(due.length), 'Members marked Call First') +
-        statCard('Open issues', String(openIssues.length), 'Support tickets not resolved yet') +
-        statCard('Pending updates', String(pending.length), 'Quiz, workout or diet update missing') +
-      '</div>' +
-      '<div class="grid c2" style="margin-top:1rem">' +
-        '<div class="card"><h3 style="margin-bottom:.6rem">Soonest renewals</h3>' + follow +
-          '<button class="btn sm" style="margin-top:.7rem" data-admin="followups">Open My follow-ups</button></div>' +
-        '<div class="card"><h3 style="margin-bottom:.6rem">Latest activity</h3>' + activity +
-          '<button class="btn sm" style="margin-top:.7rem" data-admin="users">Open User Management</button></div>' +
-      '</div>';
-    }
-
     function pageIssues() {
       var open = ISSUES.filter(function (i) { return i.status === 'OPEN'; }).length;
       var waiting = ISSUES.filter(function (i) { return i.status === 'WAITING'; }).length;
@@ -97,11 +71,11 @@
       var rows = HELP_VIDEOS.map(function (helpVideo, i) {
         return '<button class="help-item' + (S.helpIdx === i ? ' active' : '') + '" data-help="' + i + '"><span class="no">' + (i + 1) + '</span><span>' + esc(helpVideo.t) + '</span></button>';
       }).join('');
-      return '<div class="page-head"><div><h1>Help &amp; explanation</h1><p class="sub">Video tutorials for every part of the admin console.</p></div></div>' +
+      return '<div class="page-head"><div><h1>Help</h1><p class="sub">How each part of the console works.</p></div></div>' +
       '<div class="help-layout"><div class="card" style="padding:.7rem">' + rows + '</div>' +
-      '<div class="card"><div class="video-frame"><div><button class="play" data-act="play" aria-label="Play video">' + I.play + '</button>' +
+      '<div class="card"><div class="video-frame"><div><span class="badge grey">Video coming soon</span>' +
       '<div style="font-weight:700;font-size:1.05rem">' + (S.helpIdx + 1) + '- ' + esc(video.t.replace(/^(Create New User)$/, 'Create user')) + '</div>' +
-      '<div style="font-size:.85rem;opacity:.75">Tutorial video</div></div></div>' +
+      '</div></div>' +
       '<div style="display:flex;gap:.6rem;margin-top:1rem"><button class="btn" data-act="help-prev" ' + (S.helpIdx === 0 ? 'disabled style="opacity:.45"' : '') + '>Previous</button>' +
       '<button class="btn primary" data-act="help-next" ' + (S.helpIdx === HELP_VIDEOS.length - 1 ? 'disabled style="opacity:.45"' : '') + '>Next</button></div>' +
       '<h3 style="margin-top:1.3rem">Explanation</h3><p style="color:var(--ink-2);margin-top:.4rem">' + esc(video.explanation) + '</p></div></div>';
