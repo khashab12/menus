@@ -8,7 +8,7 @@
     }
 
     function createUserModal() {
-      openModal(modalHead('Create New User') +
+      openModal(modalHead('New client') +
       '<form id="cu-form" style="display:grid;gap:.85rem">' +
         '<div><label class="field">Full name</label><input class="input" id="cu-name" required placeholder="e.g. Ahmed Samy" /></div>' +
         '<div class="grid c2" style="gap:.85rem"><div><label class="field">Email</label><input class="input" id="cu-email" type="email" required placeholder="name@mail.com" /></div>' +
@@ -18,7 +18,7 @@
         '<div class="grid c2" style="gap:.85rem"><div><label class="field">Workout plan</label><select class="input" id="cu-wo"><option>Push / Pull / Legs — 5 days</option><option>Upper / Lower — 4 days</option><option>Full Body — 3 days</option><option>Home Workout — 4 days</option><option>Not assigned yet</option></select></div>' +
         '<div><label class="field">Diet plan</label><select class="input" id="cu-diet"><option>Balanced — 2,200 kcal</option><option>Fat Loss — 1,800 kcal</option><option>Muscle Gain — 2,800 kcal</option><option>Low Carb — 1,900 kcal</option><option>Not assigned yet</option></select></div></div>' +
         '<div><label class="field">Goal</label><select class="input"><option>Lose weight</option><option>Build muscle</option><option>Maintain &amp; get fit</option><option>Sports performance</option></select></div>' +
-        '<button class="btn primary" type="submit">Create user</button>' +
+        '<button class="btn primary" type="submit">Add client</button>' +
         '<p style="font-size:.82rem;color:var(--ink-3)">How it works in ZF Coaching: the member gets access with this email, and the plans above appear in their app right away.</p>' +
       '</form>');
       document.getElementById('cu-form').addEventListener('submit', function (event) {
@@ -33,7 +33,7 @@
           diet: document.getElementById('cu-diet').value === 'Not assigned yet' ? 'Pending' : 'COMPLETED',
           coach: document.getElementById('cu-coach').value, color: ''
         });
-        closeModal(); S.adminPage = 'users'; renderAdmin(); toast('User created and added to User Management.');
+        closeModal(); S.adminPage = 'users'; renderAdmin(); toast('Client added.');
       });
     }
 

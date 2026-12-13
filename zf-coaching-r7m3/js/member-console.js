@@ -202,7 +202,7 @@
       return mHead('Workout', 'Push / Pull / Legs · week 6 of 12') +
       '<div class="grid c3">' +
         statCard('This week', MemberStore.workoutsSince(7) + ' of 5', 'workouts finished') +
-        statCard('Streak', MemberStore.streakDays() + ' days', 'in a row') +
+        statCard('Streak', dayWord(MemberStore.streakDays()), 'in a row') +
         statCard('Program', '50%', 'week 6 of 12') +
       '</div>' +
       '<div class="card section-gap"><div class="card-kicker">Today</div><h3>Push Day</h3>' +
