@@ -1,0 +1,213 @@
+/* The member app: the screen the client opens on his phone. Its rail, its tab
+   bar, the pages inside it (home, training, nutrition, tracking, tools, tests,
+   account) and every card those pages draw.
+
+   The client's app is the same printed sheet as the console, seen from the
+   other side of the desk: warm paper, ink type, hairline rules, drawn corners,
+   figures set as figures, and the one ember accent marking what to act on. Its
+   rail and its tab bar are ink in both themes, like the console's rail, so the
+   app he opens feels like the same book his coach works in.
+
+   Everything is scoped to the shell that owns .member-nav, so no rule here can
+   reach the console or another screen. Tokens come from app.css. */
+
+/* ── the rail ─────────────────────────────────────────────────────────────
+   Ink, with the ember bar on the section he is in: the same mark the console
+   puts beside its own active section. */
+.shell:has(> .member-nav) .member-nav {
+  background: var(--rail); border-inline-end: 1px solid var(--rail); color: var(--rail-ink);
+}
+.shell:has(> .member-nav) .member-nav .brand-name { color: var(--rail-ink); }
+.shell:has(> .member-nav) .member-nav .brand-sub { color: rgba(242,236,223,.6); }
+.shell:has(> .member-nav) .member-nav .side-link {
+  position: relative; color: rgba(242,236,223,.74);
+  border-radius: var(--radius); font-weight: 600;
+}
+.shell:has(> .member-nav) .member-nav .side-link svg { color: rgba(242,236,223,.5); }
+.shell:has(> .member-nav) .member-nav .side-link:hover { background: rgba(255,255,255,.09); color: #fff; }
+.shell:has(> .member-nav) .member-nav .side-link.active {
+  background: rgba(255,255,255,.1); color: #fff; font-weight: 700;
+}
+.shell:has(> .member-nav) .member-nav .side-link.active::before {
+  content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 2px; height: 17px;
+  transform: translateY(-50%); background: var(--rail-ember);
+}
+.shell:has(> .member-nav) .member-nav .side-link.active svg { color: var(--rail-ember); }
+/* The arrow into a section's own menu points the way the page reads. */
+.shell:has(> .member-nav) .member-nav .fly-arrow { color: rgba(242,236,223,.45); font-size: .9rem; }
+[dir="rtl"] .member-nav .fly-arrow { transform: scaleX(-1); display: inline-block; }
+.shell:has(> .member-nav) .member-nav .side-user { border-top: 1px solid rgba(255,255,255,.12); }
+.shell:has(> .member-nav) .member-nav .side-user > div { min-width: 0; flex: 1; }
+/* The client's name gets two lines before it is cut: a rail that says "DEMO —
+   Ah…" tells him nothing, and the name is the one thing in this block he
+   reads. The address under it stays one line. */
+.shell:has(> .member-nav) .member-nav .side-user { gap: .5rem; padding-inline: .9rem; }
+.shell:has(> .member-nav) .member-nav .side-user .avatar { width: 32px; height: 32px; font-size: .78rem; }
+.shell:has(> .member-nav) .member-nav .side-user .btn.ghost { padding: 0; }
+.shell:has(> .member-nav) .member-nav .side-user .nm {
+  color: var(--rail-ink); font-size: .8rem; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; white-space: normal; overflow-wrap: anywhere;
+}
+.shell:has(> .member-nav) .member-nav .side-user .rl {
+  color: rgba(242,236,223,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.shell:has(> .member-nav) .member-nav .side-user .avatar {
+  background: rgba(255,255,255,.12); color: var(--rail-ink);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.shell:has(> .member-nav) .member-nav .side-user .btn.ghost { color: rgba(242,236,223,.7); }
+.shell:has(> .member-nav) .member-nav .side-user .btn.ghost:hover { color: #fff; background: rgba(255,255,255,.1); }
+
+/* ── the tab bar ──────────────────────────────────────────────────────────
+   The phone's version of the rail: the same ink, the same ember on the tab he
+   is on, and a rule along its top edge so the page ends before it starts. */
+.member-tabbar {
+  background: var(--rail) !important; border-top: 1px solid rgba(255,255,255,.14) !important;
+}
+.member-tabbar button {
+  color: rgba(242,236,223,.62) !important; position: relative;
+  letter-spacing: .01em; border-radius: 0;
+}
+.member-tabbar button svg { width: 19px; height: 19px; }
+.member-tabbar button.active { color: var(--rail-ink) !important; }
+.member-tabbar button.active::before {
+  content: ''; position: absolute; top: -.35rem; inset-inline-start: 50%; transform: translateX(-50%);
+  width: 26px; height: 2px; background: var(--rail-ember);
+}
+[dir="rtl"] .member-tabbar button.active::before { transform: translateX(50%); }
+
+/* ── the top bar on a phone ───────────────────────────────────────────────
+   One line, the app's name in small caps, and the menu button beside it. */
+.shell:has(> .member-nav) .topbar {
+  background: var(--surface); border-bottom: 1px solid var(--line); gap: .5rem;
+}
+.shell:has(> .member-nav) .topbar strong {
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: var(--ink-2);
+}
+/* On a wide screen the rail already says whose app this is, so the strip that
+   repeats the name above the page is only there for the phone. */
+@media (min-width: 761px) { .shell:has(> .member-nav) > .main > .topbar { display: none; } }
+
+/* ── the page ─────────────────────────────────────────────────────────────
+   The page opens with a rule and a headline, like a section of a report. */
+.shell:has(> .member-nav) .content > .page-head { margin-bottom: 1.1rem; }
+.shell:has(> .member-nav) .content > .page-head h1 { font-size: 2rem; }
+.shell:has(> .member-nav) .content > p { color: var(--ink-3); }
+
+/* ── the day's four numbers ───────────────────────────────────────────────
+   Calories, water, steps and weight are one ledger, not four islands: a
+   single frame with a hairline between the cells, the label in small caps
+   above the figure, and the bar as a drawn rule at the foot of the cell. */
+.shell:has(> .member-nav) .content > .grid.c4,
+.shell:has(> .member-nav) .content > .grid.c3 {
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.shell:has(> .member-nav) .content > .grid.c4 > .card,
+.shell:has(> .member-nav) .content > .grid.c3 > .card {
+  border: 0; border-radius: 0; box-shadow: none; background: var(--surface);
+  padding: .95rem 1rem 1.05rem; min-width: 0;
+}
+.shell:has(> .member-nav) .content > .grid.c4 > .card > div:first-child {
+  font-size: .6rem !important; letter-spacing: .14em; text-transform: uppercase;
+  font-weight: 800 !important; color: var(--ink-3) !important; line-height: 1.3;
+}
+.shell:has(> .member-nav) .content > .grid.c4 > .card > div:nth-child(2) {
+  font-size: 1.85rem !important; font-weight: 700 !important; letter-spacing: -.045em;
+  line-height: 1; margin: .55rem 0 .3rem !important; font-variant-numeric: tabular-nums;
+}
+.shell:has(> .member-nav) .content > .grid.c4 > .card > div:nth-child(3) {
+  font-size: .75rem !important; color: var(--ink-3) !important; line-height: 1.35;
+}
+
+/* ── bars ─────────────────────────────────────────────────────────────────
+   A bar is a drawn rule with a length, not a pill: square ends, a hairline
+   track, and the ember only on the part that is done. */
+.shell:has(> .member-nav) .progress-track {
+  height: 6px; border-radius: 0; background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-2); overflow: hidden;
+}
+.shell:has(> .member-nav) .progress-fill { border-radius: 0; background: var(--ember); }
+.shell:has(> .member-nav) .content > .grid.c4 .progress-track { margin-top: .7rem !important; }
+
+/* ── the cards the pages are made of ──────────────────────────────────────
+   One plate per block, drawn edges, no shadow, and a heading that sits on the
+   plate's own top rule. */
+.shell:has(> .member-nav) .content > .grid.c2 > .card,
+.shell:has(> .member-nav) .content > .card { padding: 1.1rem 1.15rem 1.2rem; }
+.shell:has(> .member-nav) .card h3 { font-size: .98rem; letter-spacing: -.015em; }
+.shell:has(> .member-nav) .card > h3:first-child { padding-bottom: .55rem; border-bottom: 1px solid var(--line); margin-bottom: .7rem; }
+.shell:has(> .member-nav) .card .detail-copy { color: var(--ink-3); font-size: .87rem; }
+.shell:has(> .member-nav) .section-label { margin: 1.4rem 0 .7rem; }
+
+/* A figure followed by its unit ("86.4 kg") keeps its own order on an Arabic
+   page: plaintext lets each block take its direction from its first strong
+   character, so a number stays a number and a sentence stays a sentence. */
+.shell:has(> .member-nav) .content > .grid.c4 > .card > div:nth-child(2),
+.shell:has(> .member-nav) .kv b, .shell:has(> .member-nav) .kv span,
+.shell:has(> .member-nav) .macro .v, .shell:has(> .member-nav) .btn,
+.shell:has(> .member-nav) .badge, .shell:has(> .member-nav) .app-tile small {
+  unicode-bidi: plaintext;
+}
+
+/* ── rows and figures ─────────────────────────────────────────────────────
+   Everything the client reads as a record (an exercise, a meal, a document, a
+   coach's note) is a ruled row with its figure set as a figure. */
+.shell:has(> .member-nav) .kv { padding: .55rem 0; font-size: .88rem; }
+.shell:has(> .member-nav) .kv b, .shell:has(> .member-nav) .macro .v,
+.shell:has(> .member-nav) .badge { font-variant-numeric: tabular-nums; }
+.shell:has(> .member-nav) .kv small { font-size: .76rem; }
+.shell:has(> .member-nav) .macro .v { font-weight: 700; letter-spacing: -.03em; }
+.shell:has(> .member-nav) .macro .l { font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+.shell:has(> .member-nav) .follow-row + .follow-row { border-top: 1px solid var(--line); }
+
+/* ── tables inside the app ────────────────────────────────────────────────
+   Same ledger as the console's lists: small caps head, a hairline between
+   rows, the row lit under the finger. */
+.shell:has(> .member-nav) table.users th {
+  background: var(--surface-2); color: var(--ink-3);
+  font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 800;
+  padding: .55rem .6rem; border-bottom: 1px solid var(--line);
+}
+.shell:has(> .member-nav) table.users td { padding: .55rem .6rem; font-variant-numeric: tabular-nums; }
+
+/* ── quick access ─────────────────────────────────────────────────────────
+   A tile is a plate with an icon square, a name and one line about it. On a
+   phone two fit across, so six doors read as a grid instead of a column. */
+.shell:has(> .member-nav) .app-grid { gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); }
+.shell:has(> .member-nav) .app-tile {
+  padding: .8rem .85rem .85rem; gap: .45rem; border-radius: var(--radius);
+  font-size: .88rem; font-weight: 700; letter-spacing: -.01em;
+}
+.shell:has(> .member-nav) .app-tile:hover { border-color: var(--ember); }
+.shell:has(> .member-nav) .app-tile small { font-size: .74rem; line-height: 1.35; color: var(--ink-3); }
+.shell:has(> .member-nav) .icon-tile { width: 30px; height: 30px; }
+
+/* ── the chat button ──────────────────────────────────────────────────────
+   A drawn plate, not a green lozenge: it is a control on this sheet. */
+.shell:has(> .member-nav) .wa-float { border-radius: var(--radius) !important; box-shadow: none; }
+
+/* ── the phone ────────────────────────────────────────────────────────────
+   The four numbers stay a 2x2 ledger instead of four full-width rows, the rest
+   of the grids go to one column, and the plates lose their side air. */
+@media (max-width: 760px) {
+  .shell:has(> .member-nav) .content > .grid.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shell:has(> .member-nav) .content > .grid.c4 > .card { padding: .85rem .8rem .95rem; }
+  .shell:has(> .member-nav) .content > .grid.c4 > .card > div:nth-child(2) { font-size: 1.55rem !important; }
+  .shell:has(> .member-nav) .content > .grid.c2 > .card,
+  .shell:has(> .member-nav) .content > .card { padding: 1rem 1rem 1.1rem; }
+  .shell:has(> .member-nav) .content > .page-head h1 { font-size: 1.7rem; }
+  .shell:has(> .member-nav) .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shell:has(> .member-nav) .app-tile { padding: .7rem .7rem .75rem; }
+}
+@media (max-width: 380px) {
+  .shell:has(> .member-nav) .app-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── an Arabic page ───────────────────────────────────────────────────────
+   The drawer slides in from the other side, and the panel's own arrow turns. */
+@media (max-width: 760px) {
+  [dir="rtl"] .member-nav { transform: translateX(105%); }
+  [dir="rtl"] .member-nav.open { transform: translateX(0); }
+}

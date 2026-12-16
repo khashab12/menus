@@ -1,0 +1,141 @@
+/* The settings screen: the owner's units, client defaults, social sharing,
+   workspace, terminology, WhatsApp, branding, contact, templates, team,
+   notifications, the install gate and the two closing cards.
+
+   The page is a printed form, not a grid of boxes. Each section is ruled off
+   from the one above it, named in small caps with the ember square the design
+   system uses for a section label, its fields labelled the way a form labels
+   them, and it closes with its own stamp: the small ember button that saves it.
+   There are no card frames here, so a section shorter than the one beside it
+   leaves paper, not an empty box.
+
+   Every rule is scoped to the page that owns the units card
+   (.content:has(#set-weight-unit)), so nothing here can reach another screen.
+   Tokens come from app.css. */
+
+/* ── the sheet ────────────────────────────────────────────────────────────
+   The title is not ruled off from the first section: the sections carry the
+   rules themselves, one per section, so the page opens with its name and then
+   reads as a list of ruled blocks. */
+.content:has(#set-weight-unit) > .page-head { margin-bottom: 1.1rem; }
+.content:has(#set-weight-unit) > .grid.c2 { gap: 0; }
+.content:has(#set-weight-unit) > .grid.c2 > .card,
+.content:has(#set-weight-unit) > .card {
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  box-shadow: none; background: transparent;
+  padding: 1.15rem 2.2rem 1.35rem 0; margin-top: 0 !important;
+  display: flex; flex-direction: column; min-width: 0;
+}
+/* The gutter between the two columns lives inside the cell, so the rule over a
+   row runs from edge to edge instead of stopping at each box. */
+.content:has(#set-weight-unit) > .grid.c2 > .card[style*="grid-column:1/-1"] { padding-inline-end: 0; }
+/* The section a full-width card closes on gets its rule from the next section;
+   the last one on the page needs the sheet's own closing rule. */
+.content:has(#set-weight-unit) > .grid.c2 > .card:first-child,
+.content:has(#set-weight-unit) > .grid.c2 > .card:nth-child(2) { padding-block-start: 0; }
+
+/* ── the section name ─────────────────────────────────────────────────────
+   Small caps with the ember square, the same label the dashboard puts over a
+   block. The paragraph under it is the section's own note and keeps its size. */
+.content:has(#set-weight-unit) .card > h3 {
+  display: flex; align-items: center; gap: .5rem;
+  font-size: .66rem; letter-spacing: .16em; text-transform: uppercase;
+  font-weight: 800; color: var(--ink-3); margin-bottom: .55rem;
+}
+.content:has(#set-weight-unit) .card > h3::before {
+  content: ''; width: 7px; height: 7px; background: var(--ember); flex: none;
+}
+.content:has(#set-weight-unit) .card > h3 svg { width: 15px; height: 15px; }
+.content:has(#set-weight-unit) .card h4 {
+  font-size: .64rem; letter-spacing: .14em; text-transform: uppercase;
+  font-weight: 800; color: var(--ink-3); margin: 1.1rem 0 .5rem;
+}
+
+/* ── fields ───────────────────────────────────────────────────────────────
+   A label is a field name on a form: small, spaced, quiet. The control under
+   it is drawn, not rounded, and the accent lands on it only when it has focus. */
+.content:has(#set-weight-unit) label.field {
+  font-size: .62rem; letter-spacing: .13em; text-transform: uppercase;
+  font-weight: 800; color: var(--ink-3); margin-bottom: .35rem;
+}
+.content:has(#set-weight-unit) .input {
+  border-color: var(--line-2); border-radius: var(--radius); background: var(--surface);
+  padding: .5rem .7rem; font-size: .89rem;
+}
+.content:has(#set-weight-unit) .input:hover { border-color: var(--ink-3); }
+.content:has(#set-weight-unit) .input:focus,
+.content:has(#set-weight-unit) select.input:focus {
+  outline: 2px solid var(--ember); outline-offset: -1px; border-color: transparent;
+}
+.content:has(#set-weight-unit) input[type="checkbox"] { accent-color: var(--ember); width: 15px; height: 15px; }
+.content:has(#set-weight-unit) .meta { color: var(--ink-3); font-size: .72rem; }
+
+/* ── client defaults: a checklist, not a paragraph ────────────────────────
+   The twelve switches are one ruled list in two columns, so the section reads
+   as a form's checkbox block instead of twelve stacked sentences. */
+.content:has(#set-weight-unit) .card:has([data-default]) > div:has([data-default]) {
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr; gap: 0 1.6rem !important; border-top: 1px solid var(--line);
+}
+.content:has(#set-weight-unit) .card label:has(> input[data-default]) {
+  display: flex; align-items: center; gap: .55rem;
+  padding: .48rem 0; border-bottom: 1px solid var(--line);
+  font-size: .84rem; font-weight: 500; color: var(--ink); cursor: pointer;
+}
+.content:has(#set-weight-unit) .card label:has(> input[data-default]):hover { color: var(--ember); }
+
+/* ── rows of facts ────────────────────────────────────────────────────────
+   Who can sign in, which coach is on the books, what the workspace holds: each
+   is a row of a table, so the value is set as a figure and the row is ruled. */
+.content:has(#set-weight-unit) .kv { padding: .5rem 0; font-size: .86rem; }
+.content:has(#set-weight-unit) .kv b { font-variant-numeric: tabular-nums; font-weight: 700; }
+.content:has(#set-weight-unit) .card > div[style*="border-top:1px solid var(--line)"] > div:not([style*="display:flex"]) {
+  padding: .42rem 0; border-bottom: 1px solid var(--line);
+}
+.content:has(#set-weight-unit) .card > div[style*="border-top:1px solid var(--line)"] > div:last-child { border-bottom: 0; }
+
+/* ── client templates ─────────────────────────────────────────────────────
+   One template is one plate: its name and package badge, its switches in a
+   wrapped row, and its own stamp at the end of the row. */
+.content:has(#set-weight-unit) .card label:has(> input[data-tpl]) {
+  font-size: .78rem !important; color: var(--ink-2); white-space: nowrap;
+}
+.content:has(#set-weight-unit) .card label:has(> input[data-tpl]):hover { color: var(--ink); }
+.content:has(#set-weight-unit) .card > div[style*="border-top:1px solid var(--line)"] > b {
+  font-size: .95rem; letter-spacing: -.01em;
+}
+
+/* ── the stamp ────────────────────────────────────────────────────────────
+   The button that saves a section is the one thing in it to press, so it keeps
+   the accent, and it is set as a stamp: small, spaced, on the section's own
+   closing line. */
+.content:has(#set-weight-unit) .card > .btn.primary {
+  align-self: flex-start;
+  margin-top: 1.15rem !important;
+  font-size: .67rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 800;
+  padding: .5rem .85rem; min-height: 2.05rem;
+}
+.content:has(#set-weight-unit) .card > .btn:not(.primary) {
+  align-self: flex-start; border-color: var(--line-2); border-radius: var(--radius);
+  font-size: .72rem; letter-spacing: .04em; font-weight: 700;
+}
+.content:has(#set-weight-unit) .card > .btn.primary + .btn,
+.content:has(#set-weight-unit) .card > .btn + .btn { margin-inline-start: .5rem; }
+
+/* ── the cards that close the page ────────────────────────────────────────
+   Install and data are the page's last two sections and keep the sheet's
+   rules and the same stamp. */
+.content:has(#set-weight-unit) > .card > div[style*="display:flex"] { gap: .5rem !important; }
+.content:has(#set-weight-unit) > .card .btn.primary { border-radius: var(--radius); }
+
+/* ── phone ────────────────────────────────────────────────────────────────
+   One column, one rule between sections, and the stamps keep their place at
+   the foot of each section. */
+@media (max-width: 760px) {
+  .content:has(#set-weight-unit) > .grid.c2 > .card,
+  .content:has(#set-weight-unit) > .card { padding: 1.05rem 0 1.2rem; }
+  .content:has(#set-weight-unit) .card:has([data-default]) > div:has([data-default]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content:has(#set-weight-unit) .card > .btn.primary { margin-top: .95rem !important; }
+}

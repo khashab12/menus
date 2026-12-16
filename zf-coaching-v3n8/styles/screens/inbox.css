@@ -1,0 +1,250 @@
+/* inbox screen. Screen specific styles live here, never in app.css. */
+
+/* The inbox is a two page spread of the same ledger: the list is the index,
+   ruled row by row, and the thread is the page it opens. Pills and circles are
+   gone; what is left is paper, hairlines, figures and the one ember mark on the
+   row that is open and the control that sends. */
+
+.inbox-page.ev-inbox {
+  position: relative;
+  border-radius: var(--radius);
+  /* The spread is a page: it reaches the foot of the window, so the writing
+     line at the bottom of the thread is where the hand expects it. */
+  min-height: calc(100vh - 178px);
+}
+/* Corner marks on the spread, drawn inside the frame so nothing is clipped. */
+.inbox-page.ev-inbox::before,
+.inbox-page.ev-inbox::after { content: ''; position: absolute; width: 11px; height: 11px; pointer-events: none; z-index: 1; }
+.inbox-page.ev-inbox::before { top: -1px; inset-inline-start: -1px; border-top: 2px solid var(--ember); border-inline-start: 2px solid var(--ember); }
+.inbox-page.ev-inbox::after { bottom: -1px; inset-inline-end: -1px; border-bottom: 2px solid var(--ember); border-inline-end: 2px solid var(--ember); }
+
+/* ---- the index column */
+.inbox-page .ev-inbox-list { background: var(--surface); }
+.inbox-page .ev-inbox-head { padding: .95rem 1rem .45rem; gap: .15rem; }
+.inbox-page .ev-inbox-head h1 { font-size: 1.45rem; letter-spacing: -.025em; }
+.inbox-page .ev-inbox-head .ev-icon-btn { color: var(--ink-2); width: 30px; height: 30px; }
+.inbox-page .ev-inbox-head .ev-icon-btn:hover { background: var(--surface-2); color: var(--ember); }
+/* A count is a stamped square here, not a dot. */
+.inbox-page .ev-inbox-head .ev-badge-dot {
+  position: absolute; top: -2px; inset-inline-end: -3px;
+  min-width: 15px; height: 15px; padding: 0 3px;
+  border-radius: 0; background: var(--ember); color: var(--on-accent);
+  font-size: .6rem; letter-spacing: 0;
+}
+
+.inbox-page .ev-eyebrow { padding: .15rem 1rem .55rem !important; font-size: .62rem; letter-spacing: .15em; }
+.inbox-page .searchbox > input.input {
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  font-size: .85rem;
+  min-height: 2.15rem;
+}
+.inbox-page .searchbox .mag { color: var(--ink-3); }
+
+/* Filters are stamped labels on the index, not pills. */
+.inbox-page .chip-row { gap: .35rem; }
+.inbox-page .chip {
+  border-radius: var(--radius);
+  min-height: 1.85rem;
+  padding: .22rem .62rem;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: var(--surface);
+}
+.inbox-page .chip:hover { border-color: var(--ink-3); color: var(--ink); }
+.inbox-page .chip.on { background: var(--ember); border-color: var(--ember); color: var(--on-accent); }
+
+/* One ruled row per client. The open row carries the ember rule on its start
+   edge — the same mark the sidebar uses for the section you are in. */
+.inbox-page .ev-conv {
+  padding: .68rem 1rem;
+  padding-inline-start: calc(1rem - 2px);
+  gap: .65rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-inline-start: 2px solid transparent;
+  align-items: center;
+}
+.inbox-page .ev-conv:hover { background: var(--surface-2); }
+.inbox-page .ev-conv.on { background: var(--ember-soft); border-inline-start-color: var(--ember); }
+.inbox-page .ev-conv .avatar {
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  color: var(--ink-2);
+}
+.inbox-page .ev-conv.on .avatar { background: var(--surface); box-shadow: inset 0 0 0 1px var(--ember); color: var(--ink); }
+.inbox-page .ev-conv .pv { font-size: .73rem; color: var(--ink-3); font-variant-numeric: tabular-nums; max-width: 100%; }
+/* The last thing on the row is a figure: it is set as one. */
+.inbox-page .ev-conv > span:last-child {
+  font-size: .66rem !important;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-3) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.inbox-page .ev-conv .ev-badge-dot {
+  position: static;
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+  border-radius: 0;
+  background: var(--ember);
+}
+
+/* ---- the page the row opens */
+.inbox-page .ev-thread { background: var(--surface); }
+.inbox-page .ev-thread-head { padding: .7rem 1rem; gap: .6rem; border-bottom: 1px solid var(--line); }
+.inbox-page .ev-thread-head > span[style*="flex:1"] { font-size: .95rem; letter-spacing: -.01em; }
+
+/* WhatsApp is a stamp on the page: the brand's ink inside a drawn frame,
+   because it is a door out of this app, not the app's own action. */
+.inbox-page .ev-thread-head .btn.wa {
+  background: transparent;
+  border: 1px solid var(--wa);
+  color: var(--wa);
+  border-radius: var(--radius);
+  min-height: 2rem;
+  padding: .28rem .72rem;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.inbox-page .ev-thread-head .btn.wa:hover { background: var(--green-soft); border-color: var(--wa); }
+.inbox-page .ev-thread-head .ev-icon-btn { color: var(--ink-2); }
+.inbox-page .ev-thread-head .ev-icon-btn:hover { background: var(--surface-2); color: var(--ember); }
+
+.inbox-page .ev-thread-body { padding: 1.6rem 1.2rem; gap: .55rem; background: var(--surface); }
+.inbox-page .ev-thread-body .wa-badge {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: var(--radius) !important;
+  background: transparent !important;
+  color: var(--wa) !important;
+  box-shadow: inset 0 0 0 1px var(--line-2) !important;
+  margin-bottom: .35rem;
+}
+.inbox-page .ev-thread-body h3 { font-size: 1.05rem; letter-spacing: -.015em; }
+.inbox-page .ev-thread-body p { font-size: .88rem; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
+
+/* The date is a divider on the page: a rule, the word, a rule. */
+.inbox-page .ev-date-pill {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  width: min(100%, 240px);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.inbox-page .ev-date-pill::before,
+.inbox-page .ev-date-pill::after { content: ''; height: 1px; background: var(--line); flex: 1; }
+
+/* ---- the writing line at the foot of the page */
+.inbox-page .ev-composer {
+  margin: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: .55rem .75rem;
+  gap: .12rem;
+}
+.inbox-page .ev-composer input { font-size: .88rem; padding-block: .45rem; }
+.inbox-page .ev-composer .ev-icon-btn { width: 30px; height: 30px; color: var(--ink-3); }
+.inbox-page .ev-composer .ev-icon-btn:hover { background: var(--surface-2); color: var(--ember); }
+.inbox-page .ev-send-btn { width: 32px; height: 32px; border-radius: var(--radius); background: var(--ember); }
+.inbox-page .ev-send-btn:hover { background: var(--ember-dark); }
+
+/* ---- issue management, the other page of this section */
+.issues-page .issue-hero {
+  position: relative;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.45rem;
+}
+.issues-page .issue-hero::before,
+.issues-page .issue-hero::after { content: ''; position: absolute; width: 11px; height: 11px; pointer-events: none; }
+.issues-page .issue-hero::before { top: -1px; inset-inline-start: -1px; border-top: 2px solid var(--ember); border-inline-start: 2px solid var(--ember); }
+.issues-page .issue-hero::after { bottom: -1px; inset-inline-end: -1px; border-bottom: 2px solid var(--ember); border-inline-end: 2px solid var(--ember); }
+.issues-page .issue-hero h1 { font-size: 1.85rem; letter-spacing: -.03em; }
+.issues-page .issue-hero .sub { color: var(--ink-2); font-size: .86rem; }
+
+/* The four counts are one ruled table, divided by hairlines, the way the
+   dashboard sets its summary. */
+.issues-page .issue-stats {
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 1.15rem;
+}
+.issues-page .issue-stat { background: var(--surface); border: 0; border-radius: 0; padding: .8rem 1rem; }
+.issues-page .issue-stat .n { font-size: 1.85rem; letter-spacing: -.035em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.issues-page .issue-stat .l { font-size: .63rem; letter-spacing: .14em; color: var(--ink-3); }
+.issues-page .issue-row { gap: .7rem; padding: .9rem 0; }
+.issues-page .issue-row .t { font-size: .92rem; }
+.issues-page .issue-row .d { font-size: .8rem; font-variant-numeric: tabular-nums; }
+
+/* A sentence and a ticket line keep their own direction inside the spread. */
+.inbox-page .ev-thread-body p,
+.inbox-page .ev-thread-body h3,
+.inbox-page .ev-conv .pv,
+.issues-page .issue-row .d,
+.issues-page .issue-row .t { unicode-bidi: plaintext; }
+
+@media (max-width: 900px) {
+  .inbox-page.ev-inbox { min-height: 0; }
+  /* The panel keeps its head; only the rows scroll, so the index still shows
+     three clients instead of collapsing to one. */
+  .inbox-page .ev-inbox-list { max-height: none; border-bottom: 1px solid var(--line); }
+  .inbox-page .ev-inbox-list > div:last-child { max-height: 270px; overflow-y: auto; }
+  .inbox-page .ev-thread-body { padding: 1.1rem .9rem; }
+  .inbox-page .ev-thread-body h3 { font-size: .98rem; }
+  .inbox-page .ev-thread-body p { font-size: .85rem; }
+}
+
+@media (max-width: 480px) {
+  /* The writing line gets its own row above the tools, so the placeholder is
+     never cut in half by four icons. */
+  .inbox-page .ev-composer { flex-wrap: wrap; row-gap: .25rem; padding: .5rem .6rem .55rem; }
+  .inbox-page .ev-composer input { flex: 1 1 100%; border-bottom: 1px solid var(--line); padding-inline: .15rem; }
+  .inbox-page .ev-composer .ev-send-btn { margin-inline-start: auto; }
+}
+
+@media (max-width: 420px) {
+  .inbox-page .ev-inbox-head h1 { font-size: 1.28rem; }
+  .inbox-page .ev-conv { padding-inline-start: calc(.8rem - 2px); padding-inline-end: .8rem; }
+  .inbox-page .ev-thread-head { padding: .6rem .7rem; gap: .45rem; }
+  .inbox-page .ev-thread-head .avatar { width: 30px; height: 30px; font-size: .68rem; }
+  /* The name gives way before the door out does, so neither wraps. */
+  .inbox-page .ev-thread-head > span[style*="flex:1"] {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-size: .88rem;
+  }
+  .inbox-page .ev-thread-head .btn.wa { font-size: .68rem; padding-inline: .5rem; gap: .3rem; min-height: 1.9rem; }
+  .issues-page .issue-hero { padding: 1.1rem 1.05rem; }
+  .issues-page .issue-hero h1 { font-size: 1.5rem; }
+}
+
+/* The floating inbox button opens this very page, so on a phone it covers the
+   page's own text: at 390 it sat over the last two lines of the explanation.
+   Only on the phone, and only on this screen: the button stays everywhere
+   else, and on a wide screen it sits clear of the panel. */
+@media (max-width: 760px) {
+  body:has(.inbox-page) .ev-chat-bubble { display: none; }
+}

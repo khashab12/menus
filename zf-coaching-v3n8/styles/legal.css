@@ -1,0 +1,69 @@
+/* The three legal pages: one reading column on the app's own paper. The tokens,
+   the fonts and the button come from app.css, so a legal page cannot drift away
+   from the rest of the site; this file only sets the column, the type scale and
+   the language switch. */
+
+.legal-page { max-width: 44rem; margin: 0 auto; padding: 1.1rem 1.1rem 3.5rem; }
+
+.legal-top {
+  display: flex; align-items: center; gap: .8rem; justify-content: space-between;
+  padding-bottom: .9rem; border-bottom: 1px solid var(--line); margin-bottom: 1.7rem;
+}
+.legal-brand { font-weight: 700; font-size: 1.02rem; color: var(--ink); text-decoration: none; }
+.legal-brand:hover { color: var(--blue); }
+.legal-lang { font-weight: 800; font-size: .72rem; letter-spacing: .06em; min-width: 4.2rem; }
+
+/* A draft has to look like a draft on the page itself, not only in the notes
+   beside it. Remove this block, and the noindex tag in the head, before the
+   text is published. */
+.legal-draft {
+  border: 1px solid var(--amber); background: var(--amber-soft); color: var(--ink);
+  border-radius: var(--radius); padding: .7rem .9rem; font-size: .86rem;
+  line-height: 1.6; margin-bottom: 1.6rem;
+}
+.legal-draft strong { display: block; margin-bottom: .15rem; font-size: .88rem; }
+
+.legal-doc h1 { font-size: 1.55rem; margin-bottom: .35rem; }
+.legal-meta { color: var(--ink-3); font-size: .82rem; margin-bottom: 1.4rem; }
+.legal-lead { color: var(--ink-2); font-size: .96rem; line-height: 1.8; margin-bottom: 1.2rem; }
+.legal-doc h2 {
+  font-size: 1.02rem; margin: 1.9rem 0 .55rem;
+  padding-top: 1.1rem; border-top: 1px solid var(--line);
+}
+.legal-doc h3 { font-size: .93rem; margin: 1.15rem 0 .35rem; color: var(--ink); }
+.legal-doc p, .legal-doc li { color: var(--ink-2); font-size: .94rem; line-height: 1.78; }
+.legal-doc p + p { margin-top: .6rem; }
+.legal-doc ul { margin: .55rem 0 0; padding-inline-start: 1.1rem; display: grid; gap: .4rem; }
+.legal-doc li { margin: 0; }
+.legal-doc li strong, .legal-doc p strong { color: var(--ink); font-weight: 600; }
+.legal-doc a { color: var(--blue); }
+
+/* An open question for the owner or the lawyer, marked in the text itself so it
+   cannot be published by accident. Every one of them is also listed in
+   docs/legal/draft-review.md. */
+.legal-todo {
+  background: var(--surface-2); border-inline-start: 2px solid var(--amber);
+  padding: .1rem .4rem; color: var(--ink-2); font-size: .88rem;
+  text-decoration: none; white-space: normal;
+}
+
+.legal-foot {
+  margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; align-items: baseline;
+  font-size: .84rem; color: var(--ink-3);
+}
+.legal-foot a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.legal-foot a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+.legal-foot a[aria-current] { color: var(--ink); border-bottom-color: var(--ink-3); }
+.legal-foot .legal-rights { margin-inline-start: auto; }
+
+/* One language on the page at a time. The class is on <html>, set before the
+   first paint by legal.js, so nothing flashes in the wrong direction. */
+.legal-lang-ar [data-legal-lang-block="en"],
+.legal-lang-en [data-legal-lang-block="ar"] { display: none; }
+
+@media (max-width: 560px) {
+  .legal-page { padding: .9rem .95rem 3rem; }
+  .legal-doc h1 { font-size: 1.35rem; }
+  .legal-foot .legal-rights { margin-inline-start: 0; }
+}

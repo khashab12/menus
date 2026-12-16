@@ -1,0 +1,177 @@
+/* tools screen. Screen specific styles live here, never in app.css. */
+
+/* The page is a ledger spread: the client you are working on is the margin
+   note, the calculator is the plate. Everything below reads from that idea —
+   a ruled subject panel on the start side, one drawn plate for the sum, and
+   the answer set as a printed slip with its working under it. */
+
+.tools-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+
+/* On a wide screen the spread takes the whole page: the margin rule runs to
+   the foot of the sheet instead of stopping halfway down it. */
+@media (min-width: 1000px) {
+  .tools-page {
+    grid-template-columns: 288px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 1.7rem;
+    row-gap: 1.1rem;
+    min-height: calc(100vh - 205px);
+  }
+  .tools-page > .page-head { grid-column: 1 / -1; grid-row: 1; }
+  .tools-page > .card { grid-column: 1; grid-row: 2; }
+  .tools-page > .grid { grid-column: 2; grid-row: 2; }
+}
+
+/* ---- the subject panel: who the numbers belong to */
+.tools-page > .card {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-inline-end: 1px solid var(--line);
+  border-radius: 0;
+  /* The crop mark sits in the corner, so the first label starts below it. */
+  padding-block: 1.15rem .1rem;
+  padding-inline: 0 1.25rem;
+}
+/* The crop mark a printer puts on a plate: it marks the block without a box. */
+.tools-page > .card::before {
+  content: ''; position: absolute; top: 0; inset-inline-start: 0; width: 11px; height: 11px;
+  border-top: 2px solid var(--ember); border-inline-start: 2px solid var(--ember); pointer-events: none;
+}
+.tools-page > .card .btn { width: 100%; }
+.tools-page > .card select.input {
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  font-weight: 600;
+  width: 100%;
+}
+/* The record line reads as a footnote on the same page, not as a sentence
+   floating in the card. Figures line up so two clients can be compared. */
+.tools-page > .card p {
+  margin-top: .85rem !important;
+  padding-top: .7rem;
+  border-top: 1px solid var(--line);
+  font-size: .79rem !important;
+  line-height: 1.55;
+  color: var(--ink-2) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- the plate: one calculator, drawn edge to edge */
+.tools-page > .grid.c2 { grid-template-columns: minmax(0, 1fr); gap: 0; align-self: start; }
+/* A form is a column on a sheet, not a panel stretched to the trim size. */
+.tools-page > .grid > .card { max-width: 720px; }
+.tools-page > .grid > .card { position: relative; padding: 1.4rem 1.5rem 1.5rem; }
+.tools-page > .grid > .card::before {
+  content: ''; position: absolute; top: 0; inset-inline-start: 0; width: 11px; height: 11px; pointer-events: none;
+  border-top: 2px solid var(--ember); border-inline-start: 2px solid var(--ember);
+}
+
+.tools-page > .grid > .card h3 { font-size: 1.3rem; letter-spacing: -.022em; }
+/* The note under the title says what the formula needs; a hairline closes it
+   off so the form below starts on its own band. */
+.tools-page > .grid > .card > p {
+  padding-bottom: .95rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .84rem !important;
+  color: var(--ink-2) !important;
+  margin-bottom: 1rem !important;
+}
+
+/* A printed form writes on a line, not in a box. */
+.tools-page .card .input {
+  border: 0;
+  border-bottom: 1px solid var(--line-2);
+  border-radius: 0;
+  background: transparent;
+  padding: .38rem .1rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tools-page .card .input:hover { border-bottom-color: var(--ink-3); }
+.tools-page .card .input:focus { outline: none; border-bottom-color: var(--ember); box-shadow: 0 1px 0 0 var(--ember); }
+.tools-page label.field { color: var(--ink-3); display: block; margin-bottom: .15rem; }
+
+.tools-page [data-tool-run] {
+  min-height: 2.45rem;
+  padding-inline: 1.5rem;
+  letter-spacing: .02em;
+}
+
+/* ---- the answer slip: value first, then the working, then where the formula
+   comes from. It is drawn as a slip on the page with its own corner marks,
+   because this is the block a coach reads out loud. */
+.tool-out > div {
+  position: relative;
+  margin-top: 1.15rem !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  padding: 1rem 1.1rem !important;
+}
+.tool-out > div::before,
+.tool-out > div::after { content: ''; position: absolute; width: 9px; height: 9px; pointer-events: none; }
+.tool-out > div::before { top: -1px; inset-inline-start: -1px; border-top: 2px solid var(--ember); border-inline-start: 2px solid var(--ember); }
+.tool-out > div::after { bottom: -1px; inset-inline-end: -1px; border-bottom: 2px solid var(--ember); border-inline-end: 2px solid var(--ember); }
+
+.tool-out > div > div:first-child { font-variant-numeric: tabular-nums; letter-spacing: -.01em; font-size: 1.02rem; }
+/* One answer is set as the largest thing on the slip; a split answer (macros)
+   keeps its parts on one line so the three figures can be read together. */
+.tool-out > div > div:first-child strong[style*="1.3rem"] { font-size: 1.9rem !important; letter-spacing: -.035em; line-height: 1.1; }
+.tool-out > div > div:first-child strong { font-size: 1.02rem; letter-spacing: -.01em; }
+.tool-out > div > div:nth-child(2) { font-size: .76rem !important; color: var(--ink-3) !important; margin-top: .35rem !important; letter-spacing: .02em; }
+
+/* "Working" is the label of a list, so it is set as one. */
+.tool-out > div > div:nth-child(3) { margin-top: .8rem !important; }
+.tool-out > div > div:nth-child(3) > strong {
+  display: block;
+  font-size: .64rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 800;
+  margin-bottom: .15rem;
+}
+.tool-out > div > div:nth-child(3) > div {
+  padding: .42rem 0;
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.tool-out > div > div:nth-child(3) > div + div { border-top: 1px solid var(--line); }
+
+.tool-out > div > div:last-child:not(:first-child) {
+  margin-top: .7rem !important;
+  padding-top: .6rem;
+  border-top: 1px solid var(--line);
+  font-size: .75rem !important;
+  line-height: 1.6;
+  color: var(--ink-3) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A refusal is the one block that is not paper: it keeps its red ground and
+   gains a red edge so it cannot be read as a result. */
+.tool-out > div[style*="red-soft"] { background: var(--red-soft) !important; border-color: var(--red) !important; }
+.tool-out > div[style*="red-soft"]::before,
+.tool-out > div[style*="red-soft"]::after { border-color: var(--red); }
+
+/* Figures and formulas are read left to right in both languages: a sum that
+   starts with a number must not be reordered by the page direction. */
+.tool-out > div > div:first-child,
+.tool-out > div > div:nth-child(2),
+.tool-out > div > div:nth-child(3) > div,
+.tool-out > div > div:last-child { unicode-bidi: plaintext; }
+
+@media (max-width: 700px) {
+  .tools-page { gap: .85rem; }
+  .tools-page > .card { border-inline-end: 0; border-bottom: 1px solid var(--line); padding-inline: 0; padding-bottom: 1rem; }
+  .tools-page > .card .btn { width: auto; }
+  .tools-page > .grid > .card { padding: 1.15rem 1.1rem 1.25rem; }
+  .tools-page > .grid > .card h3 { font-size: 1.16rem; }
+  .tools-page [data-tool-run] { width: 100%; }
+  .tool-out > div { padding: .85rem .9rem !important; }
+  .tool-out > div > div:first-child strong { font-size: 1.6rem !important; }
+}

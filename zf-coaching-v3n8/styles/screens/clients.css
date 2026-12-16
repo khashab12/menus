@@ -1,0 +1,120 @@
+/* The clients screen: the list of people, the six counts above it, and the
+   card that opens when one of them is picked.
+
+   Everything here is scoped to this screen. The list is the page whose
+   content starts with .list-tools, the card is the page whose content starts
+   with .ev-profile-head, so no rule below can reach another screen even if it
+   names a shared class. Tokens come from app.css. */
+
+/* ── the six counts ────────────────────────────────────────────────────────
+   Six numbers written as six sentences read as a paragraph. They are one
+   strip instead: a framed row of cells with a hairline between them, the
+   label small above the figure. The inline styles that build this row are in
+   the screen's own markup, so the strip is set from here with !important on
+   the few properties that have to win. */
+.content:has(> .list-tools) > div[style*="gap:1.4rem"] {
+  display: flex; flex-wrap: wrap; gap: 1px !important;
+  background: var(--line); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; margin-bottom: 1rem !important;
+}
+.content:has(> .list-tools) > div[style*="gap:1.4rem"] > span {
+  flex: 1 1 0; min-width: 7.5rem;
+  display: flex; flex-direction: column; gap: .15rem;
+  padding: .7rem .85rem; background: var(--surface);
+  font-size: .64rem !important; letter-spacing: .12em; text-transform: uppercase;
+  font-weight: 700; color: var(--ink-3) !important; line-height: 1.2;
+}
+.content:has(> .list-tools) > div[style*="gap:1.4rem"] > span > strong {
+  font-size: 1.35rem !important; font-weight: 700 !important; letter-spacing: -.03em;
+  color: var(--ink) !important; font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+
+/* ── the controls above the list ───────────────────────────────────────── */
+.content:has(> .list-tools) .list-tools { gap: .45rem; margin-bottom: .7rem; }
+/* Square pills: a filter is a drawn control on this sheet, not a lozenge. */
+.content:has(> .list-tools) .ev-filter-pill {
+  border-radius: var(--radius); font-size: .78rem; font-weight: 600;
+  min-height: 1.95rem; padding: .32rem .6rem; color: var(--ink-2);
+}
+.content:has(> .list-tools) .ev-filter-pill:hover { border-color: var(--ink-3); color: var(--ink); }
+.content:has(> .list-tools) .list-chips { gap: .35rem; }
+.content:has(> .list-tools) .list-chips .chip {
+  border-radius: var(--radius); font-size: .75rem; font-weight: 700;
+  letter-spacing: .01em; padding: .3rem .6rem; min-height: 1.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.content:has(> .list-tools) .list-chips .chip.on { background: var(--ember); border-color: var(--ember); color: var(--on-accent); }
+.content:has(> .list-tools) .list-chips .chip:not(.on):hover { border-color: var(--ember); color: var(--ember); }
+
+/* ── the table ────────────────────────────────────────────────────────────
+   A ledger of people: one hairline under the head, one between rows, the
+   head in small caps, the figures in tabular form, and the row lit on hover
+   so the eye can follow a line across eight columns. */
+.content:has(> .list-tools) .table-wrap { border-radius: var(--radius); }
+.content:has(> .list-tools) table.users th {
+  background: var(--surface-2); color: var(--ink-3);
+  font-size: .64rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 800;
+  padding: .65rem .8rem; border-bottom: 1px solid var(--line);
+}
+.content:has(> .list-tools) table.users td { padding: .7rem .8rem; vertical-align: middle; }
+.content:has(> .list-tools) table.users tbody tr { transition: background .12s linear; }
+.content:has(> .list-tools) table.users tbody tr:hover td { background: var(--surface-2); }
+.content:has(> .list-tools) table.users .u-name { font-size: .92rem; letter-spacing: -.01em; }
+.content:has(> .list-tools) table.users .u-mail { font-size: .76rem; }
+.content:has(> .list-tools) .phone-cell { font-variant-numeric: tabular-nums; }
+/* A phone number is one token: the plus belongs to the number, not to the
+   sentence around it. Isolated and left to right, +20 100 000 0001 keeps its
+   order on an Arabic page instead of turning into 201000000001+. */
+.content:has(> .list-tools) .phone-cell { direction: ltr; unicode-bidi: isolate; }
+.content:has(> .list-tools) .col-actions .btn,
+.content:has(> .list-tools) .col-actions .row-menu-btn {
+  width: 2rem; height: 2rem; min-height: 2rem; padding: 0; display: grid; place-items: center;
+  border-radius: var(--radius); background: var(--surface);
+}
+.content:has(> .list-tools) .col-actions .btn:hover { background: var(--surface-2); border-color: var(--ink-3); }
+/* The badge stack inside a row is a column of marks, not a sentence. */
+.content:has(> .list-tools) table.users .badge { letter-spacing: .08em; }
+
+/* Pagination is a footnote, not a control bar. */
+.content:has(> .list-tools) .ev-pagination {
+  border-top: 1px solid var(--line); margin-top: .2rem; padding-top: .8rem;
+  font-size: .8rem; letter-spacing: .02em; color: var(--ink-3);
+}
+.content:has(> .list-tools) .ev-pagination button { border-radius: var(--radius); }
+.content:has(> .list-tools) .ev-pagination button:hover { background: var(--surface-2); color: var(--ink); }
+
+/* The note under the table explains the client code; it is reference text,
+   so it is set small and quiet rather than at reading size. */
+.content:has(> .list-tools) > p { max-width: 92ch; line-height: 1.6; }
+
+/* ── one client's card ────────────────────────────────────────────────────
+   The head is the person: a square portrait, the name at title size, then the
+   state pills and the code. */
+.content:has(> .ev-profile-head) .ev-profile-head { gap: .7rem; margin-bottom: .2rem; }
+.content:has(> .ev-profile-head) .ev-profile-head .avatar {
+  width: 52px; height: 52px; font-size: 1.05rem; border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.content:has(> .ev-profile-head) .ev-profile-head h1 {
+  font-size: 1.75rem !important; font-weight: 700; letter-spacing: -.03em;
+}
+.content:has(> .ev-profile-head) .ev-pill {
+  border-radius: var(--radius); padding: .18rem .55rem; font-size: .68rem;
+  letter-spacing: .06em; text-transform: uppercase; font-weight: 800;
+}
+.content:has(> .ev-profile-head) .tabs { margin-bottom: 1rem; }
+.content:has(> .ev-profile-head) .tabs button {
+  border-radius: var(--radius) var(--radius) 0 0; font-size: .82rem;
+  letter-spacing: .01em; padding: .5rem .7rem;
+}
+
+/* On a phone the list turns into blocks (app.css owns that rule). Here the
+   block just gets the same hairline rhythm and a label that reads as a
+   heading for the value under it. */
+@media (max-width: 760px) {
+  .content:has(> .list-tools) > div[style*="gap:1.4rem"] > span { min-width: 45%; padding: .6rem .7rem; }
+  .content:has(> .list-tools) table.users tr { padding: .55rem .2rem; }
+  .content:has(> .list-tools) table.users td { padding: .22rem .55rem; }
+  .content:has(> .list-tools) table.users td::before { letter-spacing: .12em; font-size: .6rem; }
+  .content:has(> .ev-profile-head) .ev-profile-head h1 { font-size: 1.45rem !important; }
+}

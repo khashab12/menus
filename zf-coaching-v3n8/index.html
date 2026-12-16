@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl" translate="no">
+  <head>
+    <meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="google" content="notranslate" />
+    <link rel="preload" href="fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="description" content="ZF Coaching, workouts, diet plans, recipes, trackers and coaching in one app." />
+    <meta name="theme-color" content="#0b5cff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ZF Coaching" />
+    <meta name="application-name" content="ZF Coaching" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <title>ZF Coaching</title>
+    <link rel="stylesheet" href="styles/app.css" />
+    <link rel="stylesheet" href="styles/screens/clients.css" />
+    <link rel="stylesheet" href="styles/screens/library.css" />
+    <link rel="stylesheet" href="styles/screens/member.css" />
+    <link rel="stylesheet" href="styles/screens/settings.css" />
+    <link rel="stylesheet" href="styles/screens/tools.css" />
+    <link rel="stylesheet" href="styles/screens/inbox.css" />
+    <link rel="stylesheet" href="styles/refresh.css" />
+    <script src="static-copy.js"></script>
+    <script src="app/theme.js"></script>
+  </head>
+  <body class="notranslate">
+    <div id="app" dir="rtl" translate="no"></div>
+    <div id="toast-root"></div>
+    <script src="i18n/ar.js"></script>
+    <script src="i18n/t.js"></script>
+    <!-- A reader whose language is English needs the English dictionary for the
+         first paint, so it is fetched now, in order, with no flash of bare keys.
+         The Arabic page - the default for this site - never asks for it. -->
+    <script src="app/lang-boot.js"></script>
+    <!-- The stored language decides the page's own lang and dir before anything is
+         painted: a reader who chose English must not get one frame of right-to-left. -->
+    <script src="app/lang-attrs.js"></script>
+    <script src="app/i18n-boot.js"></script>
+    <script src="i18n/errors.js"></script>
+    <script src="components/helpers.js"></script>
+    <script src="components/modal.js"></script>
+    <script src="features/dashboard/screen.js"></script>
+    <script src="features/clients/screen.js"></script>
+    <script src="features/clients/payments.js"></script>
+    <script src="features/clients/modals.js"></script>
+    <script src="app/icons.js"></script>
+    <script src="components/shell.js"></script>
+    <script src="app/columns.js"></script>
+    <script src="features/dashboard/daily.js"></script>
+    <script src="features/inbox/screen.js"></script>
+    <script src="app/drag-calendar.js"></script>
+    <script src="features/library/screen.js"></script>
+    <script src="features/library/difficulty.js"></script>
+    <script src="features/payment/screen.js"></script>
+    <script src="features/forum/screen.js"></script>
+    <script src="features/booking/screen.js"></script>
+    <script src="features/tasks/modals.js"></script>
+    <script src="features/settings/screen.js"></script>
+    <script src="features/settings/lists.js"></script>
+    <script src="features/clients/import.js"></script>
+    <script src="features/tools/screen.js"></script>
+    <script src="features/member/checkins.js"></script>
+    <script src="features/member/screen.js"></script>
+    <script src="app/go-member.js"></script>
+    <script src="app/install.js"></script>
+      <script src="app/api-client.js"></script>
+    <script src="data.js"></script>
+    <script src="app/motion.js"></script>
+    <script src="app/history.js"></script>
+  </body>
+</html>
