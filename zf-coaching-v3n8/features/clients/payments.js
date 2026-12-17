@@ -2,10 +2,13 @@
 // is still owed. Kept out of index.html, which carries the page and nothing more.
 
     // ---- payments: what the client was charged, what he paid, what came back.
-    // The server keeps the amount in piastres; the screen says pounds and sends
-    // piastres back, so nothing is rounded away.
-    function egp(cents) {
-      var n = Number(cents || 0) / 100;
+    // The API speaks pounds both ways: it answers amounts and balances in pounds
+    // and takes the amount in pounds (it keeps piastres inside). This screen used
+    // to divide by 100 on the way in and multiply by 100 on the way out, so a
+    // payment typed as 500 was stored as 50,000 and every amount recorded
+    // anywhere else (an approved request) showed a hundred times too small.
+    function egp(pounds) {
+      var n = Number(pounds || 0);
       return n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ' + tr('payments.currency');
     }
     var PAYMENT_KINDS = { Charge: 'payments.kindCharge', Payment: 'payments.kindPayment', Refund: 'payments.kindRefund' };
@@ -30,11 +33,11 @@
     function paymentModal(memberIdx) {
       var member = USERS[memberIdx]; if (!member) return;
       openModal(modalHead(tr('payments.addTitle', { name: member.n })) +
-        '<form id="pay-form" style="display:grid;gap:.85rem">' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('payments.kind') + '</label><select class="input" id="pay-kind">' +
+        '<form id="pay-form" class="u-d-grid_gap-_85rem">' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('payments.kind') + '</label><select class="input" id="pay-kind">' +
           ['Charge', 'Payment', 'Refund'].map(function (kind) { return '<option value="' + kind + '">' + paymentKindLabel(kind) + '</option>'; }).join('') + '</select></div>' +
         '<div><label class="field">' + tr('payments.amount') + '</label><input class="input" id="pay-amount" type="number" min="1" step="0.01" required placeholder="0" /></div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('payments.method') + '</label><select class="input" id="pay-method">' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('payments.method') + '</label><select class="input" id="pay-method">' +
           Object.keys(PAYMENT_METHODS).map(function (method) { return '<option value="' + method + '">' + paymentMethodLabel(method) + '</option>'; }).join('') + '</select></div>' +
         '<div><label class="field">' + tr('label.date') + '</label><input class="input" id="pay-date" type="date" value="' + todayStr() + '" /></div></div>' +
         '<div><label class="field">' + tr('payments.note') + '</label><input class="input" id="pay-note" placeholder="' + tr('payments.noteHint') + '" /></div>' +
@@ -46,7 +49,7 @@
         var body = {
           memberId: member.id,
           kind: document.getElementById('pay-kind').value,
-          amount: Math.round(amountPounds * 100),
+          amount: Math.round(amountPounds * 100) / 100,
           currency: 'EGP',
           method: document.getElementById('pay-method').value,
           date: document.getElementById('pay-date').value || todayStr(),

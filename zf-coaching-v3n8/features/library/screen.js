@@ -128,22 +128,22 @@
     function recipeCatLabel(value) { return RECIPE_CAT_KEYS[value] ? tr(RECIPE_CAT_KEYS[value]) : value; }
     function pageKnowledge() {
       var list = KB_ARTICLES || [];
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('knowledge.title') + '</h1>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('knowledge.title') + '</h1>' +
         '<p class="sub">' + tr('knowledge.subtitle') + '</p></div>' +
         '<div class="spacer"></div><button class="btn" data-admin="help">' + tr('knowledge.helpVideos') + '</button>' +
         '<button class="btn primary" data-act="kb-add">' + ic('plus') + ' ' + tr('label.addQuestion') + '</button></div>' +
-        (list.length ? '<div style="display:grid;gap:.7rem">' + list.map(function (article, articleIdx) {
+        (list.length ? '<div class="u-d-grid_gap-_7rem">' + list.map(function (article, articleIdx) {
           return '<div class="card"><div style="display:flex;gap:.6rem;align-items:flex-start;flex-wrap:wrap">' +
             '<h3 style="flex:1;min-width:200px;margin:0">' + esc(article.q) + '</h3>' +
             '<button class="btn sm" data-act="kb-edit" data-i="' + articleIdx + '">' + tr('label.edit') + '</button>' +
             '<button class="btn sm danger" data-act="kb-delete" data-i="' + articleIdx + '">' + tr('label.delete') + '</button></div>' +
             '<p style="color:var(--ink-2);font-size:.9rem;line-height:1.6;margin-top:.5rem;white-space:pre-wrap">' + esc(article.a || tr('knowledge.noAnswer')) + '</p>' +
-            ((article.tags || []).length ? '<div style="margin-top:.5rem">' + article.tags.map(function (tag) {
+            ((article.tags || []).length ? '<div class="u-mt-_5rem">' + article.tags.map(function (tag) {
               return '<span class="badge blue" style="margin-right:.3rem">' + esc(tag) + '</span>';
             }).join('') + '</div>' : '') + '</div>';
         }).join('') + '</div>'
           : '<div class="card ev-empty"><div class="art">❓</div><h3>' + tr('knowledge.nothingWritten') + '</h3>' +
-            '<p style="color:var(--ink-2);font-size:.9rem">' + tr('knowledge.addFirst') + '</p></div>');
+            '<p class="u-c-ink-2_fs-_9rem">' + tr('knowledge.addFirst') + '</p></div>');
     }
     function pagePrograms() {
       var banner = S.hideProgBanner ? '' :
@@ -151,13 +151,13 @@
         '<p>' + tr('programs.templatesIntro') + '</p></div>' +
         '<button class="btn black" data-act="prog-templates">' + tr('programs.explore') + '</button>' +
         '<button class="btn ghost sm" data-act="hide-banner" style="color:#fff">' + tr('programs.hideBanner') + '</button></div>';
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('programs.library') + '</h1></div></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('programs.library') + '</h1></div></div>' +
         banner +
         '<div class="ev-toolbar"><div class="searchbox"><span class="mag">' + I.search + '</span>' +
           '<input class="input" id="prog-q" type="text" placeholder="' + tr('programs.search') + '" value="' + esc(S.progQ || '') + '" /></div>' +
           '<button class="btn" data-pop-btn="libfilter">' + ic('funnel') + ' ' + tr('label.filter') + '</button>' +
           '<button class="btn" data-pop-btn="libtags">' + ic('tag') + ' ' + tr('label.tags') + '</button>' +
-          '<span style="flex:1"></span>' +
+          '<span class="u-flex-1"></span>' +
           '<button class="btn primary" data-act="create-program">' + ic('plus') + ' ' + tr('label.addNewProgram') + '</button></div>' +
         '<div class="table-wrap"><table class="users lib"><thead><tr>' +
           '<th><input type="checkbox" data-check-all="prog-tbody" aria-label="' + tr('programs.selectAll') + '" /></th><th>' + tr('label.programs') + PROGRAMS.length + ') ∨</th><th>' + tr('label.weeks') + '</th><th>' + tr('label.tags') + '</th><th>' + tr('exerciseList.mostRecent') + '</th><th class="col-actions"></th>' +
@@ -201,10 +201,10 @@
               '<button class="btn ghost sm" data-act="prog-exercise-edit" data-i="' + dayIdx + '" data-ex="' + exerciseIdx + '">' + tr('label.edit') + '</button>' +
               '<button class="btn ghost sm" data-act="prog-exercise-delete" data-i="' + dayIdx + '" data-ex="' + exerciseIdx + '">' + tr('label.delete') + '</button></div></div>';
           }).join('') +
-          '<button class="btn sm" style="margin-top:.7rem" data-act="prog-exercise-add" data-i="' + dayIdx + '">+ ' + tr('programExercise.addAction') + '</button></div>';
-      }).join('') : '<div class="card"><p style="color:var(--ink-2)">' + tr('program.noDays') + '</p></div>';
+          '<button class="btn sm u-mt-_7rem" data-act="prog-exercise-add" data-i="' + dayIdx + '">+ ' + tr('programExercise.addAction') + '</button></div>';
+      }).join('') : '<div class="card"><p class="u-c-ink-2">' + tr('program.noDays') + '</p></div>';
       return '<button class="btn ghost sm" data-admin="programs" style="margin-bottom:1rem;padding-left:0">' + tr('program.backToPrograms') + '</button>' +
-      '<div class="card" style="margin-bottom:1rem"><div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><h1 style="font-size:1.4rem;flex:1;min-width:200px">' + esc(p.n) + '</h1>' +
+      '<div class="card u-mb-1rem"><div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><h1 style="font-size:1.4rem;flex:1;min-width:200px">' + esc(p.n) + '</h1>' +
         '<span class="badge grey">' + esc(sentLabel(p, 'level') || vocab(p.level)) + '</span><span class="badge grey">' + countLabel(p.weeks, 'week') + '</span><span class="badge grey">' + countLabel(p.dpw, 'day') + ' / ' + tr('plural.week.one') + '</span><span class="badge green">' + programMemberLabel(p.n) + '</span>' +
         (p.focus ? '<span class="badge blue">' + esc(modalityLabel(p.focus)) + '</span>' : '') +
         (p.coverName ? '<span class="badge grey">' + tr('label.cover') + ' ' + esc(p.coverName) + '</span>' : '') + '</div>' +
@@ -215,29 +215,29 @@
         '<button class="btn sm" data-admin="exercises">' + tr('program.openLibrary') + '</button>' +
         '<button class="btn sm danger" data-act="program-delete" data-i="' + S.programIdx + '">' + tr('program.deleteProgram') + '</button></div></div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1rem"><span class="seg" role="group" aria-label="' + tr('program.week') + '">' + weekBtns + '</span>' +
-      '<span style="color:var(--ink-3);font-size:.85rem">' + '\u2066' + esc(tr('label.weekOf', { n: S.progWeek, total: p.weeks })) + '\u2069' + tr('label.theSameSplitRunsEveryWeekLoadsProgressWeekByWeek') + '</span></div>' +
-      '<div class="card" style="margin-bottom:1rem"><h3 style="margin-bottom:.35rem">' + tr('label.exercises') + ' ' + (zfCoarsePointer() ? tr('program.tapHint') : tr('label.dragOneOntoADay')) + '</h3>' +
+      '<span class="u-c-ink-3_fs-_85rem">' + '\u2066' + esc(tr('label.weekOf', { n: S.progWeek, total: p.weeks })) + '\u2069' + tr('label.theSameSplitRunsEveryWeekLoadsProgressWeekByWeek') + '</span></div>' +
+      '<div class="card u-mb-1rem"><h3 class="u-mb-_35rem">' + tr('label.exercises') + ' ' + (zfCoarsePointer() ? tr('program.tapHint') : tr('label.dragOneOntoADay')) + '</h3>' +
         '<p style="color:var(--ink-2);font-size:.86rem;margin-bottom:.5rem">' + (zfCoarsePointer()
           ? tr('label.tapAnExerciseToSelectItThenTapTheDayItGoesOnItJoinsThatDayWithADefaultOf310And60sRestEditTheSetsAfter')
           : tr('label.dropItOnADayCardBelowAndItJoinsThatDayWithADefaultOf310And60sRestEditTheSetsAfter')) + '</p>' +
         '<div style="display:flex;flex-wrap:wrap;gap:.4rem;max-height:170px;overflow-y:auto">' +
         (EXERCISES_LIB.length ? EXERCISES_LIB.slice(0, 60).map(function (exercise, exerciseIdx) {
           return '<span draggable="true" data-prog-exercise="' + exerciseIdx + '" style="cursor:' + (zfCoarsePointer() ? 'pointer' : 'grab') + ';border:1px solid var(--line);border-radius:999px;padding:.2rem .65rem;font-size:.83rem;background:var(--surface-2)">' + esc(exercise.n) + '</span>';
-        }).join('') : '<span style="color:var(--ink-3);font-size:.86rem">' + tr('program.noExercisesInLibrary') + '</span>') +
+        }).join('') : '<span class="u-c-ink-3_fs-_86rem">' + tr('program.noExercisesInLibrary') + '</span>') +
         '</div></div>' +
       '<div class="grid c2">' + days + '</div>';
     }
     function pageExercises() {
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('exercises.library') + '</h1></div></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('exercises.library') + '</h1></div></div>' +
         '<div class="ev-toolbar"><div class="searchbox"><span class="mag">' + I.search + '</span>' +
         '<input class="input" id="ex-q" type="text" placeholder="' + tr('exercises.search') + '" value="' + esc(S.exQ) + '" /></div>' +
         '<button class="btn" data-pop-btn="exfilter">' + ic('funnel') + ' ' + tr('label.filter') + '</button>' +
         '<button class="btn" data-pop-btn="extags">' + ic('tag') + ' ' + tr('label.tags') + '</button>' +
         '<button class="btn" data-admin="difficulty">' + ic('chart') + ' ' + tr('label.difficultyLevels') + '</button>' +
         '<button class="btn" data-act="manage-tags">' + ic('tag') + ' ' + tr('lists.manageTags') + '</button>' +
-        '<span style="flex:1"></span>' +
+        '<span class="u-flex-1"></span>' +
         '<button class="btn primary" data-act="create-exercise">' + ic('plus') + ' ' + tr('exercise.addNew') + '</button></div>' +
-        '<div class="chip-row" style="margin-bottom:.8rem">' +
+        '<div class="chip-row u-mb-_8rem">' +
         ['All'].concat(DIFFICULTY_LEVELS).map(function (level) {
           var count = level === 'All' ? EXERCISES_LIB.length : EXERCISES_LIB.filter(function (e) { return e.difficulty === level; }).length;
           var chipLabel = level === 'All' ? tr('label.all') : diffLevelLabel(level);
@@ -291,13 +291,13 @@
       return value == null ? '' : String(value);
     }
     function pageMealPlans() {
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('nav.mealPlanTemplates') + '</h1></div></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('nav.mealPlanTemplates') + '</h1></div></div>' +
         '<div class="ev-toolbar"><div class="searchbox"><span class="mag">' + I.search + '</span>' +
           '<input class="input" id="plan-q" type="text" placeholder="' + tr('mealPlans.search') + '" value="' + esc(S.planQ || '') + '" /></div>' +
           '<button class="btn" data-pop-btn="libfilter">' + ic('funnel') + ' ' + tr('label.filter') + '</button>' +
-          '<span style="flex:1"></span>' +
+          '<span class="u-flex-1"></span>' +
           '<button class="btn primary" data-act="create-plan">' + ic('plus') + ' ' + tr('label.createMealPlan') + '</button></div>' +
-        '<div class="chip-row" style="margin-bottom:.8rem">' +
+        '<div class="chip-row u-mb-_8rem">' +
         [tr('label.all')].concat(DIET_TAGS).map(function (tag) {
           return '<button class="chip' + ((S.planTag || 'All') === tag ? ' on' : '') + '" data-plantag="' + esc(tag) + '">' + (tag === 'All' ? tr('label.all') : esc(dietTagLabel(tag))) + '</button>';
         }).join('') + '</div>' +
@@ -306,20 +306,20 @@
             '<th><input type="checkbox" data-check-all="plan-tbody" aria-label="' + tr('mealPlans.selectAll') + '" /></th><th>' + tr('label.mealPlan') + MEALPLANS.length + ') ∨</th><th>' + tr('label.calories') + '</th><th>' + tr('label.protein') + '</th><th>' + tr('label.carbs') + '</th><th>' + tr('label.fat') + '</th><th>' + tr('label.members') + '</th><th class="col-actions"></th>' +
             '</tr></thead><tbody id="plan-tbody">' + planRowsHtml() + '</tbody></table></div>' +
             '<div id="plan-count">' + paginationHtml(planFiltered().length, MEALPLANS.length) + '</div>'
-          : '<div class="card ev-empty"><div class="art">🥗</div><h3>' + tr('mealPlans.noneYet') + '</h3><p style="margin-top:.4rem">' + tr('mealPlans.createFirst') + '</p></div>');
+          : '<div class="card ev-empty"><div class="art">🥗</div><h3>' + tr('mealPlans.noneYet') + '</h3><p class="u-mt-_4rem">' + tr('mealPlans.createFirst') + '</p></div>');
     }
     function pageMealPlan() {
       var p = MEALPLANS[S.planIdx];
       if (!p) return pageMealPlans();
       var meals = p.meals.length ? p.meals.map(function (m, mealIdx) {
-        return '<div class="kv"><span><strong>' + esc(m[0]) + '</strong>, ' + esc(m[1]) + '<br /><small style="color:var(--ink-3)">' +
+        return '<div class="kv"><span><strong>' + esc(m[0]) + '</strong>, ' + esc(m[1]) + '<br /><small class="u-c-ink-3">' +
           tr('label.protein') + ' ' + m[3] + tr('label.gram') + ' · ' + tr('label.carbs') + ' ' + m[4] + tr('label.gram') + ' · ' + tr('label.fat') + ' ' + m[5] + tr('label.gram') + '</small></span>' +
           '<span><b>' + m[2] + ' ' + tr('label.kcal') + '</b> ' +
           '<button class="btn ghost sm" data-act="plan-meal-edit" data-i="' + mealIdx + '">' + tr('label.edit') + '</button>' +
           '<button class="btn ghost sm" data-act="plan-meal-delete" data-i="' + mealIdx + '">' + tr('label.delete') + '</button></span></div>';
-      }).join('') : '<p style="color:var(--ink-2)">' + tr('mealPlan.noMeals') + '</p>';
+      }).join('') : '<p class="u-c-ink-2">' + tr('mealPlan.noMeals') + '</p>';
       return '<button class="btn ghost sm" data-admin="mealplans" style="margin-bottom:1rem;padding-left:0">' + tr('mealPlan.backToPlans') + '</button>' +
-      '<div class="card" style="margin-bottom:1rem"><div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><h1 style="font-size:1.4rem;flex:1;min-width:200px">' + esc(p.n) + '</h1>' +
+      '<div class="card u-mb-1rem"><div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><h1 style="font-size:1.4rem;flex:1;min-width:200px">' + esc(p.n) + '</h1>' +
         '<span class="badge green">' + p.kcal + ' ' + tr('label.kcalPerDay') + '</span><span class="badge blue">' + countLabel(p.members, 'member') + '</span>' +
         '<span class="badge grey">' + countLabel(p.weeks || 1, 'week') + '</span>' +
         (p.tags || []).map(function (tag) { return '<span class="badge grey">' + esc(tag) + '</span>'; }).join('') + '</div>' +
@@ -334,7 +334,7 @@
         '<button class="btn sm" data-act="plan-edit" data-i="' + S.planIdx + '">' + tr('mealPlan.editPlan') + '</button>' +
         '<button class="btn sm" data-admin="recipes">' + tr('mealPlan.openRecipes') + '</button>' +
         '<button class="btn sm danger" data-act="plan-delete" data-i="' + S.planIdx + '">' + tr('mealPlan.deletePlan') + '</button></div></div>' +
-      '<div class="card"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><h3 style="flex:1">' + tr('mealPlan.dayOnPlan') + '</h3>' +
+      '<div class="card"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap"><h3 class="u-flex-1">' + tr('mealPlan.dayOnPlan') + '</h3>' +
         '<button class="btn sm" data-act="plan-meal-add">' + tr('label.addMeal') + '</button></div>' + meals + '</div>';
     }
     function pageRecipesAdmin() {
@@ -354,8 +354,8 @@
           '<div class="entity-actions"><button class="btn sm" data-act="recipe-open" data-i="' + row.recipeIdx + '">' + tr('label.open') + '</button>' +
           '<button class="btn sm primary" data-act="recipe-edit" data-i="' + row.recipeIdx + '">' + tr('label.edit') + '</button>' +
           '<button class="btn sm" data-act="recipe-delete" data-i="' + row.recipeIdx + '">' + tr('label.delete') + '</button></div></div></div>';
-      }).join('') : '<p style="color:var(--ink-3)">' + tr('recipesAdmin.noMatch') + '</p>';
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('nav.recipes') + '</h1>' +
+      }).join('') : '<p class="u-c-ink-3">' + tr('recipesAdmin.noMatch') + '</p>';
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('nav.recipes') + '</h1>' +
         '<p class="sub">' + tr('recipesAdmin.subtitle') + '</p></div></div>' +
         '<div class="ev-toolbar"><div class="searchbox"><span class="mag">' + I.search + '</span>' +
         '<input class="input" id="nut-q" type="text" placeholder="' + tr('recipesAdmin.search') + '" value="' + esc(S.nutQ) + '" /></div>' +
@@ -363,11 +363,11 @@
         '<button class="btn" data-pop-btn="libtags">' + ic('tag') + ' ' + tr('label.tags') + '</button>' +
         '<button class="btn" data-act="manage-recipe-categories">' + tr('lists.manageRecipeCategories') + '</button>' +
         '<button class="btn" data-act="manage-diet-tags">' + tr('lists.manageDietTags') + '</button>' +
-        '<span style="flex:1"></span>' +
+        '<span class="u-flex-1"></span>' +
         '<button class="btn primary" data-act="create-recipe">' + ic('plus') + ' ' + tr('label.createNewRecipe') + '</button></div>' +
-        '<div class="chip-row" style="margin-bottom:.6rem">' +
+        '<div class="chip-row u-mb-_6rem">' +
         cats.map(function (c) { return '<button class="chip' + (S.nutCat === c ? ' on' : '') + '" data-nutcat="' + esc(c) + '">' + esc(c === 'All' ? tr('label.all') : recipeCatLabel(c)) + '</button>'; }).join('') +
-        '</div><div class="chip-row" style="margin-bottom:1rem">' +
+        '</div><div class="chip-row u-mb-1rem">' +
         [tr('label.all')].concat(DIET_TAGS).map(function (tag) {
           return '<button class="chip' + ((S.recipeDiet || 'All') === tag ? ' on' : '') + '" data-recipediet="' + esc(tag) + '">' + (tag === 'All' ? tr('label.all') : esc(dietTagLabel(tag))) + '</button>';
         }).join('') + '</div>' +
@@ -415,10 +415,10 @@
           '<td data-l="' + tr('nav.exercises') + '">' + countLabel(w.exerciseNames.length || w.ex || 0, 'exercise') + '</td>' +
           '<td data-l="' + tr('exerciseList.mostRecent') + '"><span style="color:var(--ev-blue);font-weight:650">' + esc(w.recent) + '</span></td>' +
           rowMenuBtn('workout', r.i) + '</tr>';
-      }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('workouts.noMatch') + '</td></tr>';
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('workouts.library') + '</h1></div></div>' +
+      }).join('') : '<tr><td colspan="6" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('workouts.noMatch') + '</td></tr>';
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('workouts.library') + '</h1></div></div>' +
         libToolbar('wo-q', tr('workouts.search'), S.woQ, tr('label.addNewWorkout'), 'create-workout') +
-        (S.woTag && S.woTag !== 'All' ? '<div class="chip-row" style="margin-bottom:.8rem"><button class="chip on" data-act="wo-clear-tag">' + tr('metricGroups.tag') + ' ' + esc(S.woTag) + ' ×</button></div>' : '') +
+        (S.woTag && S.woTag !== 'All' ? '<div class="chip-row u-mb-_8rem"><button class="chip on" data-act="wo-clear-tag">' + tr('metricGroups.tag') + ' ' + esc(S.woTag) + ' ×</button></div>' : '') +
         libTable([tr('count.workouts') + WORKOUTS.length + ') ∨', tr('label.tags'), tr('nav.exercises'), tr('exerciseList.mostRecent')], body, 'wo-tbody') +
         paginationHtml(rows.length, WORKOUTS.length);
     }
@@ -431,8 +431,8 @@
           '<td data-l="' + tr('nav.sections') + '"><button class="u-name-link" data-act="section-open" data-i="' + r.i + '">' + esc(r.s.n) + '</button><div class="u-mail">' + esc(r.s.sub) + '</div></td>' +
           '<td data-l="' + tr('sections.format') + '"><span class="badge blue">' + esc(sentLabel(r.s, 'format') || sectionFormatLabel(r.s.format)) + '</span></td>' +
           '<td data-l="' + tr('exerciseList.mostRecent') + '">' + esc(r.s.recent) + '</td>' + rowMenuBtn('section', r.i) + '</tr>';
-      }).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('sections.noMatch') + '</td></tr>';
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('sections.library') + '</h1></div></div>' +
+      }).join('') : '<tr><td colspan="5" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('sections.noMatch') + '</td></tr>';
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('sections.library') + '</h1></div></div>' +
         libToolbar('sec-q', tr('sections.search'), S.secQ, tr('label.addNewSection'), 'create-section', { noTags: true }) +
         libTable([tr('sections.count', { count: SECTIONS.length }), tr('sections.format'), tr('exerciseList.mostRecent')], body, 'sec-tbody') +
         paginationHtml(rows.length, SECTIONS.length);
@@ -455,14 +455,14 @@
         .filter(function (r) { return !q || r.t.n.toLowerCase().indexOf(q) > -1; });
       var body = rows.length ? rows.map(function (r) {
         return '<tr><td data-l="' + tr('pages.table.select') + '"><input type="checkbox" aria-label="Select ' + esc(r.t.n) + '" /></td>' +
-          '<td data-l="' + tr('clientUi.tabTasks') + '"><span style="display:flex;gap:.55rem;align-items:center"><span style="color:var(--ink-3)">' + ic(typeIcon[r.t.type] || 'clipcheck') + '</span><button class="u-name-link" data-act="task-open" data-i="' + r.i + '">' + esc(r.t.n) + '</button></span></td>' +
+          '<td data-l="' + tr('clientUi.tabTasks') + '"><span style="display:flex;gap:.55rem;align-items:center"><span class="u-c-ink-3">' + ic(typeIcon[r.t.type] || 'clipcheck') + '</span><button class="u-name-link" data-act="task-open" data-i="' + r.i + '">' + esc(r.t.n) + '</button></span></td>' +
           '<td data-l="' + tr('label.type') + '">' + esc(taskTypeLabel(r.t)) + '</td>' +
           '<td data-l="' + tr('label.tags') + '"><span class="ev-taglink">' + esc(((r.t.tagsLabels && r.t.tagsLabels.length ? r.t.tagsLabels : r.t.tags) || []).join(window.lang() === 'ar' ? '، ' : ', ')) + '</span></td>' +
           '<td data-l="' + tr('exerciseList.mostRecent') + '">' + esc(r.t.recent) + '</td>' +
           '<td data-l="' + tr('label.assign') + '"><button class="btn sm" data-act="task-assign" data-i="' + r.i + '">' + tr('label.assign') + '</button></td>' +
           rowMenuBtn('task', r.i) + '</tr>';
-      }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('tasks.noMatch') + '</td></tr>';
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('tasks.library') + '</h1></div></div>' +
+      }).join('') : '<tr><td colspan="6" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('tasks.noMatch') + '</td></tr>';
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('tasks.library') + '</h1></div></div>' +
         libToolbar('task-q', tr('tasks.search'), S.taskQ, tr('label.addNewTask'), 'create-task') +
         libTable([tr('tasks.count', { count: TASKS_LIB.length }), tr('label.type'), tr('label.tags'), tr('exerciseList.mostRecent'), tr('label.assign')], body, 'task-tbody') +
         paginationHtml(rows.length, TASKS_LIB.length);
@@ -491,19 +491,19 @@
           '<td data-l="' + tr('label.responses') + '">' + responsesOf(f) + '</td>' +
           '<td data-l="' + tr('formsAdmin.lastUpdated') + '">' + esc(f.upd) + '</td>' + rowMenuBtn('form', idx) + '</tr>';
       }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--ink-3);padding:1.6rem">' + tr('formsAdmin.noneYet') + '</td></tr>';
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('label.formsAndQuestionnaires') + '</h1></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('label.formsAndQuestionnaires') + '</h1></div>' +
         '<div class="spacer"></div><button class="btn primary" data-act="create-form">' + ic('plus') + ' ' + tr('formName.create') + '</button></div>' +
-        '<div class="card" style="margin-bottom:1rem"><h3 style="margin-bottom:.4rem">' + tr('formsAdmin.formLinks') + '</h3>' +
+        '<div class="card u-mb-1rem"><h3 class="u-mb-_4rem">' + tr('formsAdmin.formLinks') + '</h3>' +
         '<p style="color:var(--ink-2);font-size:.88rem;margin-bottom:.7rem">' + tr('formsAdmin.linksExplainer') + '</p>' +
         '<div class="grid c2" style="gap:1rem">' +
         '<div><label class="field" for="form-link-welcome" style="text-transform:none">' + tr('formsAdmin.welcomeLink') + '</label>' +
         '<input class="input" id="form-link-welcome" value="' + esc((SETTINGS || {}).welcome_form_url || '') + '" placeholder="https://..." /></div>' +
         '<div><label class="field" for="form-link-extra">' + tr('formsAdmin.secondLink') + '</label>' +
         '<input class="input" id="form-link-extra" value="' + esc((SETTINGS || {}).extra_form_url || '') + '" placeholder="' + tr('formsAdmin.pasteAnother') + '" /></div></div>' +
-        '<button class="btn primary" style="margin-top:.8rem" data-act="save-form-links">' + tr('formsAdmin.saveLinks') + '</button></div>' +
+        '<button class="btn primary u-mt-_8rem" data-act="save-form-links">' + tr('formsAdmin.saveLinks') + '</button></div>' +
         '<div class="ev-banner"><div style="flex:1;min-width:240px"><h2>' + tr('label.formsAndQuestionnaires') + '</h2>' +
         '<p>' + tr('label.welcomeGoesOutAsALinkInitialDetailedAndTheWeeklyCheckInAreFilledInsideTheSiteOneQuestionCardAtATime') + '</p></div></div>' +
-        '<div class="tabs" style="margin-bottom:.9rem">' +
+        '<div class="tabs u-mb-_9rem">' +
           [['yours', tr('formsAdmin.yourForms')], ['all', tr('formsAdmin.allForms')], ['archived', tr('nav.archived')]].map(function (tabDef) {
             return '<button class="' + (tab === tabDef[0] ? 'on' : '') + '" data-forms-tab="' + tabDef[0] + '">' + tabDef[1] + '</button>';
           }).join('') + '</div>' +
@@ -532,20 +532,20 @@
           '<td data-l="' + tr('label.calories') + '">' + r.g.kcal + ' ' + tr('label.kcal') + '</td>' +
           '<td data-l="' + tr('label.protein') + '">' + r.g.p + 'g</td><td data-l="' + tr('label.carbs') + '">' + r.g.c + 'g</td><td data-l="' + tr('label.fat') + '">' + r.g.f + 'g</td>' +
           rowMenuBtn('ingredient', r.i) + '</tr>';
-      }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('ingredients.noMatch') + '</td></tr>';
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('nav.ingredients') + '</h1>' +
+      }).join('') : '<tr><td colspan="7" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('ingredients.noMatch') + '</td></tr>';
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('nav.ingredients') + '</h1>' +
         '<p class="sub">' + tr('ingredients.subtitle') + '</p></div></div>' +
         libToolbar('ing-q', tr('ingredients.search'), S.ingQ, tr('label.addNewIngredient'), 'create-ingredient', { noFilter: true }) +
         '<div style="display:flex;gap:.5rem;margin-bottom:.7rem;flex-wrap:wrap">' +
           '<button class="btn sm" data-act="manage-calorie-tags">' + tr('lists.manageCalorieTags') + '</button>' +
           '<button class="btn sm" data-act="manage-tags">' + tr('lists.manageTags') + '</button></div>' +
-        '<div class="chip-row" style="margin-bottom:.8rem">' +
+        '<div class="chip-row u-mb-_8rem">' +
           [['', tr('label.defaultOrder')], ['calories', tr('label.sortByCalories')], ['name', tr('label.sortByName')]].map(function (s) {
             return '<button class="chip' + ((S.ingSort || '') === s[0] ? ' on' : '') + '" data-ingsort="' + s[0] + '">' + s[1] + '</button>';
           }).join('') +
           (S.ingTag && S.ingTag !== 'All' ? '<button class="chip on" data-act="ing-clear-tag">' + tr('metricGroups.tag') + ' ' + esc(S.ingTag) + ' ×</button>' : '') +
         '</div>' +
-        '<div class="chip-row" style="margin-bottom:.8rem">' +
+        '<div class="chip-row u-mb-_8rem">' +
           '<span style="font-size:.8rem;color:var(--ink-3);align-self:center;margin-right:.3rem">' + tr('ingredients.classifyBy') + '</span>' +
           ingredientTagPool().map(function (tag) {
             return '<button class="chip' + (S.ingTag === tag ? ' on' : '') + '" data-ingtagfilter="' + esc(tag) + '">' + esc(dietTagLabel(tag)) + '</button>';
@@ -558,7 +558,7 @@
       var q = (S.rbQ || '').toLowerCase();
       var list = RECIPE_BOOKS.map(function (book, bookIdx) { return { book: book, bookIdx: bookIdx }; })
         .filter(function (row) { return !q || row.book.n.toLowerCase().indexOf(q) > -1; });
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('nav.recipeBooks') + '</h1></div></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('nav.recipeBooks') + '</h1></div></div>' +
         libToolbar('rb-q', tr('recipeBooks.search'), S.rbQ, tr('label.createRecipeBook'), 'create-recipebook', { noFilter: true, noTags: true }) +
         (list.length
           ? '<div class="grid c3">' + list.map(function (row) {
@@ -566,14 +566,14 @@
               return '<div class="card"><div style="font-size:1.8rem">📖</div>' +
                 '<div class="entity-card-head"><h3 style="margin:.4rem 0 .3rem"><button class="u-name-link" data-act="book-open" data-i="' + row.bookIdx + '">' + esc(b.n) + '</button></h3>' +
                 '<button class="ev-icon-btn" data-rowmenu="recipebook" data-i="' + row.bookIdx + '" title="' + tr('label.moreOptions') + '" aria-label="' + tr('label.moreOptions') + '">' + ic('dots') + '</button></div>' +
-                '<p style="color:var(--ink-2);font-size:.88rem">' + esc(b.desc) + '</p>' +
-                '<p style="margin-top:.6rem"><span class="badge blue">' + b.recipes + ' ' + tr('label.recipes') + '</span> <span class="badge grey">' + esc(serverLabel(b.label || b.typeLabel || b.type, function (v) { return v || tr('recipeBook.interactive'); })) + '</span></p>' +
+                '<p class="u-c-ink-2_fs-_88rem">' + esc(b.desc) + '</p>' +
+                '<p class="u-mt-_6rem"><span class="badge blue">' + b.recipes + ' ' + tr('label.recipes') + '</span> <span class="badge grey">' + esc(serverLabel(b.label || b.typeLabel || b.type, function (v) { return v || tr('recipeBook.interactive'); })) + '</span></p>' +
                 '<div class="entity-actions"><button class="btn sm" data-act="book-open" data-i="' + row.bookIdx + '">' + tr('label.open') + '</button>' +
                 '<button class="btn sm primary" data-act="book-edit" data-i="' + row.bookIdx + '">' + tr('label.edit') + '</button>' +
                 '<button class="btn sm" data-act="book-pdf" data-i="' + row.bookIdx + '">' + tr('recipeBooks.exportPdf') + '</button>' +
                 '<button class="btn sm" data-act="book-delete" data-i="' + row.bookIdx + '">' + tr('label.delete') + '</button></div></div>';
             }).join('') + '</div>'
-          : '<div class="card ev-empty"><div class="art">📖</div><h3>' + tr('recipeBooks.noneYet') + '</h3><p style="margin-top:.4rem">' + tr('recipeBooks.intro') + '</p></div>') +
+          : '<div class="card ev-empty"><div class="art">📖</div><h3>' + tr('recipeBooks.noneYet') + '</h3><p class="u-mt-_4rem">' + tr('recipeBooks.intro') + '</p></div>') +
         paginationHtml(list.length, RECIPE_BOOKS.length);
     }
     function pageCourses() {
@@ -587,7 +587,7 @@
         '<input class="input" id="course-q" type="text" placeholder="' + tr('coursesAdmin.search') + '" value="' + esc(S.courseQ || '') + '" /></div></div>' +
         (list.length ? '<div class="grid c3">' + list.map(function (r) {
           var c = r.c;
-          return '<div class="card"><div style="display:flex;gap:.6rem;align-items:flex-start"><h3 style="flex:1"><button class="u-name-link" data-act="course-edit" data-i="' + r.i + '">' + esc(c.n) + '</button></h3>' +
+          return '<div class="card"><div class="u-d-flex_gap-_6rem_ai-flex-start"><h3 class="u-flex-1"><button class="u-name-link" data-act="course-edit" data-i="' + r.i + '">' + esc(c.n) + '</button></h3>' +
             '<span class="badge ' + (c.visible ? 'green' : 'grey') + '">' + (c.visible ? tr('label.visible') : tr('label.hidden')) + '</span></div>' +
             '<p style="color:var(--ink-2);font-size:.9rem;margin:.45rem 0;line-height:1.55">' + esc(c.desc) + '</p>' +
             '<div class="kv"><span>' + tr('label.lessons') + '</span><b>' + c.lessons.length + '</b></div>' +
@@ -599,7 +599,7 @@
             '<button class="btn sm" data-act="course-visibility" data-i="' + r.i + '">' + (c.visible ? tr('coursesAdmin.hide') : tr('coursesAdmin.show')) + '</button>' +
             '<button class="btn sm" data-act="course-delete" data-i="' + r.i + '">' + tr('label.delete') + '</button></div></div>';
         }).join('') + '</div>'
-        : '<div class="card ev-empty"><h3>' + tr('coursesAdmin.noneYet') + '</h3><p style="margin-top:.4rem">' + tr('coursesAdmin.addFirst') + '</p></div>');
+        : '<div class="card ev-empty"><h3>' + tr('coursesAdmin.noneYet') + '</h3><p class="u-mt-_4rem">' + tr('coursesAdmin.addFirst') + '</p></div>');
     }
     function pageDocuments() {
       var q = (S.docQ || '').toLowerCase();
@@ -623,7 +623,7 @@
           '<td class="col-actions" data-l="' + tr('label.actions') + '"><span style="display:flex;gap:.35rem;justify-content:flex-end">' +
           '<button class="btn ghost sm" data-act="edit-document" data-i="' + r.memberIdx + '" data-doc="' + r.docIdx + '">' + tr('label.edit') + '</button>' +
           '<button class="btn ghost sm" data-act="delete-document" data-i="' + r.memberIdx + '" data-doc="' + r.docIdx + '">' + tr('label.delete') + '</button></span></td></tr>';
-      }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('documentsAdmin.noneYet') + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('documentsAdmin.noneYet') + '</td></tr>';
       return '<div class="page-head"><div><h1>' + tr('documentsAdmin.title') + '</h1>' +
         '<p class="sub">' + tr('label.clientFilesKeptInsideTheSystemADocumentReachesTheClientOnlyWhenItIsMarkedVisibleToHimAndHisDocumentsSwitchIsOnEverythingElseStaysWithYouAndYourTeam') + '</p></div>' +
         '<div class="spacer"></div><button class="btn primary" data-act="add-document">' + ic('plus') + ' ' + tr('document.add') + '</button></div>' +
@@ -643,10 +643,10 @@
       METRIC_GROUPS.forEach(function (group) {
         (group.tags || []).forEach(function (tag) { if (mgTagPool.indexOf(tag) < 0) mgTagPool.push(tag); });
       });
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('metricGroups.library') + '</h1></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('metricGroups.library') + '</h1></div>' +
         '<div class="spacer"></div><button class="btn" data-act="manage-metrics">' + tr('clientRecord.manageMetrics') + '</button></div>' +
         libToolbar('mg-q', tr('metricGroups.search'), S.mgQ, tr('label.addNewMetricGroup'), 'create-metricgroup', { noFilter: true, noTags: true }) +
-        (mgTagPool.length ? '<div class="chip-row" style="margin-bottom:.8rem">' +
+        (mgTagPool.length ? '<div class="chip-row u-mb-_8rem">' +
           '<span style="font-size:.8rem;color:var(--ink-3);align-self:center;margin-right:.3rem">' + tr('metricGroups.tag') + '</span>' +
           '<button class="chip' + (!S.mgTag || S.mgTag === 'All' ? ' on' : '') + '" data-mgtag="All">' + tr('label.all') + '</button>' +
           mgTagPool.map(function (tag) {
@@ -655,13 +655,13 @@
         (list.length
           ? '<div class="grid c3">' + list.map(function (row) {
               var g = row.group;
-              return '<div class="card"><div class="entity-card-head"><h3 style="margin-bottom:.6rem"><button class="u-name-link" data-act="metricgroup-open" data-i="' + row.groupIdx + '">' + esc(g.n) + '</button></h3>' +
+              return '<div class="card"><div class="entity-card-head"><h3 class="u-mb-_6rem"><button class="u-name-link" data-act="metricgroup-open" data-i="' + row.groupIdx + '">' + esc(g.n) + '</button></h3>' +
                 '<button class="ev-icon-btn" data-rowmenu="metricgroup" data-i="' + row.groupIdx + '" title="' + tr('label.moreOptions') + '" aria-label="' + tr('label.moreOptions') + '">' + ic('dots') + '</button></div>' +
-                ((g.tags || []).length ? '<div style="margin-bottom:.5rem">' + g.tags.map(function (tag) {
+                ((g.tags || []).length ? '<div class="u-mb-_5rem">' + g.tags.map(function (tag) {
                   return '<span class="badge blue" style="margin-right:.3rem">' + esc(tag) + '</span>';
                 }).join('') + '</div>' : '') +
                 (g.metrics.length ? g.metrics.map(function (m) { return '<div class="kv"><span>' + esc(m) + '</span></div>'; }).join('')
-                  : '<p style="color:var(--ink-3);font-size:.86rem">' + tr('metricGroups.noMetrics') + '</p>') +
+                  : '<p class="u-c-ink-3_fs-_86rem">' + tr('metricGroups.noMetrics') + '</p>') +
                 '<div class="entity-actions"><button class="btn sm" data-act="metricgroup-open" data-i="' + row.groupIdx + '">' + tr('label.open') + '</button>' +
                 '<button class="btn sm primary" data-act="metricgroup-edit" data-i="' + row.groupIdx + '">' + tr('label.edit') + '</button>' +
                 '<button class="btn sm" data-act="metricgroup-delete" data-i="' + row.groupIdx + '">' + tr('label.delete') + '</button></div></div>';
@@ -709,14 +709,14 @@
     }
     function createProgramModal() {
       openModal(modalHead(tr('program.create')) +
-      '<form id="cp-form" style="display:grid;gap:.85rem">' +
+      '<form id="cp-form" class="u-d-grid_gap-_85rem">' +
         '<div><label class="field">' + tr('toast2.programName') + '</label><input class="input" id="cp-name" required placeholder="' + tr('programForm.nameHint') + '" /></div>' +
-        '<div class="grid c3" style="gap:.85rem"><div><label class="field">' + tr('label.level') + '</label><select class="input" id="cp-level"><option>' + tr('label.beginner') + '</option><option>' + tr('label.intermediate') + '</option><option>' + tr('label.advanced') + '</option><option>' + tr('programForm.allLevels') + '</option></select></div>' +
+        '<div class="grid c3 u-gap-_85rem"><div><label class="field">' + tr('label.level') + '</label><select class="input" id="cp-level"><option>' + tr('label.beginner') + '</option><option>' + tr('label.intermediate') + '</option><option>' + tr('label.advanced') + '</option><option>' + tr('programForm.allLevels') + '</option></select></div>' +
         '<div><label class="field">' + tr('label.weeks') + '</label><input class="input" id="cp-weeks" type="number" min="1" max="52" value="8" /></div>' +
         '<div><label class="field">' + tr('programForm.daysPerWeek') + '</label><input class="input" id="cp-dpw" type="number" min="1" max="7" value="4" /></div></div>' +
         '<div><label class="field">' + tr('label.description') + '</label><textarea class="input" id="cp-desc" rows="3" placeholder="' + tr('programForm.whatFor') + '"></textarea></div>' +
         '<button class="btn primary" type="submit">' + tr('programForm.create') + '</button>' +
-        '<p style="font-size:.82rem;color:var(--ink-3)">' + tr('programForm.emptyHint') + '</p></form>');
+        '<p class="u-fs-_82rem_c-ink-3">' + tr('programForm.emptyHint') + '</p></form>');
       document.getElementById('cp-form').addEventListener('submit', function (e) {
         e.preventDefault();
         PROGRAMS.unshift({ n: document.getElementById('cp-name').value.trim(), level: document.getElementById('cp-level').value, weeks: parseInt(document.getElementById('cp-weeks').value, 10) || 8, dpw: parseInt(document.getElementById('cp-dpw').value, 10) || 4, members: 0, desc: document.getElementById('cp-desc').value.trim() || tr('program.newProgram'), days: [] });
@@ -726,15 +726,15 @@
     }
     function createPlanModal() {
       openModal(modalHead(tr('mealPlan.createTemplate')) +
-      '<form id="cpl-form" style="display:grid;gap:.85rem">' +
+      '<form id="cpl-form" class="u-d-grid_gap-_85rem">' +
         '<div><label class="field">' + tr('mealPlan.planName') + '</label><input class="input" id="cpl-name" required placeholder="' + tr('mealPlan.planNameHint') + '" /></div>' +
-        '<div class="grid c4" style="gap:.85rem"><div><label class="field">' + tr('label.calories') + '</label><input class="input" id="cpl-kcal" type="number" min="0" value="2400" /></div>' +
+        '<div class="grid c4 u-gap-_85rem"><div><label class="field">' + tr('label.calories') + '</label><input class="input" id="cpl-kcal" type="number" min="0" value="2400" /></div>' +
         '<div><label class="field">' + tr('mealPlan.proteinG') + '</label><input class="input" id="cpl-p" type="number" min="0" value="170" /></div>' +
         '<div><label class="field">' + tr('mealPlan.carbsG') + '</label><input class="input" id="cpl-c" type="number" min="0" value="260" /></div>' +
         '<div><label class="field">' + tr('mealPlan.fatG') + '</label><input class="input" id="cpl-f" type="number" min="0" value="75" /></div></div>' +
         '<div><label class="field">' + tr('label.description') + '</label><textarea class="input" id="cpl-desc" rows="3" placeholder="' + tr('mealPlan.forWhom') + '"></textarea></div>' +
         '<button class="btn primary" type="submit">' + tr('mealPlan.createAction') + '</button>' +
-        '<p style="font-size:.82rem;color:var(--ink-3)">' + tr('mealPlan.emptyHint') + '</p></form>');
+        '<p class="u-fs-_82rem_c-ink-3">' + tr('mealPlan.emptyHint') + '</p></form>');
       document.getElementById('cpl-form').addEventListener('submit', function (e) {
         e.preventDefault();
         MEALPLANS.unshift({ n: document.getElementById('cpl-name').value.trim(), kcal: parseInt(document.getElementById('cpl-kcal').value, 10) || 0, p: parseInt(document.getElementById('cpl-p').value, 10) || 0, c: parseInt(document.getElementById('cpl-c').value, 10) || 0, f: parseInt(document.getElementById('cpl-f').value, 10) || 0, members: 0, desc: document.getElementById('cpl-desc').value.trim() || tr('mealPlan.newPlan'), meals: [] });
@@ -752,7 +752,7 @@
         (opts.noFilter ? '' : '<button class="btn" data-pop-btn="libfilter">' + ic('funnel') + ' ' + tr('label.filter') + '</button>') +
         (opts.noTags ? '' : '<button class="btn" data-pop-btn="libtags">' + ic('tag') + ' ' + tr('label.tags') + '</button>') +
         (opts.extra || '') +
-        '<span style="flex:1"></span>' +
+        '<span class="u-flex-1"></span>' +
         '<button class="btn primary" data-act="' + addAct + '">' + ic('plus') + ' ' + addLabel + '</button></div>';
     }
     // A section's format is stored as the word the coach picked ("Regular") and
@@ -777,7 +777,7 @@
       return '<td class="col-actions" data-l="' + tr('label.actions') + '"><button class="ev-icon-btn" data-rowmenu="' + kind + '" data-i="' + i + '" title="' + tr('clientRecord.moreOptions') + '" aria-label="' + tr('clientRecord.moreOptions') + '">' + ic('dots') + '</button></td>';
     }
     function genericAddModal(title, fields, onSave) {
-      openModal(modalHead(title) + '<form id="ga-form" style="display:grid;gap:.85rem">' +
+      openModal(modalHead(title) + '<form id="ga-form" class="u-d-grid_gap-_85rem">' +
         fields.map(function (f) {
           return '<div><label class="field">' + f[1] + '</label><input class="input" id="ga-' + f[0] + '"' +
             (f[3] ? ' required' : '') + ' placeholder="' + (f[2] || '') + '" /></div>';
@@ -857,12 +857,12 @@
           (field.allowEmpty ? '<option value="">' + esc(field.emptyLabel || tr('label.select')) + '</option>' : '') +
           optionListHtml(field.options, value || '') + '</select>';
       } else if (field.type === 'checkbox') {
-        return '<label style="display:flex;gap:.5rem;align-items:center;font-size:.9rem;cursor:pointer">' +
+        return '<label class="u-d-flex_gap-_5rem_ai-center_fs-_9rem_cur-pointer">' +
           '<input type="checkbox" id="' + fieldId + '"' + (value ? ' checked' : '') + ' /> ' + esc(field.label) + '</label>';
       } else if (field.type === 'checks') {
         var selectedValues = value || [];
         control = '<div class="editor-checks">' + (field.options || []).map(function (option) {
-          return '<label style="display:flex;gap:.5rem;align-items:center;font-size:.9rem;cursor:pointer">' +
+          return '<label class="u-d-flex_gap-_5rem_ai-center_fs-_9rem_cur-pointer">' +
             '<input type="checkbox" data-entity-check="' + esc(fieldKey) + '" value="' + esc(option) + '"' +
             (selectedValues.indexOf(option) > -1 ? ' checked' : '') + ' /> ' + esc(option) + '</label>';
         }).join('') + '</div>';
@@ -883,7 +883,7 @@
         if (values[fieldKey] === undefined && field.value !== undefined) values[fieldKey] = field.value;
       });
       openModal(modalHead(editor.title) +
-        (editor.description ? '<p class="detail-copy" style="margin-bottom:1rem">' + esc(editor.description) + '</p>' : '') +
+        (editor.description ? '<p class="detail-copy u-mb-1rem">' + esc(editor.description) + '</p>' : '') +
         '<form id="entity-editor-form"><div class="scroll-body editor-grid">' +
         editor.fields.map(function (field) { return editorFieldHtml(field, values[field.key || field.name]); }).join('') +
         '</div><div class="dlg-foot"><span class="spacer"></span>' +
@@ -926,14 +926,14 @@
     }
     function openEntityDetail(detail) {
       openModal(modalHead(detail.title) +
-        (detail.description ? '<p class="detail-copy" style="margin-bottom:.8rem">' + esc(detail.description) + '</p>' : '') +
+        (detail.description ? '<p class="detail-copy u-mb-_8rem">' + esc(detail.description) + '</p>' : '') +
         (detail.rows || []).map(function (row) {
           return '<div class="kv"><span>' + esc(row[0]) + '</span><b>' + esc(row[1] == null || row[1] === '' ? '-' : row[1]) + '</b></div>';
         }).join('') +
         (detail.bodyHtml || detail.body || '') +
         '<div class="entity-actions">' + (detail.actions || []).map(function (action, actionIdx) {
           return '<button class="btn sm' + (action.primary ? ' primary' : action.danger ? ' danger' : '') + '" type="button" data-detail-action="' + actionIdx + '">' + esc(action.label) + '</button>';
-        }).join('') + '<span class="spacer" style="flex:1"></span><button class="btn sm" type="button" data-close>' + tr('label.close') + '</button></div>', detail.wide);
+        }).join('') + '<span class="spacer u-flex-1"></span><button class="btn sm" type="button" data-close>' + tr('label.close') + '</button></div>', detail.wide);
       bindActions();
       document.querySelectorAll('[data-detail-action]').forEach(function (button) {
         button.addEventListener('click', function () {
@@ -980,13 +980,13 @@
           [tr('taskDetail.mostRecent'), workout.recent || '-']
         ],
         bodyHtml: workout.exerciseNames.length
-          ? '<h3 style="margin:1rem 0 .4rem;font-size:.98rem">' + tr('nav.exercises') + '</h3>' + workout.exerciseNames.map(function (exerciseName) {
+          ? '<h3 class="u-m-1rem-0-_4rem_fs-_98rem">' + tr('nav.exercises') + '</h3>' + workout.exerciseNames.map(function (exerciseName) {
               if (exerciseName.indexOf('[Section] ') === 0) {
                 return '<div class="ev-eyebrow" style="margin:.7rem 0 .25rem">' + esc(exerciseName.slice(10)) + '</div>';
               }
               return '<div class="kv"><span>' + esc(exerciseName) + '</span></div>';
             }).join('')
-          : '<p class="detail-copy" style="margin-top:.8rem">' + tr('workoutDetail.noExercises') + '</p>',
+          : '<p class="detail-copy u-mt-_8rem">' + tr('workoutDetail.noExercises') + '</p>',
         actions: [
           { label: tr('member.editWorkout'), primary: true, onClick: function () { newWorkoutModal(workoutIdx); } },
           { label: tr('label.duplicate'), onClick: function () { closeModal(); duplicateRecordAt(WORKOUTS, workoutIdx, tr('label.workout')); } },
@@ -999,7 +999,7 @@
       openEntityDetail({
         title: section.n,
         rows: [[tr('label.format'), sentLabel(section, 'format') || sectionFormatLabel(section.format)], [tr('taskDetail.mostRecent'), section.recent || '-']],
-        bodyHtml: '<h3 style="margin:1rem 0 .4rem;font-size:.98rem">' + tr('nav.exercises') + '</h3>' +
+        bodyHtml: '<h3 class="u-m-1rem-0-_4rem_fs-_98rem">' + tr('nav.exercises') + '</h3>' +
           (section.exercises.length ? section.exercises.map(function (exerciseName, exerciseIdx) {
             return '<div class="kv"><span>' + esc(labelAt(section.exercises, section.exercisesLabels, exerciseIdx)) + '</span></div>';
           }).join('') : '<p class="detail-copy">' + tr('sectionDetail.noExercises') + '</p>'),
@@ -1047,11 +1047,11 @@
           [tr('label.fat'), recipe.f + 'g'],
           [tr('label.time'), countLabel(recipe.min, 'minute')]
         ],
-        bodyHtml: '<h3 style="margin:1rem 0 .4rem;font-size:.98rem">' + tr('nav.ingredients') + '</h3>' +
+        bodyHtml: '<h3 class="u-m-1rem-0-_4rem_fs-_98rem">' + tr('nav.ingredients') + '</h3>' +
           ((recipe.ingredients || []).length ? recipe.ingredients.map(function (ingredientLine) {
             return '<div class="kv"><span>' + esc(ingredientLine) + '</span></div>';
           }).join('') : '<p class="detail-copy">' + tr('label.noIngredientLinesSavedEditTheRecipeToAddIngredientsNutritionCanStayManualUntilThen') + '</p>') +
-          '<h3 style="margin:1rem 0 .4rem;font-size:.98rem">' + tr('label.instructions') + '</h3>' +
+          '<h3 class="u-m-1rem-0-_4rem_fs-_98rem">' + tr('label.instructions') + '</h3>' +
           '<p class="detail-copy">' + esc(recipe.instructions || tr('recipeDetail.noInstructions')) + '</p>',
         actions: [
           { label: tr('recipeDetail.edit'), primary: true, onClick: function () { createRecipeModal(recipeIdx); } },
@@ -1106,7 +1106,7 @@
           [tr('nav.recipes'), recipeBook.recipes || 0],
           [tr('recipeBookDetail.pdfFile'), recipeBook.fileName]
         ],
-        bodyHtml: '<h3 style="margin:1rem 0 .4rem;font-size:.98rem">' + tr('recipeBookDetail.selectedRecipes') + '</h3>' +
+        bodyHtml: '<h3 class="u-m-1rem-0-_4rem_fs-_98rem">' + tr('recipeBookDetail.selectedRecipes') + '</h3>' +
           ((recipeBook.recipeNames || []).length ? recipeBook.recipeNames.map(function (recipeName, recipeIdx) {
             return '<div class="kv"><span>' + esc(labelAt(recipeBook.recipeNames, recipeBook.recipeNamesLabels, recipeIdx)) + '</span></div>';
           }).join('') : '<p class="detail-copy">' + tr('recipeBookDetail.noneSelected') + '</p>'),
@@ -1322,13 +1322,13 @@
       seedListKind(def.kind, def.defaults()).then(function () {
         var rows = listOptionRows(def.kind);
         openModal(modalHead(tr('label.manage') + ' ' + label) +
-          '<p class="detail-copy" style="margin-bottom:.6rem">' + tr('lists.hint') + '</p>' +
+          '<p class="detail-copy u-mb-_6rem">' + tr('lists.hint') + '</p>' +
           '<div class="scroll-body" style="display:grid;gap:.4rem">' +
           (rows.length ? rows.map(function (row, rowIdx) {
             var used = taxonomyUsage(kind, row.n);
             return '<div class="kv"><span>' +
               (row.active === false
-                ? '<s style="color:var(--ink-3)">' + esc(row.n) + '</s>'
+                ? '<s class="u-c-ink-3">' + esc(row.n) + '</s>'
                 : '<strong>' + esc(row.n) + '</strong>') +
               (used ? ' <span style="color:var(--ink-3);font-size:.8rem">' + tr('lists.inUse', { count: used }) + '</span>' : '') +
               '</span><span>' +
@@ -1499,7 +1499,7 @@
       var options = exerciseSwapOptions(current[0], replaced);
       if (!options.length) { toast(tr('programExerciseSwap.noAlternates')); return; }
       openModal(modalHead(tr('label.swap') + ' ' + current[0]) +
-        '<p style="color:var(--ink-2);font-size:.9rem">' + tr('programExerciseSwap.hint') + '</p>' +
+        '<p class="u-c-ink-2_fs-_9rem">' + tr('programExerciseSwap.hint') + '</p>' +
         '<div style="display:grid;gap:.5rem;margin-top:.6rem">' +
         options.map(function (name) {
           return '<button type="button" class="btn sm" data-swap-to="' + esc(name) + '" style="justify-content:space-between">' +
@@ -1597,7 +1597,7 @@
           if (q && t.n.toLowerCase().indexOf(q) < 0) return '';
           return '<button class="tpl-row' + (sel === idx ? ' on' : '') + '" data-tpl="' + idx + '"><b>' + esc(t.n) + '</b>' +
             '<span class="meta">' + countLabel(t.ex, 'exercise') + ' • ' + countLabel(t.sec, 'section') + '</span></button>';
-        }).join('') || '<p style="color:var(--ink-2)">' + tr('chooseWorkout.noMatch') + '</p>';
+        }).join('') || '<p class="u-c-ink-2">' + tr('chooseWorkout.noMatch') + '</p>';
         document.querySelectorAll('[data-tpl]').forEach(function (b) {
           b.addEventListener('click', function () {
             sel = parseInt(b.getAttribute('data-tpl'), 10);
@@ -1618,7 +1618,7 @@
     function newWorkoutModal(editIdx) {
       var existing = editIdx == null ? null : WORKOUTS[editIdx];
       openModal(dlgHead(existing ? tr('workout.edit') : tr('clients.newWorkout'), '', !existing) +
-        '<form id="nw-form" style="display:grid;gap:.9rem">' +
+        '<form id="nw-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('workout.nameLabel') + '</label><input class="input" id="nw-name" placeholder="' + tr('workout.namePlaceholder') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
         '<div><label class="field">' + tr('workout.preparedSections') + '</label>' +
           '<div id="nw-section-pool" style="display:flex;flex-wrap:wrap;gap:.4rem">' +
@@ -1626,8 +1626,8 @@
             var count = (section.exercises || section.ex || []).length;
             return '<span draggable="true" data-nw-section="' + sectionIdx + '" title="Drag into the exercises box" ' +
               'style="cursor:grab;border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.84rem;background:var(--surface-2)">⠿ ' +
-              esc(section.n) + ' <span style="color:var(--ink-3)">' + count + '</span></span>';
-          }).join('') : '<span style="color:var(--ink-3);font-size:.85rem">' + tr('workout.noSections') + '</span>') +
+              esc(section.n) + ' <span class="u-c-ink-3">' + count + '</span></span>';
+          }).join('') : '<span class="u-c-ink-3_fs-_85rem">' + tr('workout.noSections') + '</span>') +
           '</div></div>' +
         '<div><label class="field">' + tr('nav.exercises') + '</label><div id="nw-dropzone" style="border:1px dashed var(--line);border-radius:10px;padding:.35rem">' +
           '<textarea class="input" id="nw-exercises" rows="6" placeholder="' + tr('workout.oneExercisePerLine') + '">' +
@@ -1707,7 +1707,7 @@
       var existing = editIdx == null ? null : SECTIONS[editIdx];
       format = format || (existing ? existing.format : tr('label.regular'));
       openModal(dlgHead(existing ? tr('section.edit') : tr('label.new') + ' ' + format + ' ' + tr('label.section'), '', !existing) +
-        '<form id="ns-form" style="display:grid;gap:.9rem">' +
+        '<form id="ns-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('section.nameLabel') + '</label><input class="input" id="ns-name" placeholder="' + tr('section.namePlaceholder') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
         '<div><label class="field">' + tr('label.format') + '</label><select class="input" id="ns-format">' +
           optionListHtml(SECTION_FORMATS.map(function (sectionFormat) { return sectionFormat.n; }), format) + '</select></div>' +
@@ -1736,10 +1736,10 @@
       var coverName = existing ? existing.coverName || '' : '';
 
       openModal(dlgHead(existing ? tr('program.edit') : tr('program.createNew')) +
-        '<form id="cnp-form"><div class="scroll-body" style="display:grid;gap:.95rem">' +
+        '<form id="cnp-form"><div class="scroll-body u-d-grid_gap-_95rem">' +
         '<div><label class="field">' + tr('program.nameLabel') + '</label><input class="input" id="cnp-name" placeholder="' + tr('program.namePlaceholder') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
         '<div><label class="field">' + tr('label.description') + '</label><textarea class="input" id="cnp-desc" rows="3" placeholder="' + tr('program.descriptionPlaceholder') + '">' + (existing ? esc(existing.desc) : '') + '</textarea></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('label.week') + '</label><input class="input" id="cnp-weeks" type="number" min="1" max="52" value="' + (existing ? existing.weeks : 1) + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('label.week') + '</label><input class="input" id="cnp-weeks" type="number" min="1" max="52" value="' + (existing ? existing.weeks : 1) + '" /></div>' +
         '<div><label class="field">' + tr('program.daysPerWeek') + '</label><input class="input" id="cnp-dpw" type="number" min="1" max="7" value="' + (existing ? existing.dpw : 4) + '" /></div></div>' +
         '<div><label class="field">' + tr('program.focus') + '</label><select class="input" id="cnp-mod"><option value="">' + tr('program.selectFocus') + '</option>' +
           optionListLabelledHtml(MODALITIES, existing ? existing.focus || '' : '', modalityLabel) + '</select></div>' +
@@ -1839,7 +1839,7 @@
       var titles = { general: tr('taskTemplate.general'), photo: tr('taskTemplate.progressPhoto'), metrics: tr('taskTemplate.bodyMetric'), form: tr('taskTemplate.form') };
       var customLabels = { general: tr('label.createCustomTask'), photo: tr('label.createCustomProgressPhoto'), metrics: tr('label.createCustomBodyMetric'), form: tr('label.createCustomForm') };
       openModal(dlgHead(titles[kind], '', true) +
-        '<button class="btn primary" id="tt-custom" style="margin-bottom:1.1rem">' + customLabels[kind] + '</button>' +
+        '<button class="btn primary u-mb-1_1rem" id="tt-custom">' + customLabels[kind] + '</button>' +
         '<label class="field">' + tr('label.templates') + '</label><div style="display:grid;gap:.6rem">' +
         t.templates.map(function (name) {
           return '<button class="tpl-row" data-task-tpl="' + esc(name) + '"><span class="ic" style="width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;background:' + t.col + '">' + ic(t.icon) + '</span><b>' + esc(name) + '</b></button>';
@@ -1886,8 +1886,8 @@
           (state.formName ? tr('label.form') + ' ' + esc(state.formName) : '') + '</div></div>';
       }
       openModal(dlgHead(existing ? tr('taskAdvanced.edit') : tr('taskAdvanced.newTask', { type: taskType.label }), '', !existing) +
-        '<form id="ct-form"><div class="scroll-body" style="display:grid;gap:.95rem">' +
-        '<div style="display:flex;align-items:center;gap:.6rem"><span class="ic" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;background:' + taskType.col + '">' + ic(taskType.icon) + '</span><b>' + taskType.label + '</b></div>' +
+        '<form id="ct-form"><div class="scroll-body u-d-grid_gap-_95rem">' +
+        '<div class="u-d-flex_ai-center_gap-_6rem"><span class="ic" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;background:' + taskType.col + '">' + ic(taskType.icon) + '</span><b>' + taskType.label + '</b></div>' +
         nameField + middle +
         '<div><label class="field">' + tr('label.tags') + '</label><input class="input" id="ct-tags" placeholder="' + tr('workout.addTags') + '" value="' + esc(state.tags) + '" /></div>' +
         '<div id="ct-note-wrap">' + (state.noteOpen
@@ -2000,7 +2000,7 @@
       var sel = '';
       openModal(dlgHead(tr('chooseForm.title')) +
         '<div class="searchbox" style="flex:none;margin-bottom:.9rem"><span class="mag">' + I.search + '</span><input class="input" id="cf-q" placeholder="' + tr('chooseForm.search') + '" /></div>' +
-         '<div class="tabs" style="margin-bottom:.9rem"><button class="on">' + tr('label.yourForms') + FORMS_LIB.filter(function (f) { return !f.archived; }).length + ')</button><button>' + tr('label.allForms') + FORMS_LIB.filter(function (f) { return !f.archived; }).length + ')</button></div>' +
+         '<div class="tabs u-mb-_9rem"><button class="on">' + tr('label.yourForms') + FORMS_LIB.filter(function (f) { return !f.archived; }).length + ')</button><button>' + tr('label.allForms') + FORMS_LIB.filter(function (f) { return !f.archived; }).length + ')</button></div>' +
         '<div id="cf-list" style="display:grid;gap:.6rem;max-height:42dvh;overflow-y:auto"></div>' +
         '<div class="dlg-foot"><button type="button" class="dlg-back" id="cf-create">' + tr('chooseForm.createNew') + '</button><span class="spacer"></span>' +
         '<button class="btn" data-close>' + tr('label.cancel') + '</button><button class="btn primary" id="cf-add" disabled>' + tr('label.add') + '</button></div>', true);
@@ -2015,7 +2015,7 @@
             (sel === f.n ? '<span style="width:9px;height:9px;border-radius:50%;background:var(--ev-blue)"></span>' : '') + '</span>' +
             '<b>' + esc(formNameLabel(f.n)) + '</b>' + (tpl && tpl.badge ? ' <span class="badge-mini">' + tpl.badge + '</span>' : '') +
             '<span class="meta">' + countLabel(f.q, 'question') + '</span></button>';
-        }).join('') || '<p style="color:var(--ink-2)">' + tr('chooseForm.noMatch') + '</p>';
+        }).join('') || '<p class="u-c-ink-2">' + tr('chooseForm.noMatch') + '</p>';
         document.querySelectorAll('[data-form]').forEach(function (b) {
           b.addEventListener('click', function () {
             sel = b.getAttribute('data-form');
@@ -2032,7 +2032,7 @@
     function createFormModal() {
       var sel = -1;
       openModal(dlgHead(tr('formModal.addNew')) +
-        '<button class="tpl-row" id="af-scratch" style="margin-bottom:1.1rem"><span class="ic" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--surface);background:var(--ink-2)">' + ic('plus') + '</span>' +
+        '<button class="tpl-row u-mb-1_1rem" id="af-scratch"><span class="ic" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--surface);background:var(--ink-2)">' + ic('plus') + '</span>' +
         '<span><b>' + tr('formModal.fromScratch') + '</b><br /><span style="color:var(--ink-2);font-size:.85rem">' + tr('formModal.buildOwn') + '</span></span></button>' +
         '<label class="field">' + tr('formModal.templates') + '</label><div class="form-tpl-strip" id="af-strip">' +
         FORM_TEMPLATES.map(function (t, idx) {
@@ -2071,7 +2071,7 @@
     }
     function newFormNameModal(prefill) {
       openModal(dlgHead(tr('formName.create'), '', true) +
-        '<form id="nf-form" style="display:grid;gap:.9rem">' +
+        '<form id="nf-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('formBuilder.formName') + '</label><input class="input" id="nf-name" placeholder="' + tr('formName.namePlaceholder') + '" value="' + esc(prefill) + '" /></div>' +
         '<div class="dlg-foot"><span class="spacer"></span><button class="btn" type="button" data-close>' + tr('label.cancel') + '</button>' +
         '<button class="btn primary" type="submit" id="nf-create" disabled>' + tr('formName.createForm') + '</button></div></form>');
@@ -2086,7 +2086,7 @@
     }
     function questionCardHtml(question, idx) {
       var input = '';
-      if (question.type === 'Welcome screen') input = '<p style="color:var(--ink-2);font-size:.92rem">' + tr('questionCard.openingScreen') + '</p>';
+      if (question.type === 'Welcome screen') input = '<p class="u-c-ink-2_fs-_92rem">' + tr('questionCard.openingScreen') + '</p>';
       else if (question.type === 'Choice' || question.type === 'Multiple choice') {
         input = (question.options || []).map(function (option) {
           return '<label class="ev-check-row"><input type="' + (question.type === 'Choice' ? 'radio' : 'checkbox') + '" disabled /> ' + esc(option) + '</label>';
@@ -2105,9 +2105,9 @@
     function previewFormModal(form) {
       var questions = form.questions || [];
       openModal(dlgHead(form.n, countLabel(questions.length, 'question') + ' ' + tr('label.shownToTheClientAsCards'), true) +
-        '<div class="scroll-body" style="display:grid;gap:.8rem">' +
+        '<div class="scroll-body u-d-grid_gap-_8rem">' +
         (form.external ? '<div class="form-card"><strong>' + tr('previewForm.external') + '</strong><p style="color:var(--ink-2);font-size:.9rem;margin-top:.35rem">' + (welcomeFormUrl() ? tr('previewForm.opensFrom') + ' ' + esc(welcomeFormUrl()) : tr('previewForm.noLink')) + '</p></div>' : '') +
-        (questions.length ? questions.map(questionCardHtml).join('') : '<p style="color:var(--ink-2)">' + tr('formBuilder.noQuestions') + '</p>') +
+        (questions.length ? questions.map(questionCardHtml).join('') : '<p class="u-c-ink-2">' + tr('formBuilder.noQuestions') + '</p>') +
         '</div><div class="dlg-foot"><span class="spacer"></span><button class="btn" data-close>' + tr('label.close') + '</button></div>', true);
       onBack(createFormModal);
     }
@@ -2117,17 +2117,17 @@
       var previewing = false;
       function draw() {
         openModal(dlgHead(tr('formBuilder.editTitle') + ' ' + esc(form.n), countLabel(form.questions.length, 'question') + ' ' + tr('label.asCards'), true) +
-        '<div class="scroll-body" style="display:grid;gap:.8rem" id="fb-body"></div>' +
+        '<div class="scroll-body u-d-grid_gap-_8rem" id="fb-body"></div>' +
         '<div class="dlg-foot"><button type="button" class="btn" id="fb-preview">' + (previewing ? tr('formBuilder.backToEditing') : tr('formBuilder.preview')) + '</button>' +
         '<span class="spacer"></span><button class="btn" data-close>' + tr('label.cancel') + '</button>' +
         '<button class="btn primary" id="fb-save">' + tr('formBuilder.save') + '</button></div>', true);
         var body = document.getElementById('fb-body');
         if (previewing) {
           body.innerHTML = form.questions.length ? form.questions.map(questionCardHtml).join('')
-            : '<p style="color:var(--ink-2)">' + tr('formBuilder.noQuestions') + '</p>';
+            : '<p class="u-c-ink-2">' + tr('formBuilder.noQuestions') + '</p>';
         } else {
           body.innerHTML =
-            '<div class="form-card"><div class="grid c2" style="gap:.85rem">' +
+            '<div class="form-card"><div class="grid c2 u-gap-_85rem">' +
             '<div><label class="field">' + tr('formBuilder.formName') + '</label><input class="input" id="fb-form-name" value="' + esc(form.n) + '" /></div>' +
             '<div><label class="field">' + tr('label.note') + '</label><input class="input" id="fb-form-note" value="' + esc(form.note || '') + '" placeholder="' + tr('formBuilder.whereUsed') + '" /></div></div>' +
             '<label style="display:flex;gap:.45rem;align-items:center;font-size:.86rem;margin-top:.65rem;cursor:pointer">' +
@@ -2137,13 +2137,13 @@
               return '<div class="form-card"><div class="form-card-head"><span class="badge blue">' + (idx + 1) + '</span>' +
                 '<select class="input" data-fb-type="' + idx + '" style="max-width:190px">' +
                 FORM_QUESTION_TYPES.map(function (type) { return '<option' + (question.type === type ? ' selected' : '') + '>' + formTypeLabel(type) + '</option>'; }).join('') +
-                '</select><span style="flex:1"></span>' +
+                '</select><span class="u-flex-1"></span>' +
                 '<button type="button" class="btn ghost sm" data-fb-up="' + idx + '" aria-label="' + tr('formBuilder.moveUp') + '">↑</button>' +
                 '<button type="button" class="btn ghost sm" data-fb-down="' + idx + '" aria-label="' + tr('formBuilder.moveDown') + '">↓</button>' +
                 '<button type="button" class="btn ghost sm" data-fb-delete="' + idx + '" aria-label="' + tr('formBuilder.deleteQuestion') + '">×</button></div>' +
-                '<input class="input" data-fb-text="' + idx + '" value="' + esc(question.text) + '" placeholder="' + tr('formBuilder.questionText') + '" style="margin-top:.55rem" />' +
+                '<input class="input u-mt-_55rem" data-fb-text="' + idx + '" value="' + esc(question.text) + '" placeholder="' + tr('formBuilder.questionText') + '" />' +
                 ((question.type === 'Choice' || question.type === tr('form.multipleChoice'))
-                  ? '<input class="input" data-fb-options="' + idx + '" value="' + esc((question.options || []).join(', ')) + '" placeholder="' + tr('formBuilder.optionsHint') + '" style="margin-top:.5rem" />' : '') +
+                  ? '<input class="input u-mt-_5rem" data-fb-options="' + idx + '" value="' + esc((question.options || []).join(', ')) + '" placeholder="' + tr('formBuilder.optionsHint') + '" />' : '') +
                 (question.type === 'Signature'
                   ? '<p style="color:var(--ink-2);font-size:.86rem;margin-top:.5rem">' + tr('formBuilder.signatureHint') + '</p>' : '') +
                 (question.type === tr('form.imageAndText')
@@ -2259,13 +2259,13 @@
       openModal(dlgHead(existing ? tr('mealPlan.edit') : tr('mealPlan.create')) +
         '<form id="cmp-form"><div class="grid c2" style="gap:1.4rem;align-items:start">' +
         '<div><label class="field">' + tr('mealPlan.coverImage') + '</label>' + uploadBoxHtml(coverName || tr('mealPlan.uploadImage')) + '</div>' +
-        '<div style="display:grid;gap:.9rem">' +
+        '<div class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('mealPlan.name') + ' ' + '<span class="char-count" id="cmp-count">' + (existing ? existing.n.length : 0) + '/90</span></label>' +
         '<input class="input" id="cmp-name" maxlength="90" placeholder="' + tr('mealPlan.namePlaceholder') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
         '<div><label class="field">' + tr('label.description') + '</label><textarea class="input" id="cmp-desc" rows="3" placeholder="' + tr('mealPlan.forWhom') + '">' + (existing ? esc(existing.desc) : '') + '</textarea></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('mealPlan.weeks') + '</label><input class="input" id="cmp-weeks" type="number" min="1" max="52" value="' + (existing ? existing.weeks || 1 : 1) + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('mealPlan.weeks') + '</label><input class="input" id="cmp-weeks" type="number" min="1" max="52" value="' + (existing ? existing.weeks || 1 : 1) + '" /></div>' +
         '<div><label class="field">' + tr('mealPlan.caloriesPerDay') + '</label><input class="input" id="cmp-kcal" type="number" min="0" value="' + (existing ? existing.kcal : 2200) + '" /></div></div>' +
-        '<div class="grid c3" style="gap:.85rem">' +
+        '<div class="grid c3 u-gap-_85rem">' +
         '<div><label class="field">' + tr('recipe.proteinG') + '</label><input class="input" id="cmp-p" type="number" min="0" value="' + (existing ? existing.p : 160) + '" /></div>' +
         '<div><label class="field">' + tr('recipe.carbsG') + '</label><input class="input" id="cmp-c" type="number" min="0" value="' + (existing ? existing.c : 240) + '" /></div>' +
         '<div><label class="field">' + tr('recipe.fatG') + '</label><input class="input" id="cmp-f" type="number" min="0" value="' + (existing ? existing.f : 70) + '" /></div></div>' +
@@ -2350,9 +2350,9 @@
         if (recipe.cat && categoryOptions.indexOf(recipe.cat) < 0) categoryOptions.push(recipe.cat);
       });
       openModal(dlgHead(existing ? tr('recipe.edit') : tr('recipe.create')) +
-        '<form id="cr-form" style="display:grid;gap:.9rem">' +
+        '<form id="cr-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('recipe.nameLabel') + '</label><input class="input" id="cr-name" placeholder="' + tr('recipe.namePlaceholder') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('label.category') + '</label><select class="input" id="cr-cat">' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('label.category') + '</label><select class="input" id="cr-cat">' +
           optionListLabelledHtml(categoryOptions, existing ? existing.cat : 'Breakfast', recipeCatLabel) + '</select></div>' +
         '<div><label class="field">' + tr('recipe.timeMinutes') + '</label><input class="input" id="cr-min" type="number" min="1" value="' + (existing ? existing.min : 15) + '" /></div></div>' +
         '<div><label class="field">' + tr('label.source') + '</label><select class="input" id="cr-source">' +
@@ -2363,10 +2363,10 @@
           return '<label class="chip" style="cursor:pointer"><input type="checkbox" data-cr-tag="' + esc(tag) + '"' + (checked ? ' checked' : '') + ' style="margin-right:.35rem" />' + esc(dietTagLabel(tag)) + '</label>';
         }).join('') + '</div></div>' +
         '<div><label class="field">' + tr('nav.ingredients') + '</label><div id="cr-rows" style="display:grid;gap:.45rem"></div>' +
-        (unmatchedIngredients.length ? '<div style="margin-top:.6rem"><label class="field">' + tr('recipe.otherLines') + '</label>' +
+        (unmatchedIngredients.length ? '<div class="u-mt-_6rem"><label class="field">' + tr('recipe.otherLines') + '</label>' +
           '<textarea class="input" id="cr-unmatched" rows="3">' + esc(unmatchedIngredients.join('\n')) + '</textarea></div>' : '') +
         '<div style="display:flex;gap:.5rem;margin-top:.55rem;flex-wrap:wrap">' +
-        '<select class="input" id="cr-ing-pick" style="flex:1;min-width:200px">' +
+        '<select class="input u-flex-1_minw-200px" id="cr-ing-pick">' +
         '<optgroup label="' + tr('recipe.yourIngredients') + '">' + INGREDIENTS.map(function (g, i) { return g.source === 'Database' ? '' : '<option value="' + i + '">' + esc(g.n) + '</option>'; }).join('') + '</optgroup>' +
         '<optgroup label="' + tr('recipe.databaseIngredients') + '">' + INGREDIENTS.map(function (g, i) { return g.source === 'Database' ? '<option value="' + i + '">' + esc(g.n) + '</option>' : ''; }).join('') + '</optgroup>' +
         '</select><input class="input" id="cr-grams" type="number" min="1" value="100" style="width:110px" aria-label="' + tr('label.grams') + '" />' +
@@ -2382,7 +2382,7 @@
         if (!manualNutrition) { wrap.innerHTML = ''; return; }
         var current = totals();
         wrap.innerHTML = '<label class="field">' + tr('recipe.nutritionManual') + '</label>' +
-          '<div class="grid c4" style="gap:.7rem">' +
+          '<div class="grid c4 u-gap-_7rem">' +
           '<div><label class="field">' + tr('label.calories') + '</label><input class="input" id="cr-manual-kcal" type="number" min="0" value="' + Math.round(current.kcal) + '" /></div>' +
           '<div><label class="field">' + tr('recipe.proteinG') + '</label><input class="input" id="cr-manual-p" type="number" min="0" value="' + Math.round(current.p) + '" /></div>' +
           '<div><label class="field">' + tr('recipe.carbsG') + '</label><input class="input" id="cr-manual-c" type="number" min="0" value="' + Math.round(current.c) + '" /></div>' +
@@ -2402,7 +2402,7 @@
             '<input class="input" type="number" min="1" value="' + row.grams + '" data-cr-grams="' + idx + '" style="width:86px;display:inline-block" aria-label="Grams for ' + esc(row.ing.n) + '" /> g ' +
             '<b>' + Math.round(row.ing.kcal * row.grams / 100) + ' kcal</b> ' +
             '<button type="button" class="btn ghost sm" data-cr-remove="' + idx + '" aria-label="' + tr('recipe.removeIngredient') + '">×</button></span></div>';
-        }).join('') : '<p style="color:var(--ink-3);font-size:.86rem">' + tr('recipe.noMatchedIngredients') + '</p>';
+        }).join('') : '<p class="u-c-ink-3_fs-_86rem">' + tr('recipe.noMatchedIngredients') + '</p>';
         drawManualNutrition();
         drawTotals();
         document.querySelectorAll('[data-cr-remove]').forEach(function (button) {
@@ -2480,7 +2480,7 @@
     function createIngredientModal(editIdx) {
       var existing = editIdx == null ? null : INGREDIENTS[editIdx];
       openModal(
-        '<form id="ci-form"><div class="scroll-body" style="display:grid;gap:.9rem">' +
+        '<form id="ci-form"><div class="scroll-body u-d-grid_gap-_9rem">' +
         '<input class="input" id="ci-name" placeholder="' + tr('ingredient.addName') + '" style="font-size:1.05rem;font-weight:650" value="' + (existing ? esc(existing.n) : '') + '" />' +
         '<div><label class="field">' + tr('label.category') + '</label><input class="input" id="ci-cat" placeholder="' + tr('ingredient.namePlaceholder') + '" value="' + (existing ? esc(existing.category || '') : '') + '" /></div>' +
         '<div><label class="field">' + tr('ingredient.defaultUnit') + '</label><input class="input" id="ci-unit" placeholder="' + tr('ingredient.unitPlaceholder') + '" value="' + (existing ? esc(existing.unit || '') : '') + '" /></div>' +
@@ -2513,19 +2513,19 @@
       document.getElementById('ci-view-nutri').addEventListener('click', function () {
         document.getElementById('ci-nutri').innerHTML =
           '<h3 style="font-size:1rem;margin-bottom:.6rem">' + tr('ingredient.nutritionInfo') + '</h3>' +
-          '<div class="tabs" style="margin-bottom:.9rem"><button type="button" class="on" data-ntab="macro">' + tr('label.macronutrients') + '</button>' +
+          '<div class="tabs u-mb-_9rem"><button type="button" class="on" data-ntab="macro">' + tr('label.macronutrients') + '</button>' +
           '<button type="button" data-ntab="other">' + tr('ingredient.otherNutrients') + '</button></div>' +
-          '<div id="ci-macro"><div><label class="field">' + tr('ingredient.amountPer') + '</label><input class="input" id="ci-amount" value="' + esc(existing ? existing.amount || '100 g' : '100 g') + '" style="margin-bottom:.8rem" /></div>' +
+          '<div id="ci-macro"><div><label class="field">' + tr('ingredient.amountPer') + '</label><input class="input u-mb-_8rem" id="ci-amount" value="' + esc(existing ? existing.amount || '100 g' : '100 g') + '" /></div>' +
           '<div class="nutri-grid">' +
           [[tr('label.protein'), 'g', 'ci-p', existing ? existing.p : ''], [tr('label.carbs'), 'g', 'ci-c', existing ? existing.c : ''], [tr('label.fat'), 'g', 'ci-f', existing ? existing.f : ''], [tr('label.calories'), 'cal', 'ci-kcal', existing ? existing.kcal : '']].map(function (f) {
             return '<div><label class="field">' + f[0] + ' (' + f[1] + ')</label><input class="input" id="' + f[2] + '" type="number" min="0" step="any" value="' + f[3] + '" /></div>';
           }).join('') + '</div></div>' +
-          '<div id="ci-other" style="display:none"><div class="nutri-grid">' +
+          '<div id="ci-other" class="u-d-none"><div class="nutri-grid">' +
           OTHER_NUTRIENTS.map(function (f) {
             var nutrientValue = existing && existing.nutrients ? existing.nutrients[f[0]] : '';
             return '<div><label class="field">' + f[0] + ' (' + f[1] + ')</label><input class="input" type="number" min="0" step="any" data-nutrient="' + esc(f[0]) + '" value="' + (nutrientValue == null ? '' : nutrientValue) + '" /></div>';
           }).join('') + '</div>' +
-          '<button type="button" class="dlg-back" id="ci-more" style="margin-top:.7rem">' + tr('ingredient.moreNutrients') + '</button>' +
+          '<button type="button" class="dlg-back u-mt-_7rem" id="ci-more">' + tr('ingredient.moreNutrients') + '</button>' +
           '<div id="ci-more-list" style="display:none;margin-top:.7rem"><div class="nutri-grid">' +
           MORE_NUTRIENTS.map(function (f) {
             var nutrientValue = existing && existing.nutrients ? existing.nutrients[f[0]] : '';
@@ -2577,8 +2577,8 @@
       var ingredientRows = [{ name: '', category: '', unit: '' }, { name: '', category: '', unit: '' }];
       openModal('<p style="color:var(--ink-3);font-size:.78rem;font-weight:750;letter-spacing:.06em;margin-bottom:.2rem">' + tr('ingredientMulti.add') + '</p>' +
         dlgHead(tr('ingredientMulti.title')) +
-        '<button class="btn sm" id="cim-csv" style="margin-bottom:1rem">' + ic('download') + ' ' + tr('label.addIngredientsByCsvFile') + '</button>' +
-        '<form id="cim-form"><div class="scroll-body"><div id="cim-rows" style="display:grid;gap:.7rem"></div>' +
+        '<button class="btn sm u-mb-1rem" id="cim-csv">' + ic('download') + ' ' + tr('label.addIngredientsByCsvFile') + '</button>' +
+        '<form id="cim-form"><div class="scroll-body"><div id="cim-rows" class="u-d-grid_gap-_7rem"></div>' +
         '<button type="button" id="cim-add-row" aria-label="' + tr('ingredientMulti.addAnother') + '" style="width:36px;height:36px;border-radius:50%;border:0;background:var(--ev-blue);color:var(--on-accent);font-size:1.2rem;margin-top:.9rem;cursor:pointer">+</button></div>' +
         '<div class="dlg-foot"><span class="spacer"></span><button class="btn" type="button" data-close>' + tr('label.cancel') + '</button>' +
         '<button class="btn primary" type="submit">' + tr('label.add') + '</button></div></form>', true);
@@ -2674,10 +2674,10 @@
       };
       state.tags = state.tags || [];
       openModal(dlgHead(existing ? tr('metricGroup.edit') : tr('metricGroup.add')) +
-        '<form id="mg-form" style="display:grid;gap:.95rem">' +
+        '<form id="mg-form" class="u-d-grid_gap-_95rem">' +
         '<div><label class="field">' + tr('toast2.groupName') + '</label><input class="input" id="mg-name" placeholder="' + tr('metricGroup.namePlaceholder') + '" value="' + esc(state.name) + '" /></div>' +
         '<button type="button" class="dashed-add" id="mg-pick">' + tr('label.addMetricsToGroup') + '</button>' +
-        '<div id="mg-list" style="font-size:.88rem;color:var(--ink-2)">' + (state.metrics.length ? tr('label.metrics') + ' ' + esc(state.metrics.join(', ')) : '') + '</div>' +
+        '<div id="mg-list" class="u-fs-_88rem_c-ink-2">' + (state.metrics.length ? tr('label.metrics') + ' ' + esc(state.metrics.join(', ')) : '') + '</div>' +
         '<div><label class="field">' + tr('label.tags') + '</label><input class="input" id="mg-tags" placeholder="' + tr('metricGroup.nameHint') + '" value="' + esc((state.tags || []).join(', ')) + '" /></div>' +
         '<div class="dlg-foot"><span class="spacer"></span><button class="btn" type="button" data-close>' + tr('label.cancel') + '</button>' +
         '<button class="btn primary" type="submit" id="mg-create" disabled>' + (existing ? tr('common.saveChanges') : tr('label.create')) + '</button></div></form>');
@@ -2773,7 +2773,7 @@
       var existing = editIdx == null ? null : METRIC_CATALOG[editIdx];
       var types = [tr('label.mass'), tr('label.length'), tr('label.distance'), tr('label.time'), tr('label.rate'), tr('label.percent'), tr('label.volume'), tr('metricForm.noUnit')];
       openModal(dlgHead(existing ? tr('metricForm.edit') : tr('metricForm.add')) +
-        '<form id="anm-form" style="display:grid;gap:.9rem">' +
+        '<form id="anm-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('metricForm.name') + '</label><input class="input" id="anm-name" placeholder="' + tr('metricForm.namePlaceholder') + '" value="' + (existing ? esc(existing[0]) : '') + '" /></div>' +
         '<div><label class="field">' + tr('label.type') + '</label><select class="input" id="anm-type"><option value="">' + tr('metricForm.chooseType') + '</option>' +
           optionListHtml(types, existing ? existing[1] : '') + '</select></div>' +
@@ -2815,7 +2815,7 @@
     function createFaqModal(editIdx) {
       var existing = editIdx == null ? null : HELP_VIDEOS[editIdx];
       openModal(dlgHead(existing ? tr('faq.edit') : tr('faq.add')) +
-        '<form id="faq-form" style="display:grid;gap:.9rem">' +
+        '<form id="faq-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('label.question') + '</label><input class="input" id="faq-q" placeholder="' + tr('faq.questionHint') + '" value="' + (existing ? esc(existing.t) : '') + '" /></div>' +
         '<div><label class="field">' + tr('label.answer') + '</label><textarea class="input" id="faq-a" rows="4" placeholder="' + tr('faq.answerHint') + '">' + (existing ? esc(existing.x) : '') + '</textarea></div>' +
         '<div><label class="field">' + tr('faq.videoOptional') + '</label><input class="input" id="faq-video" placeholder="' + tr('faq.pasteVideo') + '" value="' + (existing ? esc(existing.video || '') : '') + '" /></div>' +
@@ -2864,7 +2864,7 @@
         if (tab === 'goal') {
           var goal = tab === 'goal' ? existingGoal : null;
           body.innerHTML = '<h3 style="font-size:1.05rem;margin-bottom:.8rem">' + (goal ? tr('goal.edit') : tr('goal.create')) + '</h3>' +
-            '<div style="display:grid;gap:.9rem">' +
+            '<div class="u-d-grid_gap-_9rem">' +
             '<div><label class="field">' + tr('potential.goal') + '</label><input class="input" id="goal-text" placeholder="' + tr('goal.set') + '" value="' + (goal ? esc(goal.n) : '') + '" /></div>' +
             '<div><label class="field">' + tr('goal.targetDate') + '</label><input class="input" id="goal-date" type="date" value="' + (goal ? esc(goal.date || '') : '') + '" /></div>' +
             '<div><label class="field">' + tr('label.status') + '</label><select class="input" id="goal-status">' +
@@ -2887,9 +2887,9 @@
         } else {
           var countdown = existingCountdown;
           body.innerHTML = '<h3 style="font-size:1.05rem;margin-bottom:.8rem">' + (countdown ? tr('countdown.edit') : tr('countdown.add')) + '</h3>' +
-            '<div style="display:grid;gap:.9rem">' +
+            '<div class="u-d-grid_gap-_9rem">' +
             '<div><label class="field">' + tr('label.name') + ' ' + '<span class="char-count" id="cd-count">' + (countdown ? countdown.n.length : 0) + '/70</span></label>' +
-            '<div style="display:flex;gap:.5rem"><input class="input" id="cd-name" maxlength="70" placeholder="' + tr('countdown.name') + '" value="' + (countdown ? esc(countdown.n) : '') + '" /></div></div>' +
+            '<div class="u-d-flex_gap-_5rem"><input class="input" id="cd-name" maxlength="70" placeholder="' + tr('countdown.name') + '" value="' + (countdown ? esc(countdown.n) : '') + '" /></div></div>' +
             '<div><label class="field">' + tr('countdown.countdownTo') + '</label><input class="input" id="cd-date" type="date" value="' + (countdown ? esc(countdown.date || '') : '') + '" /></div>' +
             '<div class="set-row"><div class="grow"><b>' + tr('label.allDay') + '</b></div><span id="cd-allday-wrap">' + switchHtml(countdown ? countdown.allDay !== false : true) + '</span></div>' +
             '<div><label class="field">' + tr('countdown.remindMe') + '</label><select class="input" id="cd-remind">' +
@@ -2936,10 +2936,10 @@
       var existing = taskIdx == null ? null : member.assignedTasks[taskIdx];
       var coachNames = COACH_BIOS.map(function (coach) { return coach.n; });
       openModal(dlgHead(existing ? tr('task.edit') : tr('task.addNew'), '', true) +
-        '<form id="yt-form" style="display:grid;gap:.9rem">' +
+        '<form id="yt-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('task.namePlaceholder') + '</label><input class="input" id="yt-name" placeholder="' + tr('task.namePlaceholder') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
         '<div><label class="field">' + tr('task.detail') + '</label><textarea class="input" id="yt-detail-text" rows="3" placeholder="' + tr('task.detailPlaceholder') + '">' + (existing ? esc(existing.detail || '') : '') + '</textarea></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('task.dueDate') + '</label><input class="input" id="yt-date" type="date" value="' + esc(existing ? existing.date : todayStr()) + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('task.dueDate') + '</label><input class="input" id="yt-date" type="date" value="' + esc(existing ? existing.date : todayStr()) + '" /></div>' +
         '<div><label class="field">' + tr('label.status') + '</label><select class="input" id="yt-status">' + optionListLabelledHtml(['Pending', 'Done', 'Missed'], existing ? existing.status : 'Pending', stateLabel) + '</select></div></div>' +
         '<div class="set-row"><div class="grow"><b>' + tr('task.setReminder') + '</b></div><span id="yt-reminder-wrap">' + switchHtml(existing ? !!existing.reminder : false) + '</span></div>' +
         '<div><label class="field">' + tr('task.colorTag') + '</label><div style="display:flex;gap:.45rem">' +

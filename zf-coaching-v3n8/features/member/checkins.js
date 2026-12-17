@@ -4,11 +4,11 @@
     function courseModal(editIdx) {
       var existing = editIdx == null ? null : COURSES[editIdx];
       openModal(modalHead(existing ? tr('course.edit') : tr('course.add')) +
-      '<form id="course-form" style="display:grid;gap:.85rem">' +
+      '<form id="course-form" class="u-d-grid_gap-_85rem">' +
         '<div><label class="field">' + tr('course.title') + '</label><input class="input" id="course-name" required placeholder="' + tr('course.titleHint') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
         '<div><label class="field">' + tr('label.description') + '</label><textarea class="input" id="course-desc" rows="3" placeholder="' + tr('course.whatLearn') + '">' + (existing ? esc(existing.desc) : '') + '</textarea></div>' +
         '<div><label class="field">' + tr('course.lessons') + '</label><textarea class="input" id="course-lessons" rows="5" placeholder="' + tr('course.lessonsHint') + '">' + (existing ? esc(existing.lessons.join('\n')) : '') + '</textarea></div>' +
-        '<label style="display:flex;gap:.5rem;align-items:center;font-size:.9rem;cursor:pointer"><input type="checkbox" id="course-visible"' + (!existing || existing.visible ? ' checked' : '') + ' /> ' + tr('course.visible') + '</label>' +
+        '<label class="u-d-flex_gap-_5rem_ai-center_fs-_9rem_cur-pointer"><input type="checkbox" id="course-visible"' + (!existing || existing.visible ? ' checked' : '') + ' /> ' + tr('course.visible') + '</label>' +
         '<button class="btn primary" type="submit">' + (existing ? tr('course.save') : tr('course.addAction')) + '</button></form>');
       document.getElementById('course-form').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -199,22 +199,22 @@
     }
 
     function pageOnboarding() {
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('nav.onboardingFlow') + '</h1>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('nav.onboardingFlow') + '</h1>' +
         '<p class="sub">' + tr('onboardingPage.subtitle') + '</p></div>' +
         '<div class="spacer"></div><button class="btn primary" data-act="onboarding-add">+ ' + tr('onboarding.addAction') + '</button></div>' +
         '<div class="ev-hscroll">' + ONBOARDING_CARDS.map(function (c, i) {
-          return '<div class="card"><div style="display:flex;gap:.6rem;align-items:flex-start"><span class="icon-tile blue">' + ic('nodes') + '</span>' +
-            '<h3 style="flex:1">' + esc(cardLabel(c, 0)) + '</h3>' +
+          return '<div class="card"><div class="u-d-flex_gap-_6rem_ai-flex-start"><span class="icon-tile blue">' + ic('nodes') + '</span>' +
+            '<h3 class="u-flex-1">' + esc(cardLabel(c, 0)) + '</h3>' +
             '<button class="ev-toggle' + (c.on ? ' on' : '') + '" data-onboard-toggle="' + i + '" aria-label="' + tr('onboarding.toggleNamed', { name: c.n }) + '"></button></div>' +
             '<p style="color:var(--ink-2);font-size:.88rem;margin:.7rem 0">' + esc(cardLabel(c, 1)) + '</p>' +
-            '<div style="display:flex;align-items:center;gap:.6rem"><span class="badge grey">' + esc(cardLabel(c, 2)) + '</span>' +
-            '<span style="flex:1"></span><button class="btn sm" data-act="edit-onboarding" data-i="' + i + '">' + tr('label.edit') + '</button>' +
+            '<div class="u-d-flex_ai-center_gap-_6rem"><span class="badge grey">' + esc(cardLabel(c, 2)) + '</span>' +
+            '<span class="u-flex-1"></span><button class="btn sm" data-act="edit-onboarding" data-i="' + i + '">' + tr('label.edit') + '</button>' +
             '<button class="btn sm" data-act="onboarding-delete" data-i="' + i + '">' + tr('label.delete') + '</button></div>' +
             (c.target ? '<p style="color:var(--ink-3);font-size:.83rem;margin-top:.55rem">' + tr('onboarding.sendsLabel', { value: esc(cardLabel(c, 2)) }) + '</p>' : '') + '</div>';
         }).join('') + '</div>';
     }
     function pageAutoflow() {
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('nav.autoflow') + '</h1></div></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('nav.autoflow') + '</h1></div></div>' +
         '<div class="card" style="text-align:center;padding:2.6rem 1.4rem">' +
         '<div style="font-size:2.4rem">🤖</div>' +
         '<h2 style="margin:.6rem 0 .4rem">' + tr('autoflow.title') + '</h2>' +
@@ -226,7 +226,7 @@
 
     function pageSequences() {
       var steps = [tr('pages.sequences.stepPackage'), tr('pages.sequences.stepAssign'), tr('pages.sequences.stepProgram'), tr('pages.sequences.stepForum'), tr('pages.sequences.stepOnboarding'), tr('pages.sequences.stepResource'), tr('pages.sequences.stepNutrition'), tr('pages.sequences.stepMessages')];
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('pages.sequences.title') + '</h1></div></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('pages.sequences.title') + '</h1></div></div>' +
         '<div class="card" style="text-align:center;padding:2.6rem 1.4rem">' +
         '<h2 style="margin:.2rem 0 .4rem">' + tr('pages.sequences.headline') + '</h2>' +
         '<p style="color:var(--ink-2);max-width:560px;margin:0 auto">' + tr('pages.sequences.body') + '</p>' +
@@ -262,18 +262,18 @@
       return '<div class="ev-banner"><div style="flex:1;min-width:240px"><h2>' + tr('quickStart.title') + '</h2>' +
         '<p>' + tr('quickStart.subtitle', { done: done, total: QUICK_START.length }) + '</p></div>' +
         '<div style="font-size:2.2rem;color:#fff">' + ic('rocket') + '</div></div>' +
-        '<div class="progress-track" style="margin-bottom:1.1rem"><div class="progress-fill" style="width:' + Math.round(done / QUICK_START.length * 100) + '%;background:var(--ev-blue)"></div></div>' +
+        '<div class="progress-track u-mb-1_1rem"><div class="progress-fill" style="width:' + Math.round(done / QUICK_START.length * 100) + '%;background:var(--ev-blue)"></div></div>' +
         '<div class="grid c2">' + QUICK_START.map(function (q) {
           var isDone = !!S.quickChecks[q.id];
           return '<div class="card ev-checklist-item">' +
             '<button class="ev-check' + (isDone ? ' done' : '') + '" data-quick-check="' + q.id + '" aria-label="' + tr('quickStart.markDone', { name: quickStartTitle(q) }) + '">' + (isDone ? ic('check') : '') + '</button>' +
-            '<div style="flex:1"><h3 style="' + (isDone ? 'text-decoration:line-through;color:var(--ink-3)' : '') + '">' + esc(quickStartTitle(q)) + '</h3>' +
+            '<div class="u-flex-1"><h3 style="' + (isDone ? 'text-decoration:line-through;color:var(--ink-3)' : '') + '">' + esc(quickStartTitle(q)) + '</h3>' +
             '<p style="color:var(--ink-2);font-size:.88rem;margin:.3rem 0 .7rem">' + esc(quickStartBody(q)) + '</p>' +
             '<button class="btn sm" data-admin="' + q.page + '">' + tr('label.open') + '</button></div></div>';
         }).join('') + '</div>';
     }
     function pageMarketplace() {
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('pages.marketplace.title') + '</h1></div></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('pages.marketplace.title') + '</h1></div></div>' +
         '<div class="card" style="text-align:center;padding:2.6rem 1.4rem">' +
         '<div style="font-size:2.4rem">🛍️</div>' +
         '<h2 style="margin:.6rem 0 .4rem">' + tr('pages.marketplace.emptyTitle') + '</h2>' +
@@ -289,11 +289,11 @@
       return map[value] ? tr(map[value]) : esc(value);
     }
     function pageProductUpdates() {
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('nav.productUpdates') + '</h1>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('nav.productUpdates') + '</h1>' +
         '<p class="sub">' + tr('productUpdates.subtitle') + '</p></div></div>' +
         PRODUCT_UPDATES.map(function (u) {
-          return '<div class="card" style="margin-bottom:1rem"><div style="display:flex;gap:.6rem;align-items:center">' +
-            '<span class="icon-tile blue">' + ic('mega') + '</span><h3 style="flex:1">' + esc(updateLabel(u, 0)) + '</h3>' +
+          return '<div class="card u-mb-1rem"><div style="display:flex;gap:.6rem;align-items:center">' +
+            '<span class="icon-tile blue">' + ic('mega') + '</span><h3 class="u-flex-1">' + esc(updateLabel(u, 0)) + '</h3>' +
             '<span class="badge grey">' + productUpdateWhen(u.when) + '</span></div>' +
             '<p style="color:var(--ink-2);font-size:.9rem;margin-top:.6rem">' + esc(updateLabel(u, 1)) + '</p></div>';
         }).join('');
@@ -318,10 +318,10 @@
         openModal(modalHead(tr('segments.manageGroups')) +
           '<p style="color:var(--ink-2);font-size:.92rem;line-height:1.55;margin-bottom:.8rem">' + tr('segments.manageGroupsIntro') + '</p>' +
           '<div style="display:grid;gap:.45rem">' + (rows.length ? rows.map(function (group, idx) {
-            return '<div class="kv"><span><strong>' + esc(group.name) + '</strong> <span style="color:var(--ink-3)">· ' + countLabel(group.count, 'client') + '</span></span><span>' +
+            return '<div class="kv"><span><strong>' + esc(group.name) + '</strong> <span class="u-c-ink-3">· ' + countLabel(group.count, 'client') + '</span></span><span>' +
               '<button class="btn ghost sm" data-group-rename="' + idx + '">' + tr('label.rename') + '</button>' +
               '<button class="btn ghost sm" data-group-delete="' + idx + '">' + tr('label.delete') + '</button></span></div>';
-          }).join('') : '<p style="color:var(--ink-2);font-size:.92rem">' + tr('segments.noGroups') + '</p>') + '</div>' +
+          }).join('') : '<p class="u-c-ink-2_fs-_92rem">' + tr('segments.noGroups') + '</p>') + '</div>' +
           '<div style="display:flex;justify-content:flex-end;margin-top:1.3rem"><button class="btn primary" data-close style="min-width:110px">' + tr('label.done') + '</button></div>');
         bindActions();
         document.querySelectorAll('[data-group-rename]').forEach(function (b) {
@@ -387,12 +387,12 @@
       var pct = assigned ? Math.round(completed / assigned * 100) : 0;
       var maxBar = Math.max(assigned, 1);
       openModal(modalHead(tr('workoutAnalytics.title')) +
-        '<div class="ev-seg" style="margin-bottom:1.1rem">' +
+        '<div class="ev-seg u-mb-1_1rem">' +
           [7, 30, 90].map(function (d) {
             return '<button class="' + (days === d ? 'on' : '') + '" data-wa-days="' + d + '">' + tr('workoutAnalytics.lastDays', { count: countLabel(d, 'day') }) + '</button>';
           }).join('') + '</div>' +
-        '<div class="grid c2" style="align-items:start">' +
-        '<div><h3 style="margin-bottom:.6rem">' + tr('workoutAnalytics.completion') + '</h3>' +
+        '<div class="grid c2 u-ai-start">' +
+        '<div><h3 class="u-mb-_6rem">' + tr('workoutAnalytics.completion') + '</h3>' +
           '<div style="display:flex;gap:1.2rem;font-size:.83rem;color:var(--ink-2);margin-bottom:.8rem">' +
           '<span><span style="display:inline-block;width:11px;height:11px;border-radius:var(--radius);background:var(--ink-2);margin-right:.35rem"></span>' + tr('workoutAnalytics.completed') + '</span>' +
           '<span><span style="display:inline-block;width:11px;height:11px;border-radius:var(--radius);background:var(--line-2);margin-right:.35rem"></span>' + tr('workoutAnalytics.assigned') + '</span></div>' +
@@ -400,10 +400,10 @@
           barRow(tr('workoutAnalytics.completed'), completed, maxBar, 'green') +
           '<div style="display:flex;gap:1rem;align-items:baseline;margin-top:.9rem">' +
           '<span style="font-size:1.9rem;font-weight:800;color:var(--ink-2)">' + pct + '%</span>' +
-          '<span style="color:var(--ink-2);font-size:.9rem">' + tr('workoutAnalytics.ratio', { done: completed, total: countLabel(assigned, 'workout') }) + '</span></div>' +
+          '<span class="u-c-ink-2_fs-_9rem">' + tr('workoutAnalytics.ratio', { done: completed, total: countLabel(assigned, 'workout') }) + '</span></div>' +
           '<p style="color:var(--ink-3);font-size:.82rem;margin-top:.7rem">' + tr('workoutAnalytics.dataNote') + '</p></div>' +
-        '<div><h3 style="margin-bottom:.6rem">' + tr('workoutAnalytics.clientCompletion') + '</h3>' +
-          '<div class="searchbox" style="margin-bottom:.7rem"><span class="mag">' + I.search + '</span>' +
+        '<div><h3 class="u-mb-_6rem">' + tr('workoutAnalytics.clientCompletion') + '</h3>' +
+          '<div class="searchbox u-mb-_7rem"><span class="mag">' + I.search + '</span>' +
           '<input class="input" id="wa-q" type="text" placeholder="' + tr('workoutAnalytics.searchClient') + '" /></div>' +
           '<div id="wa-rows">' + waRowsHtml(members, days, '') + '</div></div>' +
         '</div>', true);
@@ -418,14 +418,14 @@
     function waRowsHtml(members, days, q) {
       var per = days === 7 ? 5 : days === 30 ? 20 : 60;
       var list = members.filter(function (u) { return !q || u.n.toLowerCase().indexOf(q) > -1; });
-      if (!list.length) return '<p style="color:var(--ink-3);font-size:.88rem">' + tr('clients.noMatchShort') + '</p>';
+      if (!list.length) return '<p class="u-c-ink-3_fs-_88rem">' + tr('clients.noMatchShort') + '</p>';
       return list.map(function (u) {
         var done = u.lw ? Math.round(per * (daysSince(u.lw.date) <= 7 ? 0.9 : 0.4)) : 0;
         var pct = per ? Math.round(done / per * 100) : 0;
         return '<div style="margin-bottom:.65rem"><div style="display:flex;gap:.6rem;align-items:center;font-size:.87rem">' +
           '<span class="avatar ' + u.color + '" style="width:28px;height:28px;font-size:.68rem">' + initials(u.n) + '</span>' +
-          '<strong style="flex:1">' + esc(u.n) + '</strong><span>' + done + '/' + per + ' (' + pct + '%)</span></div>' +
-          '<div class="progress-track" style="margin-top:.3rem"><div class="progress-fill" style="width:' + pct + '%"></div></div></div>';
+          '<strong class="u-flex-1">' + esc(u.n) + '</strong><span>' + done + '/' + per + ' (' + pct + '%)</span></div>' +
+          '<div class="progress-track u-mt-_3rem"><div class="progress-fill" style="width:' + pct + '%"></div></div></div>';
       }).join('');
     }
     function initialAnswersModal(i) {
@@ -436,15 +436,15 @@
         (keys.length
           ? keys.map(function (key) { return '<div class="kv"><span>' + esc(answerQuestionLabel(key)) + '</span><b>' + formAnswerHtml(answers[key]) + '</b></div>'; }).join('')
           : '<p style="color:var(--ink-2);font-size:.92rem;line-height:1.6">' + tr('clientUi.initialFormNotFilled') + '</p>') +
-        '<button class="btn primary" data-close style="margin-top:1rem">' + tr('common.statusDone') + '</button>');
+        '<button class="btn primary u-mt-1rem" data-close>' + tr('common.statusDone') + '</button>');
       bindActions();
     }
     function medicalModal(i) {
       var u = USERS[i]; if (!u) return;
       openModal(modalHead(tr('clientUi.medicalNotes', { name: u.n })) +
         '<p style="color:var(--ink-2);font-size:.95rem;line-height:1.65">' + esc(u.medical || tr('medical.none')) + '</p>' +
-        '<div style="display:flex;gap:.6rem;margin-top:1.1rem"><button class="btn" id="med-edit" style="flex:1">' + tr('clientRow.editClient') + '</button>' +
-        '<button class="btn primary" data-close style="flex:1">' + tr('common.statusDone') + '</button></div>');
+        '<div style="display:flex;gap:.6rem;margin-top:1.1rem"><button class="btn u-flex-1" id="med-edit">' + tr('clientRow.editClient') + '</button>' +
+        '<button class="btn primary u-flex-1" data-close>' + tr('common.statusDone') + '</button></div>');
       bindActions();
       document.getElementById('med-edit').addEventListener('click', function () { editMemberModal(i); });
     }
@@ -455,7 +455,7 @@
       if (!plan) {
         openModal(modalHead(title + '-' + esc(u.n)) +
           '<p style="color:var(--ink-2);font-size:.92rem;line-height:1.6">No ' + title.toLowerCase() + ' made for this client yet.</p>' +
-          '<button class="btn primary" id="omp-assign" style="margin-top:1rem">' + tr('rowMenu.planCreationEdit') + '</button>');
+          '<button class="btn primary u-mt-1rem" id="omp-assign">' + tr('rowMenu.planCreationEdit') + '</button>');
         document.getElementById('omp-assign').addEventListener('click', function () { assignModal(i); });
         return;
       }
@@ -466,9 +466,9 @@
         '<div class="kv"><span>' + tr('label.plan') + '</span><b>' + esc(plan.plan || title) + '</b></div>' +
         '<div class="kv"><span>' + tr('clientUi.madeField') + '</span><b>' + fmtDate(plan.date) + '</b></div>' +
         '<div class="kv"><span>' + tr('clientUi.byField') + '</span><b>' + esc(plan.coach) + '</b></div>' +
-        '<h3 style="margin:1rem 0 .4rem;font-size:.98rem">' + (kind === 'workout' ? tr('planModal.workoutsInPlan') : tr('planModal.mealsInPlan')) + '</h3>' + detail +
-        '<div style="display:flex;gap:.6rem;margin-top:1.1rem"><button class="btn" id="omp-assign" style="flex:1">' + tr('rowMenu.planCreationEdit') + '</button>' +
-        '<button class="btn primary" data-close style="flex:1">' + tr('common.statusDone') + '</button></div>');
+        '<h3 class="u-m-1rem-0-_4rem_fs-_98rem">' + (kind === 'workout' ? tr('planModal.workoutsInPlan') : tr('planModal.mealsInPlan')) + '</h3>' + detail +
+        '<div style="display:flex;gap:.6rem;margin-top:1.1rem"><button class="btn u-flex-1" id="omp-assign">' + tr('rowMenu.planCreationEdit') + '</button>' +
+        '<button class="btn primary u-flex-1" data-close>' + tr('common.statusDone') + '</button></div>');
       bindActions();
       document.getElementById('omp-assign').addEventListener('click', function () { assignModal(i); });
     }
@@ -476,13 +476,13 @@
       var sourceMember = memberIdx != null && !isNaN(memberIdx) ? USERS[memberIdx] : null;
       var existing = sourceMember && docIdx != null ? sourceMember.documents[docIdx] : null;
       openModal(modalHead(existing ? tr('document.edit') : tr('document.add')) +
-      '<form id="doc-form" style="display:grid;gap:.85rem">' +
+      '<form id="doc-form" class="u-d-grid_gap-_85rem">' +
         '<div><label class="field">' + tr('label.client') + '</label><select class="input" id="doc-client">' +
           USERS.map(function (member, idx) {
             return '<option value="' + idx + '"' + (member === sourceMember ? ' selected' : '') + '>' + esc(member.n) + ' · ' + esc(member.code) + '</option>';
           }).join('') + '</select></div>' +
         '<div><label class="field">' + tr('document.title') + '</label><input class="input" id="doc-title" required placeholder="' + tr('document.titlePlaceholder') + '" value="' + (existing ? esc(existing.title) : '') + '" /></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('label.type') + '</label><select class="input" id="doc-type">' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('label.type') + '</label><select class="input" id="doc-type">' +
           [['Lab results', 'document.labResults'], ['Medical report', 'document.medicalReport'], ['Contract', 'document.contract'],
            ['Progress note', 'document.progressNote'], ['Other', 'document.other']].map(function (option) {
             var current = existing ? existing.type : 'Lab results';
@@ -634,7 +634,7 @@
       var html = '<h4>Data Column</h4>' +
         '<p style="font-size:.82rem;color:var(--ink-3);margin-bottom:.5rem">Add or remove any column, picture and name included, and reorder with the arrows. Your choice is saved on this device.</p>' +
         '<div id="datacol-rows" style="max-height:300px;overflow-y:auto">' + rowsHtml() + '</div>' +
-        '<h4 style="margin-top:.7rem">' + tr('columns.rowActions') + '</h4>' +
+        '<h4 class="u-mt-_7rem">' + tr('columns.rowActions') + '</h4>' +
         '<p style="font-size:.82rem;color:var(--ink-3);margin-bottom:.4rem">' + tr('columns.hideButtons') + '</p>' +
         '<div>' + ROW_ACTIONS.map(function (a) {
           return '<label style="display:flex;gap:.5rem;align-items:center;cursor:pointer;font-size:.88rem;padding:.15rem 0">' +
@@ -689,13 +689,13 @@
     }
     function openExerciseFilterPop(btn) {
       function chipGroup(title, values, attr, current, labelFn) {
-        return '<div class="ev-eyebrow" style="margin-top:.7rem">' + title + '</div><div class="ev-chipset">' +
+        return '<div class="ev-eyebrow u-mt-_7rem">' + title + '</div><div class="ev-chipset">' +
           values.map(function (v) {
             return '<button data-' + attr + '="' + esc(v) + '"' + (current === v ? ' class="on"' : '') + '>' + esc(v === 'All' ? tr('label.all') : labelFn(v)) + '</button>';
           }).join('') + '</div>';
       }
-      var html = '<div style="display:flex;align-items:center;gap:.6rem"><h4 style="flex:1;margin:0">' + tr('exerciseFilters.title') + '</h4>' +
-        '<button class="btn ghost sm" data-ex-clear style="color:var(--ev-blue)">' + tr('exerciseFilters.clearAll') + '</button></div>' +
+      var html = '<div class="u-d-flex_ai-center_gap-_6rem"><h4 class="u-flex-1_m-0">' + tr('exerciseFilters.title') + '</h4>' +
+        '<button class="btn ghost sm u-c-ev-blue" data-ex-clear>' + tr('exerciseFilters.clearAll') + '</button></div>' +
         chipGroup(tr('exercise.difficultyLevel'), ['All'].concat(DIFFICULTY_LEVELS), 'ex-level', S.exLevel || 'All', diffLevelLabel) +
         chipGroup(tr('exercise.muscleGroup'), ['All'].concat(MUSCLE_GROUPS), 'ex-muscle', S.exMuscle || 'All', muscleLabel) +
         chipGroup(tr('label.tags'), ['All'].concat(exerciseTags()), 'ex-tag', S.exTag || 'All', muscleLabel) +
@@ -733,14 +733,14 @@
       function tagRows(query) {
         return tagPool.filter(function (tag) { return !query || tag.toLowerCase().indexOf(query) > -1; }).map(function (tag) {
           return '<label class="ev-check-row"><input type="radio" name="ev-tag" value="' + esc(tag) + '"' + (selected === tag ? ' checked' : '') + ' /> ' + esc(tagLabel(tag)) + '</label>';
-        }).join('') || '<p style="color:var(--ink-3);font-size:.86rem">' + tr('tags.noMatch') + '</p>';
+        }).join('') || '<p class="u-c-ink-3_fs-_86rem">' + tr('tags.noMatch') + '</p>';
       }
       var html = '<h4>' + tr('label.tags') + '</h4><div class="searchbox" style="flex:none;margin-bottom:.6rem"><span class="mag">' + I.search + '</span><input class="input" id="tag-q" type="text" placeholder="' + tr('tags.search') + '" /></div>' +
         '<div id="tag-rows">' + tagRows('') + '</div>' +
         '<div style="display:flex;gap:.6rem;border-top:1px solid var(--line);margin-top:.7rem;padding-top:.7rem">' +
         '<button class="btn sm" data-tag-create>' + tr('label.create') + '</button>' +
         '<button class="btn sm" data-tag-clear>' + tr('label.clear') + '</button>' +
-        '<span style="flex:1"></span><button class="btn primary sm" data-tag-apply>' + tr('label.apply') + '</button></div>';
+        '<span class="u-flex-1"></span><button class="btn primary sm" data-tag-apply>' + tr('label.apply') + '</button></div>';
       var pop = openPop(btn, html);
       function bindTagRows() {
         pop.querySelectorAll('input[name="ev-tag"]').forEach(function (r) {
@@ -1398,8 +1398,8 @@
         var row = document.createElement('div');
         row.className = 'term-custom';
         row.style.cssText = 'display:flex;gap:.5rem;margin-bottom:.5rem';
-        row.innerHTML = '<input class="input" data-custom-from maxlength="40" placeholder="' + tr('settings.wordAsIs') + '" style="flex:1" />' +
-          '<input class="input" data-custom-to maxlength="30" placeholder="Word you want instead" style="flex:1" />';
+        row.innerHTML = '<input class="input u-flex-1" data-custom-from maxlength="40" placeholder="' + tr('settings.wordAsIs') + '" />' +
+          '<input class="input u-flex-1" data-custom-to maxlength="30" placeholder="Word you want instead" />';
         rows.appendChild(row);
         var first = row.querySelector('[data-custom-from]');
         if (first) first.focus();
@@ -2003,7 +2003,7 @@
       API.upload(file).then(done).catch(function (err) { toast(err.message || tr('uploadFile.failed')); });
     }
     function uploadBoxHtml(btnLabel) {
-      return '<div class="upload-box"><span>' + tr('upload.dropHere') + '</span><span style="color:var(--ink-3)">' + tr('upload.or') + '</span>' +
+      return '<div class="upload-box"><span>' + tr('upload.dropHere') + '</span><span class="u-c-ink-3">' + tr('upload.or') + '</span>' +
         '<button type="button" class="btn primary sm" data-upload-img>' + btnLabel + '</button></div>';
     }
     function wireUpload(onFile) {
@@ -2037,7 +2037,7 @@
       var sel = (preselected || []).slice();
       openModal(dlgHead(tr('metric.chooseMetrics'), '', true) +
         '<div class="searchbox" style="flex:none;margin-bottom:1rem"><span class="mag">' + I.search + '</span><input class="input" id="cm-q" placeholder="' + tr('metric.searchMetrics') + '" /></div>' +
-        '<div class="scroll-body"><table class="users" style="min-width:0"><thead><tr><th></th><th>' + tr('metric.colMetrics') + '</th><th>' + tr('label.type') + '</th><th>' + tr('label.unit') + '</th></tr></thead>' +
+        '<div class="scroll-body"><table class="users u-minw-0"><thead><tr><th></th><th>' + tr('metric.colMetrics') + '</th><th>' + tr('label.type') + '</th><th>' + tr('label.unit') + '</th></tr></thead>' +
         '<tbody id="cm-body"></tbody></table></div>' +
         '<div class="dlg-foot"><button type="button" class="dlg-back" id="cm-manage">' + tr('clientRecord.manageMetrics') + '</button><span class="spacer"></span>' +
         '<button class="btn primary" id="cm-save" disabled>' + tr('label.save') + '</button></div>', true);
@@ -2083,7 +2083,7 @@
       var frequency = currentRepeat && currentRepeat.indexOf('Every 2 weeks') > -1 ? 'Every 2 weeks'
         : currentRepeat && currentRepeat.indexOf('Monthly') > -1 ? 'Monthly' : 'Weekly';
       openModal(dlgHead(tr('repeatSession.title')) +
-        '<div style="display:grid;gap:1rem">' +
+        '<div class="u-d-grid_gap-1rem">' +
         '<div><label class="field">' + tr('label.repeat') + '</label><select class="input" id="rep-frequency">' +
           optionListLabelledHtml(['Weekly', 'Every 2 weeks', 'Monthly'], frequency, function (value) {
             return value === 'Weekly' ? tr('repeatSession.weekly') : value === 'Monthly' ? tr('repeatSession.monthly') : tr('repeatSession.every2Weeks');
@@ -2092,8 +2092,8 @@
           days.map(function (day) { return '<button type="button" data-day="' + day + '" style="width:auto;min-width:56px;padding:0 .45rem;font-size:.78rem"' + (day === selectedDay ? ' class="on"' : '') + '>' + esc(weekdayLabel(day)) + '</button>'; }).join('') + '</div></div>' +
         '<div><label class="field">' + tr('repeatSession.endsLabel') + '</label><div style="display:grid;gap:.5rem">' +
         '<label style="display:flex;gap:.5rem;align-items:center"><input type="radio" name="rep-end" value="sessions" checked style="accent-color:var(--ev-blue)" /> ' + tr('repeatSession.after') + ' <input class="input" id="rep-count" type="number" min="1" max="52" value="12" style="width:80px" /> <span id="rep-count-word">' + pluralWord(12, 'session') + '</span></label>' +
-        '<label style="display:flex;gap:.5rem;align-items:center"><input type="radio" name="rep-end" value="date" style="accent-color:var(--ev-blue)" /> ' + tr('repeatSession.onDate') + ' <input class="input" id="rep-end-date" type="date" style="width:auto" /></label></div></div>' +
-        '<p id="rep-summary" style="color:var(--ink-2);font-size:.88rem"></p>' +
+        '<label style="display:flex;gap:.5rem;align-items:center"><input type="radio" name="rep-end" value="date" style="accent-color:var(--ev-blue)" /> ' + tr('repeatSession.onDate') + ' <input class="input u-w-auto" id="rep-end-date" type="date" /></label></div></div>' +
+        '<p id="rep-summary" class="u-c-ink-2_fs-_88rem"></p>' +
         '<div class="dlg-foot"><span class="spacer"></span><button class="btn" id="rep-cancel">' + tr('label.cancel') + '</button>' +
         '<button class="btn primary" id="rep-save">' + tr('label.save') + '</button></div></div>');
       function repeatLabel() {
@@ -2146,9 +2146,9 @@
     function blockedTimeModal(editIdx) {
       var existing = editIdx == null ? null : BLOCKED_TIMES[editIdx];
       openModal(dlgHead(existing ? tr('blockedTime.edit') : tr('blockedTime.add')) +
-        '<form id="bt-form" style="display:grid;gap:.9rem">' +
+        '<form id="bt-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('blockedTime.date') + '</label><input class="input" id="bt-date" type="date" value="' + esc(existing ? existing.date : new Date().toISOString().slice(0, 10)) + '" /></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('blockedTime.startTime') + '</label><input class="input" id="bt-from" type="time" value="' + esc(existing ? existing.from : '12:00') + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('blockedTime.startTime') + '</label><input class="input" id="bt-from" type="time" value="' + esc(existing ? existing.from : '12:00') + '" /></div>' +
         '<div><label class="field">' + tr('blockedTime.endTime') + '</label><input class="input" id="bt-to" type="time" value="' + esc(existing ? existing.to : '14:00') + '" /></div></div>' +
         '<div><label class="field">' + tr('blockedTime.reason') + '</label><input class="input" id="bt-reason" placeholder="' + tr('blockedTime.labelPlaceholder') + '" value="' + esc(existing ? existing.reason : '') + '" /></div>' +
         '<div class="set-row"><div class="grow"><b>' + tr('blockedTime.repeatWeekly') + '</b></div><span id="bt-repeat-wrap">' + switchHtml(existing ? !!existing.repeatWeekly : false) + '</span></div>' +
@@ -2177,15 +2177,15 @@
       var existing = editIdx == null ? null : BOOKING_SCHEDULES[editIdx];
       var scheduleDays = existing ? cloneRecord(existing.days || AVAILABILITY) : cloneRecord(AVAILABILITY);
       openModal(dlgHead(existing ? tr('schedule.edit') : tr('schedule.create')) +
-        '<form id="cs-form"><div class="scroll-body" style="display:grid;gap:.9rem">' +
+        '<form id="cs-form"><div class="scroll-body u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('schedule.name') + '</label><input class="input" id="cs-name" placeholder="' + tr('schedule.nameHint') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
         '<div><label class="field">' + tr('pages.availability.timezone') + '</label><select class="input" id="cs-timezone">' +
           optionListHtml(['Africa/Cairo (UTC+2)', 'Asia/Riyadh (UTC+3)', 'Asia/Dubai (UTC+4)'], existing ? existing.timezone : S.bookingTimezone || 'Africa/Cairo (UTC+2)') + '</select></div>' +
         scheduleDays.map(function (day, dayIdx) {
           return '<div class="set-row" style="border-bottom:1px solid var(--line)"><b style="min-width:64px">' + esc(weekdayLabel(day.d)) + '</b>' +
-            '<input class="input" type="time" value="' + day.from + '" style="width:auto" data-schedule-from="' + dayIdx + '" />' +
-            '<span style="color:var(--ink-3)">-</span><input class="input" type="time" value="' + day.to + '" style="width:auto" data-schedule-to="' + dayIdx + '" />' +
-            '<span class="spacer" style="flex:1"></span><span data-schedule-toggle="' + dayIdx + '">' + switchHtml(day.on) + '</span></div>';
+            '<input class="input u-w-auto" type="time" value="' + day.from + '" data-schedule-from="' + dayIdx + '" />' +
+            '<span class="u-c-ink-3">-</span><input class="input u-w-auto" type="time" value="' + day.to + '" data-schedule-to="' + dayIdx + '" />' +
+            '<span class="spacer u-flex-1"></span><span data-schedule-toggle="' + dayIdx + '">' + switchHtml(day.on) + '</span></div>';
         }).join('') +
         '</div><div class="dlg-foot"><span class="spacer"></span><button class="btn" type="button" data-close>' + tr('label.cancel') + '</button>' +
         '<button class="btn primary" type="submit" id="cs-create" disabled>' + (existing ? tr('common.saveChanges') : tr('label.create')) + '</button></div></form>', true);
@@ -2219,7 +2219,7 @@
       var proteinShare = Math.round(targets.p * 4 / totalMacroCalories * 100);
       var carbsShare = Math.round(targets.c * 4 / totalMacroCalories * 100);
       openModal(dlgHead('Generate Meals') +
-        '<div style="display:grid;gap:1rem">' +
+        '<div class="u-d-grid_gap-1rem">' +
         '<div><label class="field">' + tr('generateMeals.targetWeek') + '</label><select class="input" id="gm-week">' + optionListHtml(['This week', 'Next week'], 'This week') + '</select></div>' +
         '<div><label class="field">Macro Goal Priority</label><select class="input" id="gm-priority">' + optionListHtml(['All Macros', 'Protein', 'Calories'], 'All Macros') + '</select></div>' +
         '<div style="display:flex;gap:1.2rem;align-items:center">' +
@@ -2229,7 +2229,7 @@
         '<span><b style="color:var(--macro-p)">●</b> Protein ' + targets.p + ' g</span>' +
         '<span><b style="color:var(--macro-c)">●</b> Carbs ' + targets.c + ' g</span>' +
         '<span><b style="color:var(--macro-f)">●</b> Fat ' + targets.f + ' g</span>' +
-        '<span style="color:var(--ink-2)">' + targets.kcal.toLocaleString('en-US') + ' kcal per day</span></div></div>' +
+        '<span class="u-c-ink-2">' + targets.kcal.toLocaleString('en-US') + ' kcal per day</span></div></div>' +
         '<div class="dlg-foot"><span class="spacer"></span><button class="btn" data-close>' + tr('label.cancel') + '</button>' +
         '<button class="btn primary" id="gm-go">' + tr('usersUi.generate') + '</button></div></div>');
       document.getElementById('gm-go').addEventListener('click', function () {
@@ -2271,7 +2271,7 @@
       };
       var dirty = false;
       openModal(dlgHead(existing ? tr('forum.edit') : tr('forum.create')) +
-        '<form id="forum-form"><div class="scroll-body" style="display:grid;gap:.95rem">' +
+        '<form id="forum-form"><div class="scroll-body u-d-grid_gap-_95rem">' +
         '<div><label class="field">' + tr('forum.coverImage') + '</label>' + uploadBoxHtml(state.coverName || tr('forum.uploadImage')) + '</div>' +
         '<div><label class="field">' + tr('forum.name') + '</label><input class="input" id="forum-name" placeholder="' + tr('forum.nameHint') + '" value="' + esc(state.name) + '" /></div>' +
         '<div><label class="field">' + tr('label.description') + '</label><textarea class="input" id="forum-desc" rows="3" placeholder="' + tr('forum.about') + '">' + esc(state.desc) + '</textarea></div>' +
@@ -2297,7 +2297,7 @@
         if (!dirty) { closeModal(); return; }
         captureDraft();
         openModal(dlgHead(tr('session.discardChangesQ')) +
-          '<p style="color:var(--ink-2)">' + tr('forum.unsaved') + '</p>' +
+          '<p class="u-c-ink-2">' + tr('forum.unsaved') + '</p>' +
           '<div class="dlg-foot"><span class="spacer"></span><button class="btn" id="fd-keep">' + tr('label.cancel') + '</button>' +
           '<button class="btn danger" id="fd-yes">' + tr('session.discardChanges') + '</button></div>');
         document.getElementById('fd-keep').addEventListener('click', function () { createForumModal(editIdx, state); });

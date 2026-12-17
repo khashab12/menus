@@ -1214,6 +1214,9 @@ var ADMIN_LOADERS = {
       MEALPLANS = results[2].rows;
       CARD_LAYOUT = results[3].blocks || [];
       CLIENT_BOOKINGS = (results[4] && results[4].rows) || [];
+      // This is the whole record (every log included): the card must not fetch a
+      // thinner copy and merge it over this one.
+      member.recordLoaded = true;
       CLIENT = member;
       // The card shows this one client, but it must not overwrite the client
       // list: the list is what every other screen navigates with, and replacing
@@ -1840,7 +1843,7 @@ function renderLanding() {
       '</div>' +
       '<p style="font-size:.86rem;color:var(--ink-3);margin-bottom:2rem">' + esc(t('hero.note')) + '</p>' +
 
-      '<h2 style="font-size:1.25rem;margin:0 0 .8rem">' + esc(t('what.title')) + '</h2>' +
+      '<h2 class="u-fs-1_25rem_m-0-0-_8rem">' + esc(t('what.title')) + '</h2>' +
       '<div style="display:grid;gap:.8rem;margin-bottom:2rem">' +
         [1, 2, 3].map(function (n) {
           return '<div class="card" style="padding:1rem"><h3 style="margin:0 0 .3rem;font-size:1rem">' + esc(t('what.' + n + '.title')) + '</h3>' +
@@ -1848,7 +1851,7 @@ function renderLanding() {
         }).join('') +
       '</div>' +
 
-      '<h2 style="font-size:1.25rem;margin:0 0 .8rem">' + esc(t('gets.title')) + '</h2>' +
+      '<h2 class="u-fs-1_25rem_m-0-0-_8rem">' + esc(t('gets.title')) + '</h2>' +
       '<div style="display:grid;gap:.8rem;margin-bottom:2rem">' +
         [1, 2, 3, 4].map(function (n) {
           return '<div><h3 style="margin:0 0 .2rem;font-size:1rem">' + esc(t('gets.' + n + '.title')) + '</h3>' +
@@ -1856,14 +1859,14 @@ function renderLanding() {
         }).join('') +
       '</div>' +
 
-      '<h2 style="font-size:1.25rem;margin:0 0 .8rem">' + esc(t('how.title')) + '</h2>' +
+      '<h2 class="u-fs-1_25rem_m-0-0-_8rem">' + esc(t('how.title')) + '</h2>' +
       '<ol style="margin:0 0 2rem;padding-inline-start:1.2rem;color:var(--ink-2)">' +
         [1, 2, 3].map(function (n) {
-          return '<li style="margin-bottom:.6rem"><strong style="color:var(--ink)">' + esc(t('how.' + n + '.title')) + '</strong><br />' + esc(t('how.' + n + '.body')) + '</li>';
+          return '<li class="u-mb-_6rem"><strong style="color:var(--ink)">' + esc(t('how.' + n + '.title')) + '</strong><br />' + esc(t('how.' + n + '.body')) + '</li>';
         }).join('') +
       '</ol>' +
 
-      '<h2 style="font-size:1.25rem;margin:0 0 .8rem">' + esc(t('faq.title')) + '</h2>' +
+      '<h2 class="u-fs-1_25rem_m-0-0-_8rem">' + esc(t('faq.title')) + '</h2>' +
       '<div style="margin-bottom:2rem">' +
         faqKeys.map(function (n) {
           return '<details style="border-top:1px solid var(--line);padding:.7rem 0">' +

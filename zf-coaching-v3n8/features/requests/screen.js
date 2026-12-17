@@ -259,16 +259,16 @@ function lifeSettingsCard(s) {
     return '<div><label class="field" for="' + id + '">' + esc(label) + '</label><input class="input" id="' + id + '" value="' + esc(value || '') + '" placeholder="' + esc(ph || '') + '" /></div>';
   }
   return '<div class="card" data-life-settings><h3>' + esc(rt('settingsTitle')) + '</h3>' +
-    '<p style="color:var(--ink-2);font-size:.9rem;margin:.5rem 0 1rem">' + esc(rt('settingsHint')) + '</p>' +
-    '<div style="display:grid;gap:.8rem">' +
+    '<p class="u-c-ink-2_fs-_9rem_m-_5rem-0-1rem">' + esc(rt('settingsHint')) + '</p>' +
+    '<div class="u-d-grid_gap-_8rem">' +
       '<div class="grid c2">' + rqNum('set-life-notice', s.renewal_notice_days, 7, rt('noticeDays'), rt('noticeDaysHint')) + rqNum('set-life-grace', s.grace_days, 3, rt('graceDays'), rt('graceDaysHint')) + '</div>' +
       '<label class="kv" style="cursor:pointer"><span>' + esc(rt('autoLock')) + '</span><input type="checkbox" id="set-life-autolock"' + (autoOn ? ' checked' : '') + ' /></label>' +
-      '<div class="ev-eyebrow" style="margin-top:.3rem">' + esc(rt('whereToPay')) + '</div>' +
+      '<div class="ev-eyebrow u-mt-_3rem">' + esc(rt('whereToPay')) + '</div>' +
       text('set-pay-method', s.payment_method, rt('payMethod'), rt('payMethodPh')) +
       text('set-pay-account', s.payment_account, rt('payAccount'), '01000000000') +
       text('set-pay-business', s.payment_business, rt('payName'), '') +
     '</div>' +
-    '<button class="btn primary" style="margin-top:.9rem" type="button" data-life-save>' + esc(rt('save')) + '</button></div>';
+    '<button class="btn primary u-mt-_9rem" type="button" data-life-save>' + esc(rt('save')) + '</button></div>';
 }
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest && ev.target.closest('[data-life-save]');

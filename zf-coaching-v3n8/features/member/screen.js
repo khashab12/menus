@@ -93,7 +93,7 @@
     function memberSidebar() {
       var h = '<aside class="member-nav">' +
         '<div class="brand" style="padding:1.1rem 1.1rem .4rem"><div class="brand-mark">ZF</div><div><div class="brand-name" style="font-size:1.08rem">ZF Coaching</div><div class="brand-sub">' + tr('nav.memberApp') + '</div></div></div>' +
-        '<nav class="side-nav" style="margin-top:.4rem">';
+        '<nav class="side-nav u-mt-_4rem">';
       var member = currentMember();
       MEMBER_SECTIONS.forEach(function (sec) {
         var subs = sec.subs.filter(function (s) {
@@ -128,7 +128,7 @@
         '</div>' +
         '<div class="side-user"><div class="avatar blue" style="overflow:hidden">' +
         (member && member.photo ? '<img ' + zfImgAttr(member.photo) + ' alt="" style="width:100%;height:100%;object-fit:cover" />' : initials(member ? member.n : tr('label.member'))) +
-        '</div><div style="min-width:0"><div class="nm">' + esc(member ? member.n : tr('label.member')) + '</div><div class="rl">' + esc(member ? (member.e || tr('nav.noEmailOnFile')) : '') + '</div></div>' +
+        '</div><div class="u-minw-0"><div class="nm">' + esc(member ? member.n : tr('label.member')) + '</div><div class="rl">' + esc(member ? (member.e || tr('nav.noEmailOnFile')) : '') + '</div></div>' +
         '<button class="btn ghost sm" data-logout title="' + tr('nav.signOut') + '" aria-label="' + tr('nav.signOut') + '" style="margin-left:auto;min-height:2.75rem;min-width:2.75rem">' + I.logout + '</button></div></aside>';
       return h;
     }
@@ -177,7 +177,7 @@
       if (!MEMBER_REMINDERS || !MEMBER_REMINDERS.length) return '';
       var rows = MEMBER_REMINDERS.map(function (r) {
         return '<div class="kv"><span><strong>' + esc(r.n) + '</strong>' +
-          (r.detail ? '<br /><small style="color:var(--ink-3)">' + esc(r.detail) + '</small>' : '') + '</span>' +
+          (r.detail ? '<br /><small class="u-c-ink-3">' + esc(r.detail) + '</small>' : '') + '</span>' +
           '<button class="btn ghost sm" type="button" data-reminder-done="' + esc(r.id) + '">' + tr('label.done') + '</button></div>';
       }).join('');
       var pushLine = MEMBER_PUSH_ON
@@ -185,7 +185,7 @@
         : '<p class="file-pick-help">' + tr('remindersCard.wantNotifications') + '</p>' +
           '<button class="btn sm" type="button" data-enable-push>' + tr('remindersCard.turnOn') + '</button>';
       return '<div class="card" style="border-color:var(--ev-blue);margin-bottom:1rem" data-reminders-card>' +
-        '<h3 style="margin-bottom:.4rem">' + tr('remindersCard.fromCoach') + '</h3>' + rows + pushLine + '</div>';
+        '<h3 class="u-mb-_4rem">' + tr('remindersCard.fromCoach') + '</h3>' + rows + pushLine + '</div>';
     }
     function zfUrlB64ToBytes(value) {
       var s = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
@@ -228,7 +228,7 @@
     function zfCheckinBanner() {
       if (!MEMBER_CHECKIN) return '';
       return '<div class="card" style="border-color:var(--ev-blue);margin-bottom:1rem" data-checkin-banner>' +
-        '<h3 style="margin-bottom:.35rem">' + tr('checkinBanner.ready') + '</h3>' +
+        '<h3 class="u-mb-_35rem">' + tr('checkinBanner.ready') + '</h3>' +
         '<p style="color:var(--ink-2);font-size:.9rem;margin-bottom:.7rem">' + tr('checkinBanner.hint') + '</p>' +
         '<button class="btn primary sm" type="button" data-open-checkin>' + tr('checkinBanner.start') + '</button></div>';
     }
@@ -236,7 +236,7 @@
       if (typeof closeFlyouts === 'function') closeFlyouts();
       // Only the owner, jumping into a member's view from the console, gets a way
       // back. A real client never sees a door to the admin console.
-      var back = (S.fromAdmin && S.accountRole !== 'member') ? '<button class="btn" data-back-admin style="margin-bottom:1rem">' + tr('memberPreview.backToAdmin') + '</button>' : '';
+      var back = (S.fromAdmin && S.accountRole !== 'member') ? '<button class="btn u-mb-1rem" data-back-admin>' + tr('memberPreview.backToAdmin') + '</button>' : '';
       app.innerHTML = '<div class="shell">' + memberSidebar() +
         '<div class="main"><div class="topbar"><button class="btn ghost sm" data-menu="member" aria-label="' + tr('nav.openMenu') + '" style="min-height:2.75rem;min-width:2.75rem">' + I.menu + '</button><strong>ZF Coaching</strong>' +
           '<span style="margin-inline-start:auto;display:flex;gap:.35rem;align-items:center">' +
@@ -333,7 +333,8 @@
       return '<div class="page-head"><div><h1>' + t + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div>' +
         '<div class="spacer"></div>' +
         ((S.memberPage || 'home') === 'home' ? '' : '<button class="btn sm" type="button" data-back-member>' + tr('label.back') + '</button>') +
-        '<button class="ev-icon-btn" type="button" data-logout title="' + tr('nav.signOut') + '" aria-label="' + tr('nav.signOut') + '">' + I.logout + '</button>' +
+        // (The sign-out button that sat here too is gone: it is in the sidebar on
+        // a computer and in the menu on a phone, and one place is enough.)
         '</div>';
     }
     // A finished exercise: a check drawn in green, the same width done or not so
@@ -441,9 +442,9 @@
     }
 
     function ringCard(title, big, small, pct, color) {
-      return '<div class="card" style="text-align:center"><div style="font-weight:700;color:var(--ink-2);font-size:.88rem">' + title + '</div>' +
-      '<div class="zf-num" style="font-size:2rem;font-weight:800;margin:.4rem 0 .1rem">' + big + '</div><div style="color:var(--ink-3);font-size:.85rem">' + small + '</div>' +
-      '<div class="progress-track" style="margin-top:.8rem"><div class="progress-fill" style="width:' + pct + '%' + (color ? ';background:' + color : '') + '"></div></div></div>';
+      return '<div class="card u-ta-center"><div style="font-weight:700;color:var(--ink-2);font-size:.88rem">' + title + '</div>' +
+      '<div class="zf-num" style="font-size:2rem;font-weight:800;margin:.4rem 0 .1rem">' + big + '</div><div class="u-c-ink-3_fs-_85rem">' + small + '</div>' +
+      '<div class="progress-track u-mt-_8rem"><div class="progress-fill" style="width:' + pct + '%' + (color ? ';background:' + color : '') + '"></div></div></div>';
     }
 
     function memberContent(id) {
@@ -517,10 +518,10 @@
       var isRestDay = restDay.show && !hasSession;
       return mHead(tr('memberHome.title'), tr('memberHome.goodMorning') + ' ' + esc(member.n.split(' ')[0]) + ' ' + tr('label.hereIsYourDayAtAGlance')) +
       renewStrip() +
-      (isRestDay ? '<div class="card" style="margin-bottom:1rem;border-left:4px solid var(--blue)"><h3 style="margin-bottom:.3rem">' + tr('memberHome.restDay') + '</h3>' +
-        '<p style="color:var(--ink-2);font-size:.92rem">' + esc(restDay.message === 'Rest day. Recover, eat well and come back stronger tomorrow.' ? tr('api.restDayMessage') : restDay.message) + '</p></div>' : '') +
+      (isRestDay ? '<div class="card" style="margin-bottom:1rem;border-left:4px solid var(--blue)"><h3 class="u-mb-_3rem">' + tr('memberHome.restDay') + '</h3>' +
+        '<p class="u-c-ink-2_fs-_92rem">' + esc(restDay.message === 'Rest day. Recover, eat well and come back stronger tomorrow.' ? tr('api.restDayMessage') : restDay.message) + '</p></div>' : '') +
       homeHero(member, foodTotals, todayActivity) +
-      '<div class="grid c2" style="margin-top:1rem">' +
+      '<div class="grid c2 u-mt-1rem">' +
         (isRestDay ? '<div class="card"><h3>' + tr('label.today') + '</h3><p style="color:var(--ink-2);margin:.4rem 0 0">' + tr('memberHome.noSessionToday') + '</p></div>'
         : '<div class="card"><h3>' + tr('label.todaySWorkout') + '</h3><p style="color:var(--ink-2);margin:.4rem 0 1rem">' +
         esc(member.lw ? member.lw.plan : tr('memberHome.noPlanAssigned')) +
@@ -536,7 +537,7 @@
               '<button class="btn ghost sm" data-act-m="food-edit" data-i="' + entryIdx + '">' + tr('label.edit') + '</button>' +
               '<button class="btn ghost sm" data-act-m="food-delete" data-i="' + entryIdx + '">' + tr('label.delete') + '</button></span></div>';
           }).join('') : '<p class="detail-copy">' + tr('memberHome.noMealsLogged') + '</p>') +
-        '<button class="btn" style="margin-top:1rem" data-member="add-diet">' + tr('label.addDietEntry') + '</button></div>' +
+        '<button class="btn u-mt-1rem" data-member="add-diet">' + tr('label.addDietEntry') + '</button></div>' +
       '</div>' +
       '<div class="section-label">' + tr('memberHome.quickAccess') + '</div><div class="app-grid">' +
         [tr('count.recipes'), 'strength', 'scanner', 'weight', 'water', 'quizzes'].map(function (pid) {
@@ -561,7 +562,7 @@
       ];
       return mHead(tr('label.features'), tr('memberFeatures.allIncluded')) +
       '<div class="grid c3">' + feats.map(function (f) {
-        return '<div class="card"><span class="icon-tile" style="margin-bottom:.7rem">' + ic('check') + '</span><h3>' + f[0] + '</h3><p style="color:var(--ink-2);font-size:.9rem;margin-top:.3rem">' + f[1] + '</p></div>';
+        return '<div class="card"><span class="icon-tile u-mb-_7rem">' + ic('check') + '</span><h3>' + f[0] + '</h3><p style="color:var(--ink-2);font-size:.9rem;margin-top:.3rem">' + f[1] + '</p></div>';
       }).join('') + '</div>';
     }
 
@@ -570,12 +571,12 @@
       var session = member.tracking.workoutSession || [];
       var done = session.filter(function (exercise) { return exercise.done; }).length;
       return '<div class="card" style="margin-top:1rem;border-left:4px solid var(--green-dark, #1da463)">' +
-        '<h3 style="margin-bottom:.3rem">' + tr('label.todaySSessionIsDone') + '</h3>' +
+        '<h3 class="u-mb-_3rem">' + tr('label.todaySSessionIsDone') + '</h3>' +
         '<p style="color:var(--ink-2);font-size:.92rem;margin:.2rem 0 .7rem">' + tr('label.youFinished') + ' ' + done + ' ' + tr('label.of') + ' ' + session.length +
         ' ' + tr('label.exercisesOn') + ' ' + fmtDate(member.tracking.sessionClosedOn) + tr('label.itIsSavedToYourHistoryAndYouCanStartAFreshSessionTomorrow') + '</p>' +
         session.map(function (exercise) {
           return '<div class="kv"><span>' + doneMark(exercise.done) + esc(exercise.name) +
-            '<br /><small style="color:var(--ink-3)">' + exercise.sets + ' ' + tr('label.setsTimes') + ' ' + countLabel(exercise.reps, 'rep') +
+            '<br /><small class="u-c-ink-3">' + exercise.sets + ' ' + tr('label.setsTimes') + ' ' + countLabel(exercise.reps, 'rep') +
             (exercise.load ? ' · ' + esc(exercise.load) : '') + '</small></span>' +
             '<span class="badge ' + (exercise.done ? 'green' : 'grey') + '">' + (exercise.done ? tr('label.done') : tr('sessionLog.notDone')) + '</span></div>';
         }).join('') + '</div>';
@@ -590,14 +591,14 @@
       // yesterday is told why it is gone rather than left wondering.
 
       var comments = (member.messages || []).filter(function (message) { return message.author === 'member'; }).slice(-3).reverse();
-      return '<div class="card" style="margin-top:1rem"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">' +
-        '<h3 style="flex:1;margin:0">' + tr('memberWorkoutControls.ownNotes') + '</h3>' +
+      return '<div class="card u-mt-1rem"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap">' +
+        '<h3 class="u-flex-1_m-0">' + tr('memberWorkoutControls.ownNotes') + '</h3>' +
         (canCustomize ? '<button class="btn sm primary" data-act-m="custom-workout-add">' + tr('label.addMyOwnSession') + '</button>' : '') + '</div>' +
         (canComment
-          ? '<div style="display:flex;gap:.5rem;margin-top:.7rem"><input class="input" id="wc-text" placeholder="' + tr('memberWorkoutControls.howDidItGo') + '" style="flex:1" />' +
+          ? '<div style="display:flex;gap:.5rem;margin-top:.7rem"><input class="input u-flex-1" id="wc-text" placeholder="' + tr('memberWorkoutControls.howDidItGo') + '" />' +
             '<button class="btn primary sm" data-act-m="workout-comment-save">' + tr('label.send') + '</button></div>'
           : '<p style="color:var(--ink-2);font-size:.9rem;margin-top:.6rem">' + tr('memberWorkoutControls.commentsOff') + '</p>') +
-        (comments.length ? '<div style="margin-top:.7rem">' + comments.map(function (message) {
+        (comments.length ? '<div class="u-mt-_7rem">' + comments.map(function (message) {
           return '<div class="kv"><span style="font-size:.88rem">' + esc(message.body) + '</span><span style="font-size:.78rem;color:var(--ink-3)">' + fmtDate(String(message.when).slice(0, 10)) + '</span></div>';
         }).join('') + '</div>' : '') +
         '</div>';
@@ -682,17 +683,17 @@
       var seconds = restSecondsFor(member);
       var shown = state.remaining == null ? seconds : state.remaining;
       var auto = !(member.clientSettings && member.clientSettings.autoRestTimer === false);
-      return '<div class="card" style="margin-top:1rem"><div style="display:flex;gap:.9rem;align-items:center;flex-wrap:wrap">' +
-        '<div><h3 style="margin:0">' + tr('rest.timer') + '</h3><small style="color:var(--ink-3)" id="rest-note">' +
+      return '<div class="card u-mt-1rem"><div style="display:flex;gap:.9rem;align-items:center;flex-wrap:wrap">' +
+        '<div><h3 style="margin:0">' + tr('rest.timer') + '</h3><small class="u-c-ink-3" id="rest-note">' +
           (state.running ? tr('label.resting') : shown <= 0 ? tr('rest.over') : state.paused ? tr('label.paused') : tr('label.ready')) + '</small></div>' +
         '<div id="rest-clock" style="font-size:1.7rem;font-weight:800;letter-spacing:.02em">' + restClockText(shown) + '</div>' +
-        '<span style="flex:1"></span>' +
+        '<span class="u-flex-1"></span>' +
         '<button class="btn primary sm" data-act-m="rest-start"' + (state.running ? ' disabled' : '') + '>' +
           (state.running ? tr('label.resting') : state.paused ? tr('label.resume') : tr('rest.start')) + '</button>' +
         '<button class="btn sm" data-act-m="rest-pause"' + (state.running ? '' : ' disabled') + '>' + tr('label.pause') + '</button>' +
         '<button class="btn ghost sm" data-act-m="rest-plus">' + tr('label.15s') + '</button>' +
         '<button class="btn ghost sm" data-act-m="rest-reset">' + tr('label.reset') + '</button>' +
-        '</div><small style="color:var(--ink-3)">' + seconds + ' ' + tr('rest.secondsBetweenSets') + ' ' +
+        '</div><small class="u-c-ink-3">' + seconds + ' ' + tr('rest.secondsBetweenSets') + ' ' +
           (auto ? tr('rest.startsItself') : tr('rest.autoOff')) + '</small></div>';
     }
 
@@ -726,11 +727,11 @@
             : tr('memberWorkout.currentSession')) +
       '</div>' +
       (member.tracking.sessionClosedOn === todayStr() ? closedSessionCard(member) : '') +
-      '<div class="card" style="margin-top:1rem' + (member.tracking.sessionClosedOn === todayStr() ? ';display:none' : '') + '"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><h3 style="flex:1">' + tr('label.todayComma') + ' ' + esc((member.lw && member.lw.plan) || tr('label.yourWorkout')) + '</h3>' +
+      '<div class="card" style="margin-top:1rem' + (member.tracking.sessionClosedOn === todayStr() ? ';display:none' : '') + '"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap"><h3 class="u-flex-1">' + tr('label.todayComma') + ' ' + esc((member.lw && member.lw.plan) || tr('label.yourWorkout')) + '</h3>' +
       '<button class="btn sm" data-act-m="session-exercise-add">' + tr('label.addExercise') + '</button></div>' +
       (session.length ? session.map(function (exercise, exerciseIdx) {
         return '<div class="kv"><span>' + doneMark(exercise.done, 'ex-' + exerciseIdx) + esc(exercise.name) +
-          '<br /><small style="color:var(--ink-3)">' + exercise.sets + ' ' + tr('label.setsTimes') + ' ' + exercise.reps + ' ' + tr('memberWorkout.repsDot') + ' ' + esc(exercise.load) + '</small></span>' +
+          '<br /><small class="u-c-ink-3">' + exercise.sets + ' ' + tr('label.setsTimes') + ' ' + exercise.reps + ' ' + tr('memberWorkout.repsDot') + ' ' + esc(exercise.load) + '</small></span>' +
           '<span><button class="btn ghost sm" data-act-m="session-exercise-edit" data-i="' + exerciseIdx + '">' + tr('label.edit') + '</button>' +
           '<button class="btn ghost sm" data-act-m="session-exercise-delete" data-i="' + exerciseIdx + '">' + tr('label.delete') + '</button>' +
           '<button class="btn sm" data-act-m="ex-done" data-i="' + exerciseIdx + '">' + (exercise.done ? tr('label.undo') : tr('memberWorkout.markDone')) + '</button></span></div>';
@@ -744,9 +745,9 @@
       (function () {
         var added = (member.workoutCalendar || []).slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); }).slice(0, 6);
         if (!added.length) return '';
-        return '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('memberWorkout.onYourCalendar') + '</h3>' +
+        return '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('memberWorkout.onYourCalendar') + '</h3>' +
           added.map(function (day, dayIdx) {
-            return '<div class="kv"><span><strong>' + esc(day.n) + '</strong><br /><small style="color:var(--ink-3)">' +
+            return '<div class="kv"><span><strong>' + esc(day.n) + '</strong><br /><small class="u-c-ink-3">' +
               fmtDate(day.date) + ' · ' + esc(day.status || tr('label.planned')) + '</small></span><span>' +
               '<button class="btn ghost sm" data-act-m="custom-workout-edit" data-i="' + (member.workoutCalendar.indexOf(day)) + '">' + tr('label.edit') + '</button>' +
               '<button class="btn ghost sm" data-act-m="custom-workout-delete" data-i="' + (member.workoutCalendar.indexOf(day)) + '">' + tr('label.delete') + '</button></span></div>';
@@ -762,7 +763,7 @@
       if (!todayFood.length) return '<p class="detail-copy">' + tr('memberHome.noMealsLogged') + '</p>';
       return todayFood.map(function (entry) {
         var entryIdx = member.foodJournal.indexOf(entry);
-        return '<div class="kv"><span>' + esc(entry.n) + '<br /><small style="color:var(--ink-3)">' + esc(entry.meal) +
+        return '<div class="kv"><span>' + esc(entry.n) + '<br /><small class="u-c-ink-3">' + esc(entry.meal) +
           ' ' + tr('macro.dotP') + ' ' + entry.p + tr('macro.gC') + ' ' + entry.c + tr('macro.gF') + ' ' + entry.f + 'g</small></span>' +
           '<span><b>' + entry.kcal + ' ' + tr('label.kcal') + '</b> ' +
           '<button class="btn ghost sm" data-act-m="food-edit" data-i="' + entryIdx + '">' + tr('label.edit') + '</button>' +
@@ -787,28 +788,28 @@
           '<div class="macro"><div class="v">' + totals.p + ' ' + tr('label.gram') + '</div><div class="l">' + tr('label.proteinSlash') + ' ' + targets.p + ' ' + tr('label.gram') + '</div></div>' +
           '<div class="macro"><div class="v">' + totals.c + ' ' + tr('label.gram') + '</div><div class="l">' + tr('label.carbsSlash') + ' ' + targets.c + ' ' + tr('label.gram') + '</div></div>' +
           '<div class="macro"><div class="v">' + totals.f + ' ' + tr('label.gram') + '</div><div class="l">' + tr('label.fatSlash') + ' ' + targets.f + ' ' + tr('label.gram') + '</div></div></div>' +
-          '<div class="progress-track" style="margin-top:.9rem"><div class="progress-fill" style="width:' +
+          '<div class="progress-track u-mt-_9rem"><div class="progress-fill" style="width:' +
           Math.min(100, Math.round(totals.kcal / Math.max(1, targets.kcal) * 100)) + '%"></div></div>' +
           '<p style="text-align:center;color:var(--ink-3);font-size:.82rem;margin-top:.4rem">' + tr('memberDiet.macrosToday') + '</p></div>' +
         ringCard(tr('memberDiet.mealsLogged'), String(todayFood.length), tr('label.entriesToday'), Math.min(100, todayFood.length * 25)) +
         ringCard(tr('label.water'), arNum(litres(todayWaterMl(member), 2) || 0) + ' ' + tr('label.l'), (litres(member.tracking.waterGoalMl, 1) === null ? tr('label.noDailyGoalSet') : tr('label.of') + ' ' + arNum(litres(member.tracking.waterGoalMl, 1)) + ' ' + tr('memberHome.litersGoal')),
           Math.min(100, Math.round((safeNum(todayWaterMl(member)) || 0) / Math.max(1, safeNum(member.tracking.waterGoalMl) || 1) * 100)), 'var(--water)') +
       '</div>' +
-      '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.4rem">' + tr('label.todaySMeals') + '</h3>' + mealRows() +
-      '<button class="btn primary" style="margin-top:1rem" data-member="add-diet">' + tr('label.addDietEntry') + '</button> ' +
+      '<div class="card u-mt-1rem"><h3 class="u-mb-_4rem">' + tr('label.todaySMeals') + '</h3>' + mealRows() +
+      '<button class="btn primary u-mt-1rem" data-member="add-diet">' + tr('label.addDietEntry') + '</button> ' +
       '<button class="btn" data-member="recipes">' + tr('memberDiet.browseRecipes') + '</button></div>';
     }
 
     function mAddDiet() {
       var opts = RECIPES.map(function (r) { return '<option value="' + esc(r.n) + '">' + esc(r.n) + '-' + r.kcal + ' ' + tr('label.kcal') + '</option>'; }).join('');
       return mHead(tr('memberNav.addDietEntry'), tr('memberDiet.logFromDatabase')) +
-      '<div class="card" style="max-width:640px"><form id="diet-form" style="display:grid;gap:.9rem">' +
+      '<div class="card u-maxw-640px"><form id="diet-form" class="u-d-grid_gap-_9rem">' +
       '<div><label class="field">' + tr('label.meal') + '</label><select class="input" id="de-meal"><option>' + tr('label.breakfast') + '</option><option>' + tr('label.lunch') + '</option><option>' + tr('label.dinner') + '</option><option>' + tr('label.snack') + '</option></select></div>' +
       '<div><label class="field">' + tr('label.recipe') + '</label><select class="input" id="de-recipe">' + opts + '</select></div>' +
       '<div><label class="field">' + tr('memberDiet.orType') + '</label><input class="input" id="de-custom" placeholder="' + tr('memberDiet.foodHint') + '" /></div>' +
       '<div><label class="field">' + tr('memberDiet.portion') + '</label><input class="input" id="de-grams" type="number" value="100" min="1" /></div>' +
       '<button class="btn primary" type="submit">' + tr('foodJournal.addEntry') + '</button></form></div>' +
-      '<div class="card" style="margin-top:1rem;max-width:640px"><h3 style="margin-bottom:.4rem">' + tr('memberDiet.loggedToday') + '</h3>' + mealRows() + '</div>';
+      '<div class="card" style="margin-top:1rem;max-width:640px"><h3 class="u-mb-_4rem">' + tr('memberDiet.loggedToday') + '</h3>' + mealRows() + '</div>';
     }
 
     function mSleep() {
@@ -828,11 +829,11 @@
         ringCard(tr('memberSleep.deep'), durationLabel(latest.deepMinutes), tr('memberUi.percentOfNight', { count: Math.round(latest.deepMinutes / Math.max(1, latest.hours * 60) * 100) }),
           Math.min(100, latest.deepMinutes)) +
       '</div>' +
-      '<div class="card" style="margin-top:1rem"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><h3 style="flex:1">' + tr('memberSleep.log') + '</h3>' +
+      '<div class="card u-mt-1rem"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap"><h3 class="u-flex-1">' + tr('memberSleep.log') + '</h3>' +
       '<button class="btn sm primary" data-act-m="sleep-add">' + tr('label.addSleepEntry') + '</button></div>' +
       member.tracking.sleepLog.slice().reverse().map(function (entry) {
         var entryIdx = member.tracking.sleepLog.indexOf(entry);
-        return '<div class="kv"><span><strong>' + fmtDate(entry.date) + '</strong><br /><small style="color:var(--ink-3)">' + tr('label.score') + ' ' + entry.score +
+        return '<div class="kv"><span><strong>' + fmtDate(entry.date) + '</strong><br /><small class="u-c-ink-3">' + tr('label.score') + ' ' + entry.score +
           ' ' + tr('memberSleep.deepDot') + ' ' + durationLabel(entry.deepMinutes) + ' ' + tr('memberSleep.remDot') + ' ' + durationLabel(entry.remMinutes) + '</small></span>' +
           '<span><b>' + durationLabel(Math.round(entry.hours * 60)) + '</b> ' +
           '<button class="btn ghost sm" data-act-m="sleep-edit" data-i="' + entryIdx + '">' + tr('label.edit') + '</button>' +
@@ -842,7 +843,7 @@
         [[tr('label.awake'), latest.awakeMinutes], [tr('label.rem'), latest.remMinutes], [tr('label.light'), latest.lightMinutes], [tr('label.deep'), latest.deepMinutes]].map(function (stage) {
           var pct = Math.round(stage[1] / Math.max(1, latest.hours * 60) * 100);
           return '<div class="kv"><span>' + stage[0] + '</span><b>' + durationLabel(stage[1]) + '</b></div>' +
-            '<div class="progress-track" style="margin-bottom:.4rem"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
+            '<div class="progress-track u-mb-_4rem"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
         }).join('') + '</div>';
     }
 
@@ -875,7 +876,7 @@
         statCard(tr('label.change'), '<bdi dir="ltr">' + (latest.kg - first.kg).toFixed(1) + '</bdi> ' + tr('label.kg'), tr('memberWeight.since') + ' ' + fmtDate(first.date)) +
         statCard(tr('potential.goal'), goalKg == null ? '-' : goalKg + ' ' + tr('label.kg'), goalKg == null ? tr('memberWeight.noGoalYet') : Math.abs(latest.kg - goalKg).toFixed(1) + ' ' + tr('memberWeight.kgToGo')) +
       '</div>' +
-      '<div class="card" style="margin-top:1rem"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><h3 style="flex:1">' + tr('memberWeight.history') + '</h3>' +
+      '<div class="card u-mt-1rem"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap"><h3 class="u-flex-1">' + tr('memberWeight.history') + '</h3>' +
       '<button class="btn sm" data-act-m="weight-goal-edit">' + tr('goal.edit') + '</button></div>' +
       '<svg viewBox="0 0 360 100" style="width:100%;height:auto;overflow:visible" role="img" aria-label="' + tr('memberWeight.chart') + '">' +
       '<line x1="0" y1="90" x2="360" y2="90" stroke="var(--line)" />' +
@@ -894,8 +895,8 @@
           '<button class="btn ghost sm" data-act-m="weight-delete" data-i="' + entryIdx + '">' + tr('label.delete') + '</button></span></div>';
       }).join('') +
       '<form id="weight-form" style="display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap">' +
-      '<input class="input" id="w-date" type="date" value="' + todayStr() + '" style="width:auto" />' +
-      '<input class="input" id="w-val" type="number" step="0.1" placeholder="' + tr('memberWeight.addWeight') + '" style="flex:1;min-width:200px" required />' +
+      '<input class="input u-w-auto" id="w-date" type="date" value="' + todayStr() + '" />' +
+      '<input class="input u-flex-1_minw-200px" id="w-val" type="number" step="0.1" placeholder="' + tr('memberWeight.addWeight') + '" required />' +
       '<button class="btn primary" type="submit">' + tr('memberWeight.logWeight') + '</button></form></div>';
     }
 
@@ -949,7 +950,7 @@
       '<button class="btn" data-act-m="water-custom">' + tr('memberWater.customAmount') + '</button>' +
       '<button class="btn" data-act-m="water-goal-edit">' + tr('goal.edit') + '</button>' +
       '<button class="btn" data-act-m="water-reset">' + tr('label.reset') + '</button></div>' +
-      '<div style="text-align:start;margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('member.waterLog') + '</h3>' +
+      '<div style="text-align:start;margin-top:1rem"><h3 class="u-mb-_5rem">' + tr('member.waterLog') + '</h3>' +
       member.tracking.waterLog.slice().reverse().map(function (entry) {
         var entryIdx = member.tracking.waterLog.indexOf(entry);
         return '<div class="kv"><span>' + fmtDate(entry.date) + '</span><span><b>' + entry.ml + ' ' + tr('label.ml') + '</b> ' +
@@ -971,7 +972,7 @@
         ringCard(tr('label.distance'), tr('memberUi.km', { count: today.distanceKm }), tr('memberActivity.walkingRunning'), Math.min(100, Math.round(today.distanceKm / 9 * 100))) +
         ringCard(tr('memberActivity.activeMinutes'), countLabel(today.activeMinutes, 'minute'), tr('label.of90MinGoal'), Math.min(100, Math.round(today.activeMinutes / 90 * 100))) +
       '</div>' +
-      '<div class="card" style="margin-top:1rem"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><h3 style="flex:1">' + tr('memberActivity.log') + '</h3>' +
+      '<div class="card u-mt-1rem"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap"><h3 class="u-flex-1">' + tr('memberActivity.log') + '</h3>' +
       '<button class="btn sm" data-act-m="activity-goal-edit">' + tr('member.editStepGoal') + '</button>' +
       (member.clientSettings.logActivities === false
         ? '<span class="badge grey">' + tr('memberActivity.loggingOff') + '</span>'
@@ -979,13 +980,13 @@
       member.tracking.activityLog.slice().reverse().map(function (entry) {
         var entryIdx = member.tracking.activityLog.indexOf(entry);
         var pct = Math.min(100, Math.round(entry.steps / Math.max(1, member.tracking.activityGoalSteps) * 100));
-        return '<div class="kv"><span><strong>' + fmtDate(entry.date) + '</strong><br /><small style="color:var(--ink-3)">' +
+        return '<div class="kv"><span><strong>' + fmtDate(entry.date) + '</strong><br /><small class="u-c-ink-3">' +
           entry.distanceKm + ' ' + tr('memberActivity.kmDot') + ' ' + entry.activeMinutes + ' ' + tr('label.activeMin') + '</small></span>' +
           '<span><b>' + arNum(entry.steps) + ' ' + tr('forums.stepsWord') + '</b> ' +
           (member.clientSettings.logActivities === false ? '' :
             '<button class="btn ghost sm" data-act-m="activity-edit" data-i="' + entryIdx + '">' + tr('label.edit') + '</button>' +
             '<button class="btn ghost sm" data-act-m="activity-delete" data-i="' + entryIdx + '">' + tr('label.delete') + '</button>') + '</span></div>' +
-          '<div class="progress-track" style="margin-bottom:.35rem"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
+          '<div class="progress-track u-mb-_35rem"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
       }).join('') + '</div>';
     }
 
@@ -1020,20 +1021,20 @@
       var coachNote = (member.clientSettings && member.clientSettings.highlightNote) || '';
       return mHead(tr('memberInsights.title'), tr('memberInsights.subtitle')) +
       '<div class="grid c2">' +
-      '<div class="card"><h3>' + tr('memberInsights.progressInsight') + '</h3><p style="color:var(--ink-2);margin-top:.4rem">' + weightLine + ' ' + proteinLine + '</p></div>' +
-      '<div class="card"><h3>' + (coachNote ? tr('memberInsights.fromCoach') : tr('memberInsights.yourLastTest')) + '</h3><p style="color:var(--ink-2);margin-top:.4rem">' +
+      '<div class="card"><h3>' + tr('memberInsights.progressInsight') + '</h3><p class="u-c-ink-2_mt-_4rem">' + weightLine + ' ' + proteinLine + '</p></div>' +
+      '<div class="card"><h3>' + (coachNote ? tr('memberInsights.fromCoach') : tr('memberInsights.yourLastTest')) + '</h3><p class="u-c-ink-2_mt-_4rem">' +
         (coachNote ? esc(coachNote) : testLine) + '</p>' +
-      '<button class="btn" style="margin-top:.9rem" data-member="strength">' + tr('memberInsights.openStrengthTest') + '</button></div></div>';
+      '<button class="btn u-mt-_9rem" data-member="strength">' + tr('memberInsights.openStrengthTest') + '</button></div></div>';
     }
 
     function mScanner() {
       return mHead(tr('memberNav.nutritionScanner'), tr('memberScanner.subtitle')) +
-      '<div class="card" style="max-width:640px"><form id="scan-form" style="display:grid;gap:.85rem">' +
+      '<div class="card u-maxw-640px"><form id="scan-form" class="u-d-grid_gap-_85rem">' +
       '<div><label class="field" for="scan-photo">' + tr('memberScanner.photo') + '</label>' +
       '<input class="input" id="scan-photo" type="file" accept="image/*" capture="environment" /></div>' +
       '<div><label class="field" for="scan-name">' + tr('memberScanner.whatAte') + '</label>' +
       '<input class="input" id="scan-name" placeholder="' + tr('memberScanner.example') + '" /></div>' +
-      '<div class="grid c2" style="gap:.85rem">' +
+      '<div class="grid c2 u-gap-_85rem">' +
       '<div><label class="field" for="scan-kcal">' + tr('memberScanner.calories') + '</label><input class="input" id="scan-kcal" type="number" min="0" /></div>' +
       '<div><label class="field" for="scan-p">' + tr('mealPlan.proteinG') + '</label><input class="input" id="scan-p" type="number" min="0" /></div>' +
       '<div><label class="field" for="scan-c">' + tr('mealPlan.carbsG') + '</label><input class="input" id="scan-c" type="number" min="0" /></div>' +
@@ -1052,27 +1053,27 @@
         statCard(tr('member.muscleMassTrend'), physique.muscleTrend || '-', physique.muscleTrend ? tr('label.recentCheckIns') : tr('label.noEstimateYet')) +
         statCard(tr('member.postureScore'), physique.posture || '-', physique.posture ? tr('label.latestAssessment') : tr('label.noEstimateYet')) +
       '</div>' +
-      '<div class="card" style="margin-top:1rem"><h3>' + tr('memberPhysique.howItWorks') + '</h3><p style="color:var(--ink-2);margin-top:.4rem">' + tr('label.physiqueIntro') + '</p>' +
+      '<div class="card u-mt-1rem"><h3>' + tr('memberPhysique.howItWorks') + '</h3><p class="u-c-ink-2_mt-_4rem">' + tr('label.physiqueIntro') + '</p>' +
       '<div class="entity-actions"><button class="btn primary" data-act-m="physique-upload">' + tr('memberPhysique.uploadPhotos') + '</button>' +
       '<button class="btn" data-act-m="physique-edit">' + tr('memberPhysique.editEstimates') + '</button></div>' +
       (member.progressPhotos.length ? '<h3 style="margin:1rem 0 .5rem">' + tr('memberPhysique.yourPhotos') + '</h3>' +
         member.progressPhotos.map(function (photo, photoIdx) {
-          return '<div class="kv"><span><strong>' + esc(photo.n) + '</strong><br /><small style="color:var(--ink-3)">' +
+          return '<div class="kv"><span><strong>' + esc(photo.n) + '</strong><br /><small class="u-c-ink-3">' +
             fmtDate(photo.date) + ' · ' + esc(photo.view) + '</small></span><span>' +
             '<button class="btn ghost sm" data-act-m="photo-edit" data-i="' + photoIdx + '">' + tr('label.edit') + '</button>' +
             '<button class="btn ghost sm" data-act-m="photo-delete" data-i="' + photoIdx + '">' + tr('label.delete') + '</button></span></div>';
-        }).join('') : '<p class="detail-copy" style="margin-top:.8rem">' + tr('memberPhysique.noPhotos') + '</p>') + '</div>';
+        }).join('') : '<p class="detail-copy u-mt-_8rem">' + tr('memberPhysique.noPhotos') + '</p>') + '</div>';
     }
 
     function mAlternatives() {
       var member = currentMember();
       normalizeMember(member);
       return mHead(tr('memberNav.foodAlternatives'), tr('memberAlternatives.subtitle')) +
-      '<div class="card"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><h3 style="flex:1">' + tr('memberAlternatives.yours') + '</h3>' +
+      '<div class="card"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap"><h3 class="u-flex-1">' + tr('memberAlternatives.yours') + '</h3>' +
       '<button class="btn sm primary" data-act-m="alternative-add">' + tr('label.addAlternative') + '</button></div>' +
       member.tracking.foodAlternatives.map(function (alternative, alternativeIdx) {
-        return '<div class="follow-row"><div style="flex:1;min-width:200px"><strong>' + esc(alternative.from) + '</strong>' +
-          '<div style="color:var(--ink-2);font-size:.88rem">' + tr('memberAlternatives.tryInstead') + ' ' + '<strong>' + esc(alternative.to) + '</strong></div></div>' +
+        return '<div class="follow-row"><div class="u-flex-1_minw-200px"><strong>' + esc(alternative.from) + '</strong>' +
+          '<div class="u-c-ink-2_fs-_88rem">' + tr('memberAlternatives.tryInstead') + ' ' + '<strong>' + esc(alternative.to) + '</strong></div></div>' +
           '<span class="badge grey">' + esc(alternative.benefit) + '</span>' +
           '<button class="btn ghost sm" data-act-m="alternative-edit" data-i="' + alternativeIdx + '">' + tr('label.edit') + '</button>' +
           '<button class="btn ghost sm" data-act-m="alternative-delete" data-i="' + alternativeIdx + '">' + tr('label.delete') + '</button></div>';
@@ -1083,53 +1084,53 @@
       var member = currentMember();
       normalizeMember(member);
       return mHead(tr('label.profile'), tr('memberProfile.subtitle')) +
-      '<div class="grid c2" style="align-items:start">' +
+      '<div class="grid c2 u-ai-start">' +
       '<div class="card"><div style="display:flex;gap:.9rem;align-items:center;margin-bottom:1rem">' +
       '<div class="avatar blue" style="width:64px;height:64px;font-size:1.2rem;overflow:hidden">' +
       (member.photo ? '<img ' + zfImgAttr(member.photo) + ' alt="" style="width:100%;height:100%;object-fit:cover" />' : initials(member.n)) + '</div>' +
-      '<div><h3>' + esc(member.n) + '</h3><p style="color:var(--ink-3);font-size:.88rem">' + esc(member.code) + ' · ' + esc(member.cat || tr('label.online')) + '</p></div></div>' +
+      '<div><h3>' + esc(member.n) + '</h3><p class="u-c-ink-3_fs-_88rem">' + esc(member.code) + ' · ' + esc(member.cat || tr('label.online')) + '</p></div></div>' +
       '<div class="kv"><span>' + tr('label.email') + '</span><b>' + esc(member.e) + '</b></div>' +
       '<div class="kv"><span>' + tr('label.phone') + '</span><b>' + esc(member.ph) + '</b></div>' +
       '<div class="kv"><span>' + tr('label.coach') + '</span><b>' + esc(member.coach || tr('memberMessages.team')) + '</b></div>' +
       '<div class="kv"><span>' + tr('label.groups') + '</span><b>' + esc((member.groups || []).join(', ') || '-') + '</b></div>' +
       '<div class="kv"><span>' + tr('clientRow.medicalCondition') + '</span><b>' + esc(member.medical || tr('label.none')) + '</b></div>' +
-      '<button class="btn primary" style="margin-top:1rem" data-act-m="profile-edit">' + tr('memberProfile.edit') + '</button></div>' +
-      '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.6rem">' + tr('memberProfile.workoutSettings') + '</h3>' +
+      '<button class="btn primary u-mt-1rem" data-act-m="profile-edit">' + tr('memberProfile.edit') + '</button></div>' +
+      '<div class="card u-mt-1rem"><h3 class="u-mb-_6rem">' + tr('memberProfile.workoutSettings') + '</h3>' +
         (member.clientSettings.workoutSettings === false
-          ? '<p style="color:var(--ink-2);font-size:.9rem">' + tr('memberProfile.settingsNote') + '</p>'
+          ? '<p class="u-c-ink-2_fs-_9rem">' + tr('memberProfile.settingsNote') + '</p>'
           : '<div class="kv"><span>' + tr('memberProfile.restBetweenSets') + '</span><b><input class="input" id="ws-rest" type="number" min="0" max="600" value="' + Number(member.clientSettings.workoutRestSeconds || 90) + '" style="width:90px" /></b></div>' +
             '<div class="kv"><span>' + tr('clientSettings.workoutReminders') + '</span><b><input type="checkbox" id="ws-reminders"' + (member.clientSettings.workoutReminders !== false ? ' checked' : '') + ' /></b></div>' +
             '<div class="kv"><span>' + tr('memberProfile.autoRest') + '</span><b><input type="checkbox" id="ws-autorest"' + (member.clientSettings.autoRestTimer !== false ? ' checked' : '') + ' /></b></div>' +
-            '<button class="btn primary sm" style="margin-top:.8rem" data-act-m="workout-settings-save">' + tr('memberProfile.saveWorkoutSettings') + '</button>') +
+            '<button class="btn primary sm u-mt-_8rem" data-act-m="workout-settings-save">' + tr('memberProfile.saveWorkoutSettings') + '</button>') +
       '</div>' +
       // The goals and subscription cards were dead code after a stray semicolon,
       // so a client had no way to see or set a goal at all.
-      '<div class="card"><h3 style="margin-bottom:.6rem">' + tr('label.goals') + '</h3>' +
+      '<div class="card"><h3 class="u-mb-_6rem">' + tr('label.goals') + '</h3>' +
       (member.goals.length ? member.goals.map(function (goal, goalIdx) {
-        return '<div class="kv"><span><strong>' + esc(goal.n) + '</strong><br /><small style="color:var(--ink-3)">' + esc(goal.status) +
+        return '<div class="kv"><span><strong>' + esc(goal.n) + '</strong><br /><small class="u-c-ink-3">' + esc(goal.status) +
           (goal.date ? ' · ' + fmtDate(goal.date) : '') + '</small></span><span>' +
           '<button class="btn ghost sm" data-act-m="goal-edit" data-i="' + goalIdx + '">' + tr('label.edit') + '</button>' +
           '<button class="btn ghost sm" data-act-m="goal-delete" data-i="' + goalIdx + '">' + tr('label.delete') + '</button></span></div>';
       }).join('') : '<p class="detail-copy">' + tr('memberProfile.noGoals') + '</p>') +
-      '<button class="btn sm" style="margin-top:.8rem" data-act-m="goal-add">' + tr('label.addGoal') + '</button>' +
+      '<button class="btn sm u-mt-_8rem" data-act-m="goal-add">' + tr('label.addGoal') + '</button>' +
       '<h3 style="margin:1.2rem 0 .6rem">' + tr('label.subscription') + '</h3>' +
       '<div class="kv"><span>' + tr('label.plan') + '</span><b>' + esc(dataLabel(member.sub)) + '</b></div>' +
       '<div class="kv"><span>' + tr('label.ends') + '</span><b>' + fmtDate(member.subEnd) + '</b></div>' +
       '<div class="kv"><span>' + tr('label.payment') + '</span><b>' + esc(dataLabel(member.paid)) + '</b></div>' +
-      '<button class="btn sm" style="margin-top:.8rem" data-member="subscription">' + tr('memberProfile.openSubscription') + '</button></div></div>';
+      '<button class="btn sm u-mt-_8rem" data-member="subscription">' + tr('memberProfile.openSubscription') + '</button></div></div>';
     }
 
     function mStrength() {
       return mHead(tr('memberStrength.title'), tr('memberStrength.intro')) +
       '<div class="grid c2">' +
-        '<div class="card"><span class="icon-tile" style="margin-bottom:.7rem">' + ic('dumbbell') + '</span><h3>' + tr('memberStrength.upperBody') + '</h3>' +
+        '<div class="card"><span class="icon-tile u-mb-_7rem">' + ic('dumbbell') + '</span><h3>' + tr('memberStrength.upperBody') + '</h3>' +
         '<p style="color:var(--ink-2);margin-top:.3rem">' + tr('memberStrength.benchAssessment') + '</p>' +
         '<form class="st-form" data-test="bench" style="display:grid;gap:.7rem;margin-top:1rem">' +
         '<div><label class="field">' + tr('memberStrength.weightLifted') + '</label><input class="input st-w" type="number" value="80" min="1" /></div>' +
         '<div><label class="field">' + tr('memberStrength.repsCompleted') + '</label><input class="input st-r" type="number" value="5" min="1" max="15" /></div>' +
         '<div><label class="field">' + tr('memberStrength.bodyWeight') + '</label><input class="input st-bw" type="number" value="86" min="1" /></div>' +
         '<button class="btn primary" type="submit">' + tr('memberStrength.calculate') + '</button><div class="st-out"></div></form></div>' +
-        '<div class="card"><span class="icon-tile blue" style="margin-bottom:.7rem">' + ic('dumbbell') + '</span><h3>' + tr('memberStrength.lowerBody') + '</h3>' +
+        '<div class="card"><span class="icon-tile blue u-mb-_7rem">' + ic('dumbbell') + '</span><h3>' + tr('memberStrength.lowerBody') + '</h3>' +
         '<p style="color:var(--ink-2);margin-top:.3rem">' + tr('memberStrength.legAssessment') + '</p>' +
         '<form class="st-form" data-test="leg" style="display:grid;gap:.7rem;margin-top:1rem">' +
         '<div><label class="field">' + tr('memberStrength.weightLifted') + '</label><input class="input st-w" type="number" value="160" min="1" /></div>' +
@@ -1137,7 +1138,7 @@
         '<div><label class="field">' + tr('memberStrength.bodyWeight') + '</label><input class="input st-bw" type="number" value="86" min="1" /></div>' +
         '<button class="btn primary" type="submit">' + tr('memberStrength.calculate') + '</button><div class="st-out"></div></form></div>' +
       '</div>' + memberTestHistoryHtml([tr('member.benchPress1rm'), tr('member.legPress1rm')]) +
-      '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('memberStrength.acsmRatings') + '</h3>' +
+      '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('memberStrength.acsmRatings') + '</h3>' +
       '<div class="kv"><span>' + tr('memberStrength.benchExcellent') + '</span><b>' + tr('memberStrength.above125') + '</b></div><div class="kv"><span>' + tr('memberStrength.benchGood') + '</span><b>1.00, 1.25</b></div><div class="kv"><span>' + tr('memberStrength.benchAverage') + '</span><b>0.80, 1.00</b></div><div class="kv"><span>' + tr('memberStrength.benchBelow') + '</span><b>' + tr('memberStrength.under080') + '</b></div>' +
       '<div class="kv"><span>' + tr('memberStrength.legExcellent') + '</span><b>' + tr('memberStrength.above230') + '</b></div><div class="kv"><span>' + tr('memberStrength.legGood') + '</span><b>1.90, 2.30</b></div><div class="kv"><span>' + tr('memberStrength.legAverage') + '</span><b>1.50, 1.90</b></div><div class="kv"><span>' + tr('memberStrength.legBelow') + '</span><b>' + tr('memberStrength.under150') + '</b></div></div>';
     }
@@ -1148,11 +1149,11 @@
       var enduranceResults = member.tracking.testResults.filter(function (result) { return result.n === 'Cooper test'; });
       var latest = enduranceResults.length ? enduranceResults[enduranceResults.length - 1] : null;
       return mHead(tr('memberNav.enduranceTest'), tr('memberEndurance.subtitle')) +
-      '<div class="card" style="max-width:640px"><p style="color:var(--ink-2)">' + tr('memberEndurance.howTo') + '</p>' +
+      '<div class="card u-maxw-640px"><p class="u-c-ink-2">' + tr('memberEndurance.howTo') + '</p>' +
       '<form id="coop-form" style="display:grid;gap:.8rem;margin-top:1rem">' +
       '<div><label class="field">' + tr('memberEndurance.distance') + '</label><input class="input" id="coop-d" type="number" value="2400" min="100" /></div>' +
       '<button class="btn primary" type="submit">' + tr('memberEndurance.calculate') + '</button><div id="coop-out"></div></form></div>' +
-      '<div class="grid c3" style="margin-top:1rem">' +
+      '<div class="grid c3 u-mt-1rem">' +
         statCard(tr('memberEndurance.lastTest'), latest ? latest.v : tr('memberEndurance.noTest'), latest ? fmtDate(latest.date) : tr('memberEndurance.runFirst')) +
         statCard(tr('memberEndurance.vo2'), latest ? latest.detail : tr('label.notRecorded'), tr('label.mlPerKgPerMin')) +
         statCard(tr('memberEndurance.testsSaved'), String(enduranceResults.length), tr('memberEndurance.editableBelow')) + '</div>' +
@@ -1166,18 +1167,18 @@
       return mHead(tr('memberNav.mobilityTest'), tr('memberMobility.subtitle')) +
       '<div class="card" style="max-width:680px">' + items.map(function (item) {
         var current = member.tracking.mobilityResults[item[0]] || tr('label.pass');
-        return '<div class="follow-row"><div style="flex:1;min-width:200px"><strong>' + item[0] + '</strong><div style="color:var(--ink-2);font-size:.88rem">' + item[1] + '</div></div>' +
+        return '<div class="follow-row"><div class="u-flex-1_minw-200px"><strong>' + item[0] + '</strong><div class="u-c-ink-2_fs-_88rem">' + item[1] + '</div></div>' +
         '<span class="seg mob-seg" data-mobility-item="' + esc(item[0]) + '">' +
         [tr('label.pass'), tr('label.tight'), tr('label.pain')].map(function (result) {
           return '<button class="' + (result === current ? 'on' : '') + '">' + result + '</button>';
         }).join('') + '</span></div>';
       }).join('') +
-      '<button class="btn primary" style="margin-top:1rem" data-act-m="mob-save">' + tr('memberMobility.save') + '</button></div>';
+      '<button class="btn primary u-mt-1rem" data-act-m="mob-save">' + tr('memberMobility.save') + '</button></div>';
     }
 
     function mWaterCalc() {
       return mHead(tr('memberNav.waterCalculator'), tr('memberWaterCalc.subtitle')) +
-      '<div class="card" style="max-width:640px"><form id="wc-form" style="display:grid;gap:.85rem">' +
+      '<div class="card u-maxw-640px"><form id="wc-form" class="u-d-grid_gap-_85rem">' +
       '<div><label class="field">' + tr('memberWaterCalc.bodyWeight') + '</label><input class="input" id="wc-w" type="number" value="86" min="1" /></div>' +
       '<div><label class="field">' + tr('memberCalc.activityLevel') + '</label><select class="input" id="wc-a"><option value="0">' + tr('memberWaterCalc.sedentary') + '</option><option value="350" selected>' + tr('memberWaterCalc.moderate') + '</option><option value="700">' + tr('memberWaterCalc.intense') + '</option></select></div>' +
       '<button class="btn primary" type="submit">' + tr('label.calculate') + '</button><div id="wc-out"></div></form>' +
@@ -1188,9 +1189,9 @@
     function mCalc(kind) {
       var isBmr = kind === 'bmr';
       return mHead(isBmr ? tr('memberNav.bmrCalculator') : tr('memberNav.mifflinCalc'), isBmr ? tr('memberCalc.bmrSubtitle') : tr('memberCalc.mifflinSubtitle')) +
-      '<div class="card" style="max-width:640px"><form class="calc-form" data-kind="' + kind + '" style="display:grid;gap:.85rem">' +
+      '<div class="card u-maxw-640px"><form class="calc-form u-d-grid_gap-_85rem" data-kind="' + kind + '">' +
       '<div><label class="field">' + tr('label.gender') + '</label><select class="input cf-g"><option value="m">' + tr('label.male') + '</option><option value="f">' + tr('label.female') + '</option></select></div>' +
-      '<div class="grid c3" style="gap:.85rem"><div><label class="field">' + tr('label.age') + '</label><input class="input cf-age" type="number" value="32" min="1" /></div>' +
+      '<div class="grid c3 u-gap-_85rem"><div><label class="field">' + tr('label.age') + '</label><input class="input cf-age" type="number" value="32" min="1" /></div>' +
       '<div><label class="field">' + tr('memberCalc.weightKg') + '</label><input class="input cf-w" type="number" value="86" min="1" /></div>' +
       '<div><label class="field">' + tr('welcomeForm.heightCm') + '</label><input class="input cf-h" type="number" value="178" min="1" /></div></div>' +
       (isBmr ? '' : '<div><label class="field">' + tr('memberCalc.activityLevel') + '</label><select class="input cf-act"><option value="1.2">' + tr('memberCalc.sedentary') + '</option><option value="1.375">' + tr('memberCalc.light') + '</option><option value="1.55" selected>' + tr('memberCalc.moderate') + '</option><option value="1.725">' + tr('memberCalc.active') + '</option><option value="1.9">' + tr('memberCalc.athlete') + '</option></select></div>') +
@@ -1227,7 +1228,7 @@
         '<button class="btn sm primary" data-act-m="recipe-add" data-n="' + esc(recipe.n) + '">' + tr('member.addToToday') + '</button></div></div></div>';
       }).join('');
       return mHead(tr('nav.recipes'), tr('memberRecipes.subtitle')) +
-      '<div class="card" style="margin-bottom:1rem"><div class="filter-row"><div class="searchbox"><span class="mag">' + I.search + '</span>' +
+      '<div class="card u-mb-1rem"><div class="filter-row"><div class="searchbox"><span class="mag">' + I.search + '</span>' +
       '<input class="input" id="recipe-q" type="text" placeholder="' + tr('memberRecipes.search') + '" value="' + esc(S.recipeQ) + '" /></div>' +
       cats.map(function (category) { return '<button class="chip' + (S.recipeCat === category ? ' on' : '') + '" data-rcat="' + esc(category) + '">' + esc(vocab(category)) + '</button>'; }).join('') +
       '</div></div>' +
@@ -1249,7 +1250,7 @@
             : '<button class="play" data-act-m="play-vid" data-i="' + exerciseIdx + '" aria-label="Open ' + esc(exercise.n) + '">' + I.play + '</button>') +
           '<div style="font-weight:700">' + esc(exercise.n) + '</div><div style="font-size:.83rem;opacity:.75">' +
           esc(sentLabel(exercise, 'muscle') || vocab(exercise.muscle)) + ' · ' + esc(sentLabel(exercise, 'difficulty') || vocab(exercise.difficulty)) + ' · ' + esc(exercise.video ? (exercise.src || tr('exerciseModal.videoLink')) : tr('exerciseModal.noVideo')) + '</div></div></div>' +
-          '<button class="btn sm" style="margin-top:.7rem" data-act-m="play-vid" data-i="' + exerciseIdx + '">' + tr('memberVideos.openExercise') + '</button></div>';
+          '<button class="btn sm u-mt-_7rem" data-act-m="play-vid" data-i="' + exerciseIdx + '">' + tr('memberVideos.openExercise') + '</button></div>';
       }).join('') + '</div>';
     }
 
@@ -1268,24 +1269,24 @@
       return mHead(tr('memberNav.mySessions'), canMove
         ? tr('memberSessions.subtitle')
         : tr('memberSessions.movingOff')) +
-        '<div class="card"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">' +
-        '<h3 style="flex:1;margin:0">' + tr('label.bookedSessions') + upcoming.length + ')</h3>' +
+        '<div class="card"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap">' +
+        '<h3 class="u-flex-1_m-0">' + tr('label.bookedSessions') + upcoming.length + ')</h3>' +
         (canMove ? '<span class="ev-pill green"><span class="dot"></span>' + tr('memberSessions.canMove') + '</span>' : '<span class="ev-pill grey">' + tr('memberSessions.movingIsOff') + '</span>') + '</div>' +
         (upcoming.length ? upcoming.map(function (row, idx) {
           return '<div class="kv" style="align-items:center"><span><strong>' + esc(row.session || tr('label.session')) + '</strong><br />' +
-            '<small style="color:var(--ink-3)">' + fmtDate(row.date) + ' · ' + esc(row.time || '') + (row.trainer ? ' · ' + esc(row.trainer) : '') + '</small></span>' +
+            '<small class="u-c-ink-3">' + fmtDate(row.date) + ' · ' + esc(row.time || '') + (row.trainer ? ' · ' + esc(row.trainer) : '') + '</small></span>' +
             '<span>' + (canMove
               ? '<button class="btn sm" data-act-m="session-move" data-id="' + esc(row.id) + '">' + tr('label.move') + '</button>'
               : '<span class="badge grey">' + esc(row.status || tr('label.booked')) + '</span>') + '</span></div>';
-        }).join('') : '<p style="color:var(--ink-2);font-size:.9rem">' + tr('memberSessions.noneBooked') + '</p>') +
+        }).join('') : '<p class="u-c-ink-2_fs-_9rem">' + tr('memberSessions.noneBooked') + '</p>') +
         '</div>' +
-        (canBook ? '<div class="card" style="margin-top:1rem"><h3>' + tr('memberSessions.book') + '</h3>' +
-          '<p style="color:var(--ink-2);font-size:.9rem;margin:.4rem 0 .9rem">' + tr('memberSessions.bookHint') + '</p>' +
-          '<form id="book-form" style="display:grid;gap:.85rem">' +
+        (canBook ? '<div class="card u-mt-1rem"><h3>' + tr('memberSessions.book') + '</h3>' +
+          '<p class="u-c-ink-2_fs-_9rem_m-_4rem-0-_9rem">' + tr('memberSessions.bookHint') + '</p>' +
+          '<form id="book-form" class="u-d-grid_gap-_85rem">' +
           '<div><label class="field" for="book-session">' + tr('label.session') + '</label><select class="input" id="book-session">' +
             (SESSION_TYPES.length ? SESSION_TYPES.map(function (type) { return '<option>' + esc(type.n) + '</option>'; }).join('') : '<option>' + tr('api.trainingSession') + '</option>') +
           '</select></div>' +
-          '<div class="grid c2" style="gap:.85rem"><div><label class="field" for="book-date">' + tr('label.date') + '</label>' +
+          '<div class="grid c2 u-gap-_85rem"><div><label class="field" for="book-date">' + tr('label.date') + '</label>' +
           '<input class="input" id="book-date" type="date" value="' + dateDaysAgo(-1) + '" /></div>' +
           '<div><label class="field" for="book-time">' + tr('label.time') + '</label><input class="input" id="book-time" type="time" value="18:00" /></div></div>' +
           '<div><label class="field" for="book-note">' + tr('memberSessions.noteToCoach') + '</label>' +
@@ -1297,7 +1298,7 @@
       var row = (mine.rows || []).filter(function (item) { return item.id === sessionId; })[0];
       if (!row) return;
       openModal(modalHead(tr('label.move') + ' ' + (row.session || 'session')) +
-        '<p style="color:var(--ink-2);font-size:.9rem">' + tr('label.now') + ' ' + fmtDate(row.date) + ' at ' + esc(row.time || '') + tr('label.pickTheNewDateAndTime') + '</p>' +
+        '<p class="u-c-ink-2_fs-_9rem">' + tr('label.now') + ' ' + fmtDate(row.date) + ' at ' + esc(row.time || '') + tr('label.pickTheNewDateAndTime') + '</p>' +
         '<div style="display:grid;gap:.7rem;margin-top:.6rem">' +
         '<div><label class="field">' + tr('sessionMove.newDate') + '</label><input class="input" type="date" id="sm-date" value="' + esc(row.date) + '" /></div>' +
         '<div><label class="field">' + tr('sessionMove.newTime') + '</label><input class="input" type="time" id="sm-time" value="' + esc(row.time || '18:00') + '" /></div>' +
@@ -1329,14 +1330,14 @@
         return '<div class="card"><h3>' + esc(program.n) + (assigned ? ' <span class="badge blue">' + tr('label.assigned') + '</span>' : '') + '</h3>' +
         '<p style="color:var(--ink-2);font-size:.9rem;margin:.3rem 0 .8rem">' + program.dpw + ' ' + tr('memberPrograms.daysPerWeekDot') + ' ' + program.weeks + ' ' + tr('memberPrograms.weeksDot') + ' ' + esc(sentLabel(program, 'level') || vocab(program.level)) + '</p>' +
         '<p class="detail-copy">' + esc(program.desc) + '</p>' +
-        '<div class="progress-track" style="margin-top:.8rem"><div class="progress-fill" style="width:' + progress + '%"></div></div>' +
+        '<div class="progress-track u-mt-_8rem"><div class="progress-fill" style="width:' + progress + '%"></div></div>' +
         '<p style="font-size:.83rem;color:var(--ink-3);margin:.45rem 0 .9rem">' + (progress === 100 ? tr('label.completed') : progress === 0 ? tr('memberPrograms.notStarted') : tr('memberUi.percentComplete', { count: progress })) + '</p>' +
         '<div class="entity-actions"><button class="btn ' + (assigned ? 'primary' : '') + '" data-member="workout">' + (assigned ? tr('label.continue') : tr('label.openWorkout')) + '</button>' +
         '<button class="btn" data-act-m="program-progress-edit" data-i="' + programIdx + '">' + tr('label.editProgress') + '</button></div></div>';
       }).join('') + '</div>' +
-      '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.6rem">' + tr('memberPrograms.customWorkouts') + '</h3>' +
+      '<div class="card u-mt-1rem"><h3 class="u-mb-_6rem">' + tr('memberPrograms.customWorkouts') + '</h3>' +
       (member.tracking.customWorkouts.length ? member.tracking.customWorkouts.map(function (workout, workoutIdx) {
-        return '<div class="kv"><span><strong>' + esc(workout.n) + '</strong><br /><small style="color:var(--ink-3)">' +
+        return '<div class="kv"><span><strong>' + esc(workout.n) + '</strong><br /><small class="u-c-ink-3">' +
           countLabel(workout.exercises.length, 'exercise') + ' · ' + fmtDate(workout.date) + '</small></span><span>' +
           '<button class="btn ghost sm" data-act-m="custom-workout-open" data-i="' + workoutIdx + '">' + tr('label.open') + '</button>' +
           '<button class="btn ghost sm" data-act-m="custom-workout-edit" data-i="' + workoutIdx + '">' + tr('label.edit') + '</button>' +
@@ -1351,7 +1352,7 @@
       return mHead(tr('memberNav.workoutBuilder'), tr('memberBuilder.subtitle')) +
       '<div class="card" style="max-width:720px"><div id="builder-list">' +
       EXERCISES_LIB.slice(0, 12).map(function (exercise) {
-        return '<div class="kv"><span>' + esc(exercise.n) + '<br /><small style="color:var(--ink-3)">' + esc(sentLabel(exercise, 'muscle') || vocab(exercise.muscle)) + ' · ' + esc(sentLabel(exercise, 'difficulty') || vocab(exercise.difficulty)) + '</small></span>' +
+        return '<div class="kv"><span>' + esc(exercise.n) + '<br /><small class="u-c-ink-3">' + esc(sentLabel(exercise, 'muscle') || vocab(exercise.muscle)) + ' · ' + esc(sentLabel(exercise, 'difficulty') || vocab(exercise.difficulty)) + '</small></span>' +
           '<span style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><select class="input b-sets" style="width:86px" aria-label="' + tr('label.sets') + '"><option>3</option><option>4</option><option>5</option></select>' +
           '<select class="input b-reps" style="width:92px" aria-label="' + tr('label.reps') + '"><option>8</option><option>10</option><option>12</option><option>15</option></select>' +
           '<button class="btn sm" data-act-m="b-add" data-n="' + esc(exercise.n) + '">' + tr('label.add') + '</button></span></div>';
@@ -1361,9 +1362,9 @@
       '<button class="btn" data-act-m="b-clear">' + tr('memberBuilder.clear') + '</button></div></div>';
     }
     function builderSessionHtml() {
-      if (!builderSession.length) return '<p style="color:var(--ink-3);font-size:.9rem">' + tr('builder.noExercises') + '</p>';
+      if (!builderSession.length) return '<p class="u-c-ink-3_fs-_9rem">' + tr('builder.noExercises') + '</p>';
       return builderSession.map(function (exercise, exerciseIdx) {
-        return '<div class="kv"><span>' + esc(exercise.name) + '<br /><small style="color:var(--ink-3)">' +
+        return '<div class="kv"><span>' + esc(exercise.name) + '<br /><small class="u-c-ink-3">' +
           exercise.sets + ' ' + tr('label.setsTimes') + ' ' + countLabel(exercise.reps, 'rep') + '</small></span><span>' +
           '<button class="btn ghost sm" data-act-m="b-up" data-i="' + exerciseIdx + '" aria-label="' + tr('exercise.moveUp') + '">↑</button>' +
           '<button class="btn ghost sm" data-act-m="b-down" data-i="' + exerciseIdx + '" aria-label="' + tr('exercise.moveDown') + '">↓</button>' +
@@ -1392,18 +1393,18 @@
         var current = member.ld && member.ld.plan === plan.n;
         var requested = member.tracking.mealPlanRequest === plan.n;
         return '<div class="card"><h3>' + esc(planName(plan)) + '</h3>' +
-        '<p style="color:var(--ink-2);font-size:.9rem;margin:.3rem 0 .9rem">' + esc(planDesc(plan)) + '<br />' +
+        '<p class="u-c-ink-2_fs-_9rem_m-_3rem-0-_9rem">' + esc(planDesc(plan)) + '<br />' +
         plan.kcal + ' ' + tr('label.kcal') + ' · ' + tr('label.proteinShort') + ' ' + plan.p + ' ' + tr('label.gram') + ' · ' + tr('label.carbShort') + ' ' + plan.c + ' ' + tr('label.gram') + ' · ' + tr('label.fatShort') + ' ' + plan.f + ' ' + tr('label.gram') + '</p>' +
         (current ? '<span class="badge blue">' + tr('memberMealPlans.currentPlan') + '</span>'
           : requested ? '<span class="badge grey">' + tr('memberMealPlans.switchRequested') + '</span>'
           : '<button class="btn sm" data-act-m="plan-ask" data-i="' + planIdx + '">' + tr('label.askCoachToSwitch') + '</button>') + '</div>';
       }).join('') + '</div>' +
-      '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('memberMealPlans.dayOnPlan') + '</h3>' +
+      '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('memberMealPlans.dayOnPlan') + '</h3>' +
       [tr('label.breakfast'), tr('label.lunch'), tr('label.snack'), tr('label.dinner')].map(function (slot) {
         var options = member.mealOptions[slot] || [];
         return options.map(function (option) {
           return '<div class="kv"><span><strong>' + slot + '</strong>, ' + esc(option.n) + '</span><b>' + option.kcal + ' ' + tr('label.kcal') + '</b></div>';
-        }).join('') || '<div class="kv"><span><strong>' + slot + '</strong></span><span style="color:var(--ink-3)">' + tr('memberMealPlans.noOption') + '</span></div>';
+        }).join('') || '<div class="kv"><span><strong>' + slot + '</strong></span><span class="u-c-ink-3">' + tr('memberMealPlans.noOption') + '</span></div>';
       }).join('') + '</div>';
     }
 
@@ -1421,7 +1422,7 @@
         statCard(tr('label.chest'), chest ? chest.v : '-', chest ? tr('label.updated') + ' ' + chest.upd : tr('clientRecord.noData')) +
         statCard(tr('memberProgress.bodyFat'), member.tracking.physique.bodyFat || '-', member.tracking.physique.bodyFat ? tr('label.latestEstimate') : tr('label.noEstimateYet')) +
       '</div>' +
-      '<div class="card" style="margin-top:1rem"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><h3 style="flex:1">' + tr('label.measurements') + '</h3>' +
+      '<div class="card u-mt-1rem"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap"><h3 class="u-flex-1">' + tr('label.measurements') + '</h3>' +
       '<button class="btn sm primary" data-act-m="measurement-add">' + tr('label.addMeasurement') + '</button></div>' +
       member.tracking.measurements.map(function (measurement, measurementIdx) {
         return '<div class="kv"><span>' + esc(measurement.name) + '</span><span>' + tr('memberProgress.start') + ' ' + '<b>' + esc(measurement.start) + '</b>' + ' ' + tr('memberProgress.now') + ' ' + '<b>' + esc(measurement.current) + '</b> ' +
@@ -1432,7 +1433,7 @@
       '<button class="btn" data-act-m="photo-add">' + tr('label.addProgressPhoto') + '</button></div>' +
       (member.progressPhotos.length ? '<h3 style="margin:1rem 0 .5rem">' + tr('member.progressPhotos') + '</h3>' +
         member.progressPhotos.map(function (photo, photoIdx) {
-          return '<div class="kv"><span><strong>' + esc(photo.n) + '</strong><br /><small style="color:var(--ink-3)">' +
+          return '<div class="kv"><span><strong>' + esc(photo.n) + '</strong><br /><small class="u-c-ink-3">' +
             fmtDate(photo.date) + ' · ' + esc(photo.view) + '</small></span><span>' +
             '<button class="btn ghost sm" data-act-m="photo-edit" data-i="' + photoIdx + '">' + tr('label.edit') + '</button>' +
             '<button class="btn ghost sm" data-act-m="photo-delete" data-i="' + photoIdx + '">' + tr('label.delete') + '</button></span></div>';
@@ -1446,7 +1447,7 @@
       return mHead(tr('label.messages'), tr('memberMessages.explainer')) +
       '<div class="card" style="max-width:680px"><div style="display:flex;gap:.8rem;align-items:center;margin-bottom:1rem">' +
       '<span class="avatar">' + initials(coachName.replace('Coach ', '')) + '</span>' +
-      '<div><div style="font-weight:700">' + esc(coachName) + '</div><div style="font-size:.82rem;color:var(--ink-3)">' + tr('memberMessages.team') + '</div></div></div>' +
+      '<div><div style="font-weight:700">' + esc(coachName) + '</div><div class="u-fs-_82rem_c-ink-3">' + tr('memberMessages.team') + '</div></div></div>' +
       '<p class="detail-copy">' + tr('memberMessages.teamExplainer') + '</p>' +
       teamWhatsApp('btn wa', tr('memberMessages.openInWhatsApp'), 'margin-top:1rem') + '</div>';
     }
@@ -1462,7 +1463,7 @@
           left == null ? '' : (left > 0 ? '' : 'red')) +
         statCard(tr('memberSubscription.paymentStatus'), member ? esc(dataLabel(member.paid)) : tr('dashboard.barPaid'), tr('memberSubscription.confirmedOnWhatsApp')) +
       '</div>' +
-      '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('memberSubscription.history') + '</h3>' +
+      '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('memberSubscription.history') + '</h3>' +
       (member ? '<div class="kv"><span>' + esc(dataLabel(member.sub)) + ' ' + tr('label.endsLabel') + ' ' + fmtDate(member.subEnd) + '</span><span>' + paidBadge(member) + '</span></div>' : '') +
       '<p style="color:var(--ink-2);font-size:.9rem;margin-top:1rem">' + tr('memberSubscription.billingHint') + '</p>' +
       teamWhatsApp('btn wa', tr('dashboard.chatOnWhatsApp'), 'margin-top:.7rem') + '</div>';
@@ -1472,7 +1473,7 @@
       var name = 'q-' + idx;
       var existing = existingAnswers && existingAnswers[name] != null ? String(existingAnswers[name])
         : (existingAnswers && existingAnswers[question.text] != null ? String(existingAnswers[question.text]) : '');
-      if (question.type === 'Welcome screen') return '<p style="color:var(--ink-2);font-size:.92rem">' + tr('memberQuestionInput.intro') + '</p>';
+      if (question.type === 'Welcome screen') return '<p class="u-c-ink-2_fs-_92rem">' + tr('memberQuestionInput.intro') + '</p>';
       if (question.type === 'Choice' || question.type === 'Multiple choice') {
         return (question.options || []).map(function (option) {
           var checked = existing.split(', ').indexOf(option) > -1;
@@ -1499,7 +1500,7 @@
     }
     function memberFormCards(formName, formId, submitLabel, existingAnswers) {
       var questions = formQuestionsNamed(formName);
-      return '<form id="' + formId + '" style="display:grid;gap:.8rem">' +
+      return '<form id="' + formId + '" class="u-d-grid_gap-_8rem">' +
         questions.map(function (question, idx) {
           return '<div class="form-card"><div class="form-card-head"><span class="badge blue">' + (idx + 1) + '</span>' +
             '<strong>' + esc(question.text) + (question.required ? ' *' : '') + '</strong></div>' +
@@ -1542,10 +1543,10 @@
       var initialTitle = initialForm ? initialForm.n : tr('member.initialForm');
       var weeklyTitle = weeklyForm ? weeklyForm.n : tr('member.weeklyCheckin');
       return mHead(tr('label.forms'), tr('memberForms.subtitle')) +
-      '<div class="grid c2" style="align-items:start">' +
-      '<div style="display:grid;gap:1rem">' +
+      '<div class="grid c2 u-ai-start">' +
+      '<div class="u-d-grid_gap-1rem">' +
         '<div class="card"><h3>' + esc(welcomeTitle) + '</h3>' +
-        '<p style="color:var(--ink-2);font-size:.9rem;margin:.3rem 0 .9rem">' + tr('memberForms.welcomeStatus') + ' ' + '<strong>' + esc(member.forms.welcome) + '</strong></p>' +
+        '<p class="u-c-ink-2_fs-_9rem_m-_3rem-0-_9rem">' + tr('memberForms.welcomeStatus') + ' ' + '<strong>' + esc(member.forms.welcome) + '</strong></p>' +
         (welcomeFormUrl()
           ? '<a class="btn primary" href="' + esc(welcomeFormUrl()) + '" target="_blank" rel="noopener">' + tr('label.open') + ' ' + esc(welcomeTitle) + '</a>'
           : '<span class="badge grey">' + tr('memberForms.noLinkYet') + '</span>') +
@@ -1554,25 +1555,25 @@
           : '<button class="btn sm" data-act-m="welcome-done" style="margin-left:.6rem">' + tr('memberForms.iSentIt') + '</button>') +
         '</div>' +
         '<div class="card"><h3>' + esc(initialTitle) + '</h3>' +
-        '<p style="color:var(--ink-2);font-size:.9rem;margin:.3rem 0 .9rem">' + tr('memberForms.initialStatus') + ' ' + '<strong>' + esc(member.forms.initial) + '</strong></p>' +
+        '<p class="u-c-ink-2_fs-_9rem_m-_3rem-0-_9rem">' + tr('memberForms.initialStatus') + ' ' + '<strong>' + esc(member.forms.initial) + '</strong></p>' +
         (member.forms.initial === 'Done'
           ? '<span class="badge blue">' + tr('label.done') + '</span> <button class="btn sm" data-act-m="initial-again" style="margin-left:.5rem">' + tr('memberForms.editAnswers') + '</button><div id="initial-form-slot"></div>'
           : memberFormCards(tr('member.initialForm'), 'initial-form', tr('label.submit') + ' ' + initialTitle, member.forms.initialAnswers || {})) +
         '</div>' +
       '</div>' +
-      '<div style="display:grid;gap:1rem">' +
+      '<div class="u-d-grid_gap-1rem">' +
         '<div class="card"><h3>' + esc(weeklyTitle) + '</h3>' +
-        '<p style="color:var(--ink-2);font-size:.9rem;margin:.3rem 0 .9rem">' + tr('label.fillItEveryWeekYourCoachComparesTheWeeksMonthByMonth') +
+        '<p class="u-c-ink-2_fs-_9rem_m-_3rem-0-_9rem">' + tr('label.fillItEveryWeekYourCoachComparesTheWeeksMonthByMonth') +
         (newest ? ' ' + tr('label.lastFilled') + ' ' + '<strong>' + fmtDate(newest.date) + '</strong>.' : ' ' + tr('memberForms.notFilledYet')) + '</p>' +
         '<div id="checkin-form-slot">' + memberFormCards(tr('member.weeklyCheckin'), 'checkin-form', tr('label.submit') + ' ' + weeklyTitle) + '</div></div>' +
-        '<div class="card"><h3 style="margin-bottom:.5rem">' + tr('memberForms.checkinHistory') + '</h3>' +
+        '<div class="card"><h3 class="u-mb-_5rem">' + tr('memberForms.checkinHistory') + '</h3>' +
         (checkins.length ? checkins.slice().reverse().map(function (entry) {
           var entryIdx = checkins.indexOf(entry);
           return '<div class="kv"><span>' + esc(weeklyTitle) + '-' + fmtDate(entry.date) +
-            '<br /><small style="color:var(--ink-3)">' + countLabel(Object.keys(entry.answers || {}).length, 'answer') + '</small></span><span>' +
+            '<br /><small class="u-c-ink-3">' + countLabel(Object.keys(entry.answers || {}).length, 'answer') + '</small></span><span>' +
             '<button class="btn ghost sm" data-act-m="checkin-edit" data-i="' + entryIdx + '">' + tr('label.edit') + '</button>' +
             '<button class="btn ghost sm" data-act-m="checkin-delete" data-i="' + entryIdx + '">' + tr('label.delete') + '</button></span></div>';
-        }).join('') : '<p style="color:var(--ink-3);font-size:.9rem">' + tr('memberForms.noCheckins') + '</p>') +
+        }).join('') : '<p class="u-c-ink-3_fs-_9rem">' + tr('memberForms.noCheckins') + '</p>') +
         '</div>' +
       '</div></div>';
     }
@@ -1583,20 +1584,20 @@
       var rows = window.MY_ISSUES || [];
       var list = rows.length ? rows.map(function (it) {
         return '<div style="display:flex;gap:.6rem;align-items:flex-start;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--line)">' +
-          '<span style="min-width:0"><strong>' + esc(it.title) + '</strong>' +
-          (it.description ? '<br /><small style="color:var(--ink-2)">' + esc(it.description) + '</small>' : '') +
-          '<br /><small style="color:var(--ink-3)">' + esc(it.id) + ' · ' + fmtDate(it.created_at) + '</small></span>' +
+          '<span class="u-minw-0"><strong>' + esc(it.title) + '</strong>' +
+          (it.description ? '<br /><small class="u-c-ink-2">' + esc(it.description) + '</small>' : '') +
+          '<br /><small class="u-c-ink-3">' + esc(it.id) + ' · ' + fmtDate(it.created_at) + '</small></span>' +
           '<span class="badge ' + (it.status === 'RESOLVED' ? 'green' : it.status === 'WAITING' ? 'amber' : '') + '">' +
           esc(it.statusLabel || it.status) + '</span></div>';
-      }).join('') : '<p style="color:var(--ink-2);font-size:.9rem">' + tr('memberIssues.noneYet') + '</p>';
+      }).join('') : '<p class="u-c-ink-2_fs-_9rem">' + tr('memberIssues.noneYet') + '</p>';
       return mHead(tr('memberIssues.report'), tr('memberIssues.explainer')) +
-        '<div class="card"><h3 style="margin-bottom:.6rem">' + tr('memberIssues.somethingWrong') + '</h3>' +
+        '<div class="card"><h3 class="u-mb-_6rem">' + tr('memberIssues.somethingWrong') + '</h3>' +
         '<label class="field">' + tr('memberIssues.whatWrong') + '</label>' +
         '<input class="input" id="issue-title" placeholder="' + tr('memberIssues.example') + '" />' +
-        '<label class="field" style="margin-top:.6rem">' + tr('memberIssues.details') + '</label>' +
+        '<label class="field u-mt-_6rem">' + tr('memberIssues.details') + '</label>' +
         '<textarea class="input" id="issue-detail" rows="3" placeholder="' + tr('memberIssues.detailsHint') + '"></textarea>' +
-        '<div style="margin-top:.8rem"><button class="btn primary" data-issue-send>' + tr('memberIssues.sendToCoach') + '</button></div></div>' +
-        '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.3rem">' + tr('label.yourReports') + rows.length + ')</h3>' + list + '</div>';
+        '<div class="u-mt-_8rem"><button class="btn primary" data-issue-send>' + tr('memberIssues.sendToCoach') + '</button></div></div>' +
+        '<div class="card u-mt-1rem"><h3 class="u-mb-_3rem">' + tr('label.yourReports') + rows.length + ')</h3>' + list + '</div>';
     }
 
     function mDocuments() {
@@ -1609,24 +1610,24 @@
       function fileRows(items, emptyText) {
         return items.length ? items.map(function (doc) {
           return '<div class="kv"><span><strong>' + esc(doc.title || doc.n || tr('label.file')) + '</strong><br />' +
-            '<small style="color:var(--ink-3)">' + fmtDate(doc.date) + (doc.fileName ? ' · ' + esc(doc.fileName) : '') +
+            '<small class="u-c-ink-3">' + fmtDate(doc.date) + (doc.fileName ? ' · ' + esc(doc.fileName) : '') +
             (doc.note ? ' · ' + esc(doc.note) : '') + '</small></span></div>';
-        }).join('') : '<p style="color:var(--ink-2);font-size:.9rem">' + emptyText + '</p>';
+        }).join('') : '<p class="u-c-ink-2_fs-_9rem">' + emptyText + '</p>';
       }
       var medical = member.clientSettings.medicalDocs ? (window.MY_MEDICAL || []) : null;
       var shots = member.clientSettings.extraPrivate ? (window.MY_SCREENSHOTS || []) : null;
       return mHead(tr('label.documents'), tr('memberDocuments.subtitle')) +
-        '<div class="card"><h3 style="margin-bottom:.5rem">' + tr('label.yourDocuments') + docs.length + ')</h3>' +
+        '<div class="card"><h3 class="u-mb-_5rem">' + tr('label.yourDocuments') + docs.length + ')</h3>' +
         (docs.length ? docs.map(function (doc) {
           return '<div class="kv"><span><strong>' + esc(doc.title || doc.n || tr('label.document')) + '</strong><br />' +
-            '<small style="color:var(--ink-3)">' + esc(doc.type || tr('label.file')) + (doc.date ? ' · ' + fmtDate(doc.date) : '') +
+            '<small class="u-c-ink-3">' + esc(doc.type || tr('label.file')) + (doc.date ? ' · ' + fmtDate(doc.date) : '') +
             (doc.note ? ' · ' + esc(doc.note) : '') + '</small></span>' +
             '<span><span class="badge grey">' + esc(doc.fileName || tr('label.noFile')) + '</span></span></div>';
-        }).join('') : '<p style="color:var(--ink-2);font-size:.9rem">' + tr('memberDocuments.noneYet') + '</p>') +
+        }).join('') : '<p class="u-c-ink-2_fs-_9rem">' + tr('memberDocuments.noneYet') + '</p>') +
         '</div>' +
-        (medical ? '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('label.medicalResults') + medical.length + ')</h3>' +
+        (medical ? '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('label.medicalResults') + medical.length + ')</h3>' +
           fileRows(medical, tr('memberDocuments.noResults')) + '</div>' : '') +
-        (shots ? '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('label.screenshots') + shots.length + ')</h3>' +
+        (shots ? '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('label.screenshots') + shots.length + ')</h3>' +
           fileRows(shots, tr('memberDocuments.noScreenshots')) + '</div>' : '');
     }
     function mCourses() {
@@ -1648,9 +1649,9 @@
         return '<div class="card"><h3>' + esc(course.n) + '</h3>' +
         '<p style="color:var(--ink-2);font-size:.9rem;margin:.35rem 0 .8rem">' + esc(course.desc) + '</p>' +
         '<span class="badge grey">' + countLabel(course.lessons.length, 'lesson') + '</span> <span class="badge blue">' + esc(course.audience) + '</span>' +
-        '<div class="progress-track" style="margin:.8rem 0 .4rem"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="progress-track u-m-_8rem-0-_4rem"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
         '<p style="font-size:.83rem;color:var(--ink-3)">' + countLabel(doneLessons, 'lesson') + ' ' + tr('label.of') + ' ' + countLabel(course.lessons.length, 'lesson') + '</p>' +
-        '<div style="margin-top:.6rem">' + course.lessons.map(function (lesson, lessonIdx) {
+        '<div class="u-mt-_6rem">' + course.lessons.map(function (lesson, lessonIdx) {
           return '<div class="kv"><span>' + (progress[lesson] ? '✓ ' : '') + esc(lesson) + '</span>' +
             '<button class="btn ghost sm" data-act-m="course-lesson-toggle" data-i="' + courseIdx + '" data-lesson="' + lessonIdx + '">' +
             (progress[lesson] ? tr('label.undo') : tr('memberWorkout.markDone')) + '</button></div>';
@@ -1665,10 +1666,10 @@
       var member = currentMember();
       normalizeMember(member);
       var results = member.tracking.testResults.filter(function (result) { return testNames.indexOf(result.n) > -1; });
-      return '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('memberTests.savedResults') + '</h3>' +
+      return '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('memberTests.savedResults') + '</h3>' +
         (results.length ? results.slice().reverse().map(function (result) {
           var resultIdx = member.tracking.testResults.indexOf(result);
-          return '<div class="kv"><span><strong>' + esc(result.n) + '</strong><br /><small style="color:var(--ink-3)">' +
+          return '<div class="kv"><span><strong>' + esc(result.n) + '</strong><br /><small class="u-c-ink-3">' +
             fmtDate(result.date) + (result.detail ? ' · ' + esc(result.detail) : '') + '</small></span>' +
             '<span><b>' + esc(result.v) + '</b> ' +
             '<button class="btn ghost sm" data-act-m="test-result-edit" data-i="' + resultIdx + '">' + tr('label.edit') + '</button>' +
@@ -1946,7 +1947,7 @@
         '<div style="font-size:1.5rem;font-weight:800;margin:.35rem 0 .2rem">' + esc((data.workout && data.workout.name) || tr('api.trainingSession')) + '</div>' +
         '<div style="opacity:.9;font-size:.9rem">' + esc(fmtDate((data.workout && data.workout.date) || todayStr())) + '</div>' +
         '<div style="margin-top:1rem;display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.16);border-radius:12px;padding:.6rem .8rem">' +
-          '<div style="flex:1"><div style="font-size:.72rem;opacity:.85">' + tr('label.coach') + (data.coach ? ' · ' + esc(data.coach) : '') + '</div><div style="font-weight:700">@' + esc(data.instagram) + '</div></div>' +
+          '<div class="u-flex-1"><div style="font-size:.72rem;opacity:.85">' + tr('label.coach') + (data.coach ? ' · ' + esc(data.coach) : '') + '</div><div style="font-weight:700">@' + esc(data.instagram) + '</div></div>' +
           '<button class="btn sm" id="ach-copy" style="background:#fff;color:#111">' + tr('label.copyAction') + '</button></div>' +
         '<div style="margin-top:.9rem;display:flex;gap:.45rem">' +
           ACHIEVEMENT_BG.map(function (b) {
@@ -2312,7 +2313,7 @@
           var bands = kind === 'bench' ? [1.25, 1.0, 0.8] : [2.3, 1.9, 1.5];
           var rating = ratio >= bands[0] ? tr('label.excellent') : ratio >= bands[1] ? tr('label.good') : ratio >= bands[2] ? tr('label.average') : tr('member.belowAverage');
           saveMemberTestResult(kind === 'bench' ? tr('member.benchPress1rm') : tr('member.legPress1rm'), rm.toFixed(1) + ' ' + tr('label.kg'), rating + ' ' + tr('member.ratio') + ' ' + ratio.toFixed(2));
-          showTestResult('.st-out', '<div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;margin-top:.4rem"><strong>' + tr('label.estimated1rm') + ' ' + rm.toFixed(1) + ' ' + tr('label.kg') + '</strong><br /><span style="font-size:.88rem">' + tr('label.ratioToBodyWeight') + ' ' + ratio.toFixed(2) + ', ACSM rating: <strong>' + rating + '</strong></span><br /><span style="font-size:.85rem;color:var(--ink-3)">' + tr('member.savedToResults') + '</span></div>');
+          showTestResult('.st-out', '<div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;margin-top:.4rem"><strong>' + tr('label.estimated1rm') + ' ' + rm.toFixed(1) + ' ' + tr('label.kg') + '</strong><br /><span style="font-size:.88rem">' + tr('label.ratioToBodyWeight') + ' ' + ratio.toFixed(2) + ', ACSM rating: <strong>' + rating + '</strong></span><br /><span class="u-fs-_85rem_c-ink-3">' + tr('member.savedToResults') + '</span></div>');
         });
       });
       document.querySelectorAll('.calc-form').forEach(function (f) {
@@ -2327,9 +2328,9 @@
           if (f.getAttribute('data-kind') === 'mifflin') {
             var act = parseFloat(f.querySelector('.cf-act').value) || 1.55;
             var tdee = bmr * act;
-            out += '<br /><span style="font-size:.9rem">' + tr('member.tdeeMaintenance') + ' ' + '<strong>' + Math.round(tdee) + ' ' + tr('label.kcalDay') + '</strong>' + ' ' + tr('member.fatLoss') + ' ' + '<strong>' + Math.round(tdee - 500) + '</strong>' + ' ' + tr('member.muscleGain') + ' ' + '<strong>' + Math.round(tdee + 300) + '</strong></span>';
+            out += '<br /><span class="u-fs-_9rem">' + tr('member.tdeeMaintenance') + ' ' + '<strong>' + Math.round(tdee) + ' ' + tr('label.kcalDay') + '</strong>' + ' ' + tr('member.fatLoss') + ' ' + '<strong>' + Math.round(tdee - 500) + '</strong>' + ' ' + tr('member.muscleGain') + ' ' + '<strong>' + Math.round(tdee + 300) + '</strong></span>';
           }
-          out += '<br /><span style="font-size:.85rem;color:var(--ink-3)">' + tr('member.savedToResults') + '</span></div>';
+          out += '<br /><span class="u-fs-_85rem_c-ink-3">' + tr('member.savedToResults') + '</span></div>';
           var isMifflin = f.getAttribute('data-kind') === 'mifflin';
           var resultValue = isMifflin ? Math.round(bmr * (parseFloat(f.querySelector('.cf-act').value) || 1.55)) : Math.round(bmr);
           saveMemberTestResult(isMifflin ? tr('member.mifflinTdee') : tr('label.bmr'), arNum(resultValue) + ' ' + tr('label.kcal'), '');
@@ -2346,7 +2347,7 @@
         var waterMember = currentMember();
         normalizeMember(waterMember);
         waterMember.tracking.waterGoalMl = total;
-        showTestResult('#wc-out', '<div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;margin-top:.4rem"><strong>' + tr('label.yourDailyTarget') + ' ' + arNum(total) + ' ' + tr('label.mlOpen') + (total / 1000).toFixed(2) + ' ' + tr('label.lClose') + '</strong><br /><span style="font-size:.85rem;color:var(--ink-3)">' + tr('member.waterGoalSet') + '</span></div>');
+        showTestResult('#wc-out', '<div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;margin-top:.4rem"><strong>' + tr('label.yourDailyTarget') + ' ' + arNum(total) + ' ' + tr('label.mlOpen') + (total / 1000).toFixed(2) + ' ' + tr('label.lClose') + '</strong><br /><span class="u-fs-_85rem_c-ink-3">' + tr('member.waterGoalSet') + '</span></div>');
       });
       var bookForm = document.getElementById('book-form');
       bindOnce(bookForm, 'submit', function (e) {
@@ -2393,7 +2394,7 @@
         var d = parseFloat(document.getElementById('coop-d').value) || 0;
         var vo2 = (d - 504.9) / 44.73;
         saveMemberTestResult(tr('member.cooperTest'), Math.round(d) + ' m', vo2.toFixed(1) + ' ' + tr('label.mlPerKgPerMin'));
-        showTestResult('#coop-out', '<div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;margin-top:.4rem"><strong>' + tr('memberEndurance.vo2') + ' ' + vo2.toFixed(1) + ' ' + tr('label.mlPerKgPerMin') + '</strong><br /><span style="font-size:.85rem;color:var(--ink-3)">' + tr('member.savedToResults') + '</span></div>');
+        showTestResult('#coop-out', '<div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;margin-top:.4rem"><strong>' + tr('memberEndurance.vo2') + ' ' + vo2.toFixed(1) + ' ' + tr('label.mlPerKgPerMin') + '</strong><br /><span class="u-fs-_85rem_c-ink-3">' + tr('member.savedToResults') + '</span></div>');
       });
       bindMemberFormsOnce();
       document.querySelectorAll('[data-act-m]').forEach(function (button) {
@@ -2565,7 +2566,8 @@
                 builderSession.length = 0;
                 persistLocalChange();
                 toast(tr('member.workoutSaved'));
-                S.memberPage = tr('count.programs');
+                // A page id, not a label: a translated id named no page in English.
+                S.memberPage = 'programs';
                 renderMember();
               }
             });
@@ -2582,9 +2584,9 @@
                 [tr('label.fat'), recipe.f + 'g'],
                 [tr('clientRecord.dietTags'), (recipe.dietTags || []).join(', ') || '-']
               ],
-              body: '<h3 style="margin:.8rem 0 .4rem">' + tr('nav.ingredients') + '</h3><p class="detail-copy">' +
+              body: '<h3 class="u-m-_8rem-0-_4rem">' + tr('nav.ingredients') + '</h3><p class="detail-copy">' +
                 esc((recipe.ing || []).join('\n')).replace(/\n/g, '<br />') + '</p>' +
-                '<h3 style="margin:.8rem 0 .4rem">' + tr('label.instructions') + '</h3><p class="detail-copy">' +
+                '<h3 class="u-m-_8rem-0-_4rem">' + tr('label.instructions') + '</h3><p class="detail-copy">' +
                 esc(recipe.instructions || tr('member.noInstructions')).replace(/\n/g, '<br />') + '</p>',
               actions: [{
                 label: tr('member.addToToday'),
@@ -2620,9 +2622,9 @@
               title: videoExercise.n,
               description: (sentLabel(videoExercise, 'muscle') || vocab(videoExercise.muscle)) + ' · ' + vocab(videoExercise.equipment) + ' · ' + (sentLabel(videoExercise, 'difficulty') || vocab(videoExercise.difficulty)),
               rows: [[tr('label.category'), videoExercise.cat], [tr('label.source'), videoExercise.src || 'ZF Coaching']],
-              body: '<h3 style="margin:.8rem 0 .4rem">' + tr('label.instructions') + '</h3><p class="detail-copy">' +
+              body: '<h3 class="u-m-_8rem-0-_4rem">' + tr('label.instructions') + '</h3><p class="detail-copy">' +
                 esc(videoExercise.steps || tr('member.noInstructions')).replace(/\n/g, '<br />') + '</p>' +
-                (videoExercise.video ? '<p style="margin-top:.8rem"><a class="btn primary" href="' + esc(videoExercise.video) + '" target="_blank" rel="noopener">' + tr('member.watchVideo') + '</a></p>' : '')
+                (videoExercise.video ? '<p class="u-mt-_8rem"><a class="btn primary" href="' + esc(videoExercise.video) + '" target="_blank" rel="noopener">' + tr('member.watchVideo') + '</a></p>' : '')
             });
           }
           else if (action === 'plan-ask') {
@@ -2865,7 +2867,7 @@
           else if (action === 'initial-again') {
             var initialSlot = document.getElementById('initial-form-slot');
             if (initialSlot) {
-              initialSlot.innerHTML = '<div style="margin-top:.9rem">' +
+              initialSlot.innerHTML = '<div class="u-mt-_9rem">' +
                 memberFormCards(tr('member.initialForm'), 'initial-form', tr('member.saveInitialForm'), member.forms.initialAnswers || {}) + '</div>';
               bindMemberPage();
             }

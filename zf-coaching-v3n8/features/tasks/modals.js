@@ -4,12 +4,12 @@
       if (!task) return;
       var members = (USERS || []).filter(function (member) { return !member.archived; });
       openModal(dlgHead('Assign task', esc(task.n)) +
-        '<form id="ta-form" style="display:grid;gap:.9rem">' +
+        '<form id="ta-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">CLIENTS</label>' +
         (members.length ? '<div style="display:grid;gap:.3rem;max-height:240px;overflow-y:auto">' + members.map(function (member, memberIdx) {
           return '<label style="display:flex;gap:.5rem;align-items:center;font-size:.9rem"><input type="checkbox" data-ta-member="' + memberIdx + '" /> ' +
-            esc(member.n) + ' <span style="color:var(--ink-3)">' + esc(member.code || '') + '</span></label>';
-        }).join('') + '</div>' : '<p style="color:var(--ink-3);font-size:.88rem">' + tr('accounts.noClients') + '</p>') + '</div>' +
+            esc(member.n) + ' <span class="u-c-ink-3">' + esc(member.code || '') + '</span></label>';
+        }).join('') + '</div>' : '<p class="u-c-ink-3_fs-_88rem">' + tr('accounts.noClients') + '</p>') + '</div>' +
         '<div><label class="field">DUE DATE</label><input class="input" id="ta-due" type="date" /></div>' +
         '<div><label class="field">NOTE TO THE CLIENT</label><textarea class="input" id="ta-detail" rows="3" placeholder="Optional">' + esc(task.note || '') + '</textarea></div>' +
         '<div class="dlg-foot"><span class="spacer"></span><button class="btn" type="button" data-close>' + tr('label.cancel') + '</button>' +
@@ -33,7 +33,7 @@
     function kbEditor(editIdx) {
       var existing = editIdx == null ? null : KB_ARTICLES[editIdx];
       openModal(dlgHead(existing ? tr('faq.editQuestion') : tr('faq.addQuestion')) +
-        '<form id="kb-form" style="display:grid;gap:.9rem">' +
+        '<form id="kb-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('label.question') + '</label><input class="input" id="kb-q" placeholder="' + tr('faq.questionPlaceholder') + '" value="' + (existing ? esc(existing.q) : '') + '" /></div>' +
         '<div><label class="field">' + tr('faq.yourAnswer') + '</label><textarea class="input" id="kb-a" rows="7" placeholder="' + tr('faq.answerPlaceholder') + '">' + (existing ? esc(existing.a || '') : '') + '</textarea></div>' +
         '<div><label class="field">' + tr('label.tags') + '</label><input class="input" id="kb-tags" placeholder="' + tr('faq.separateCommas') + '" value="' + (existing ? esc((existing.tags || []).join(', ')) : '') + '" /></div>' +
@@ -82,7 +82,7 @@
       if (!HELP_VIDEOS.length) {
         return '<div class="page-head"><div><h1>' + tr('help.title') + '</h1><p class="sub">' + tr('help.subtitle') + '</p></div>' +
           '<div class="spacer"></div><button class="btn primary" data-act="create-article">' + ic('plus') + ' ' + tr('faq.add') + '</button></div>' +
-          '<div class="card ev-empty"><h3>' + tr('help.noneYet') + '</h3><p style="margin-top:.4rem">' + tr('help.addFirst') + '</p></div>';
+          '<div class="card ev-empty"><h3>' + tr('help.noneYet') + '</h3><p class="u-mt-_4rem">' + tr('help.addFirst') + '</p></div>';
       }
       S.helpIdx = Math.min(S.helpIdx || 0, HELP_VIDEOS.length - 1);
       var v = HELP_VIDEOS[S.helpIdx];
@@ -91,7 +91,7 @@
         .map(function (r) {
           return '<button class="help-item' + (S.helpIdx === r.i ? ' active' : '') + '" data-help="' + r.i + '"><span class="no">' + (r.i + 1) + '</span><span>' + esc(helpTitle(r.x)) + '</span></button>';
         }).join('');
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('help.title') + '</h1>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('help.title') + '</h1>' +
         '<p class="sub">' + tr('help.subtitle2') + '</p></div>' +
         '<div class="spacer"></div><button class="btn primary" data-act="create-article">' + ic('plus') + ' ' + tr('faq.add') + '</button></div>' +
         '<div class="ev-toolbar"><div class="searchbox"><span class="mag">' + I.search + '</span>' +
@@ -103,7 +103,7 @@
         '<div style="font-size:.85rem;opacity:.75">' + tr('help.tutorialVideo') + '</div></div></div>' +
         '<div style="display:flex;gap:.6rem;margin-top:1rem"><button class="btn" data-act="help-prev" ' + (S.helpIdx === 0 ? 'disabled style="opacity:.45"' : '') + '>' + tr('label.previous') + '</button>' +
         '<button class="btn primary" data-act="help-next" ' + (S.helpIdx === HELP_VIDEOS.length - 1 ? 'disabled style="opacity:.45"' : '') + '>' + tr('label.next') + '</button></div>' +
-        '<h3 style="margin-top:1.3rem">' + tr('label.answer') + '</h3><p style="color:var(--ink-2);margin-top:.4rem">' + esc(helpAnswer(v)) + '</p>' +
+        '<h3 style="margin-top:1.3rem">' + tr('label.answer') + '</h3><p class="u-c-ink-2_mt-_4rem">' + esc(helpAnswer(v)) + '</p>' +
         (v.img ? '<img src="' + esc(v.img) + '" alt="" style="max-width:100%;border-radius:12px;margin-top:1rem" />' : '') +
         '<div class="entity-actions"><button class="btn sm primary" data-act="faq-edit">' + tr('help.editThisFaq') + '</button>' +
         '<button class="btn sm" data-act="faq-delete">' + tr('label.delete') + '</button></div></div></div>';
@@ -139,7 +139,7 @@
     function progCountText() { return countLine(progFiltered().length, PROGRAMS.length, 'programs'); }
     function progRowsHtml() {
       var rows = progFiltered();
-      if (!rows.length) return '<tr><td colspan="6" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('programs.noMatch') + '</td></tr>';
+      if (!rows.length) return '<tr><td colspan="6" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('programs.noMatch') + '</td></tr>';
       return rows.map(function (r) {
         var p = r.p;
         return '<tr><td data-l="' + tr('label.select') + '"><input type="checkbox" aria-label="' + tr('programs.select') + ' ' + esc(p.n) + '" /></td>' +
@@ -255,7 +255,7 @@
 
     function exRowsHtml() {
       var list = exFiltered();
-      if (!list.length) return '<tr><td colspan="8" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('exercises.noMatch') + '</td></tr>';
+      if (!list.length) return '<tr><td colspan="8" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('exercises.noMatch') + '</td></tr>';
       var lastLevel = '';
       return list.map(function (r) {
         var e = r.e;
@@ -274,7 +274,7 @@
           '<td data-l="' + tr('exerciseModal.muscleGroup') + '">' + esc(sentLabel(e, 'muscle') || muscleLabel(e.muscle)) + '</td>' +
           '<td data-l="' + tr('label.category') + '">' + esc(sentLabel(e, 'exCat') || exerciseCategoryLabel(e.exCat || 'Strength')) + '</td>' +
           '<td data-l="' + tr('exerciseList.mostRecent') + '"><span style="color:var(--ev-blue);font-weight:650">' + esc(e.recent || '1w') + '</span></td>' +
-          '<td data-l="' + tr('label.custom') + '">' + (e.custom ? '<span style="color:var(--ink-3)" title="' + tr('exerciseList.custom') + '">' + ic('checkcircle') + '</span>' : '') + '</td>' +
+          '<td data-l="' + tr('label.custom') + '">' + (e.custom ? '<span class="u-c-ink-3" title="' + tr('exerciseList.custom') + '">' + ic('checkcircle') + '</span>' : '') + '</td>' +
           '<td class="col-actions" data-l="' + tr('label.actions') + '"><button class="ev-icon-btn" data-rowmenu="exercise" data-i="' + r.i + '" title="' + tr('label.moreActions') + '" aria-label="' + tr('label.moreActions') + '">' + ic('dots') + '</button></td></tr>';
       }).join('');
     }
@@ -301,7 +301,7 @@
 
     function planRowsHtml() {
       var rows = planFiltered();
-      if (!rows.length) return '<tr><td colspan="8" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('mealPlan.noMatch') + '</td></tr>';
+      if (!rows.length) return '<tr><td colspan="8" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('mealPlan.noMatch') + '</td></tr>';
       return rows.map(function (r) {
         var p = r.p;
         return '<tr><td data-l="' + tr('label.select') + '"><input type="checkbox" aria-label="' + tr('programs.select') + ' ' + esc(p.n) + '" /></td>' +
@@ -330,7 +330,7 @@
     function nutCountText() { return countLine(nutFiltered().length, RECIPES.length, 'recipes'); }
     function nutRowsHtml() {
       var list = nutFiltered();
-      if (!list.length) return '<tr><td colspan="8" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('memberRecipes.noMatch') + '</td></tr>';
+      if (!list.length) return '<tr><td colspan="8" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('memberRecipes.noMatch') + '</td></tr>';
       return list.map(function (row) {
         var r = row.recipe;
         return '<tr><td data-l="' + tr('label.select') + '"><input type="checkbox" aria-label="' + tr('programs.select') + ' ' + esc(r.n) + '" /></td>' +
@@ -372,9 +372,9 @@
           '<div>' + esc(p.ph) + '</div>' +
           (p.lastContact ? '<div>' + tr('potential.lastContact', { date: fmtDate(p.lastContact) }) + (noContact > 0 ? tr('potential.noContactFor', { count: countLabel(noContact, 'day') }) : '') + '</div>' : '') +
           (p.nextFollow ? '<div>' + tr('potential.nextFollowUp', { date: fmtDate(p.nextFollow) }) + '</div>' : '') +
-          (p.note ? '<div style="color:var(--ink-3)">“' + esc(p.note) + '”</div>' : '') +
+          (p.note ? '<div class="u-c-ink-3">“' + esc(p.note) + '”</div>' : '') +
         '</div>' +
-        '<div class="chip-row" style="margin-top:.7rem" role="group" aria-label="' + tr('potential.moveToStatus', { name: esc(p.n) }) + '">' +
+        '<div class="chip-row u-mt-_7rem" role="group" aria-label="' + tr('potential.moveToStatus', { name: esc(p.n) }) + '">' +
           POT_STATUSES.map(function (status) {
             return '<button class="chip' + (p.status === status ? ' on' : '') + '" data-potstatus="' + i + '" data-v="' + esc(status) + '">' + esc(status) + '</button>';
           }).join('') +
@@ -395,9 +395,9 @@
       var fallback = 'Hello ' + p.n + ', this is ZF Coaching. ' + (p.pkg ? 'About the ' + p.pkg + ' you asked about, ' : '') +
         'we would love to help you reach your goal' + (p.goal ? ' (' + p.goal + ')' : '') + '. Shall I send you the full offer details?';
       openModal(modalHead(tr('offerModal.write') + esc(p.n)) +
-        '<form id="offer-form" style="display:grid;gap:.85rem">' +
+        '<form id="offer-form" class="u-d-grid_gap-_85rem">' +
         '<div><label class="field">' + tr('offerModal.message') + '</label><textarea class="input" id="offer-text" rows="5">' + esc(p.offerMessage || fallback) + '</textarea></div>' +
-        '<p style="font-size:.85rem;color:var(--ink-3)">' + tr('offerModal.hint') + '</p>' +
+        '<p class="u-fs-_85rem_c-ink-3">' + tr('offerModal.hint') + '</p>' +
         '<div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn" type="submit">' + tr('offerModal.save') + '</button>' +
         '<button class="btn primary" type="button" id="offer-send">' + tr('offerModal.saveAndSend') + '</button></div></form>');
       function saveOffer() { p.offerMessage = document.getElementById('offer-text').value.trim(); return p.offerMessage; }

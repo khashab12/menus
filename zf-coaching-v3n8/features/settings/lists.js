@@ -231,7 +231,7 @@ function zfListsSection(kind) {
     '<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">' +
       '<strong style="font-size:.98rem">' + esc(listKindLabel(kind)) + '</strong>' +
       '<span style="color:var(--ink-3);font-size:.8rem">' + esc(tr('lists.activeCount', { count: countLabel(activeCount, 'value') })) + '</span>' +
-      '<span class="spacer" style="flex:1"></span>' +
+      '<span class="spacer u-flex-1"></span>' +
       '<button class="btn sm" data-list-add="' + esc(kind) + '">' + tr('lists.add') + '</button>' +
     '</div>' +
     (rows.length ? rows.map(function (row, idx) {
@@ -256,16 +256,16 @@ function pageListOptions() {
   var kinds = Object.keys(ZF_LISTS.kinds || {});
   var body;
   if (ZF_LISTS.error) {
-    body = '<p style="color:var(--ink-2)">' + esc(ZF_LISTS.error) + '</p>' +
+    body = '<p class="u-c-ink-2">' + esc(ZF_LISTS.error) + '</p>' +
       '<button class="btn" data-list-reload>' + tr('lists.reload') + '</button>';
   } else if (!ZF_LISTS.loaded) {
-    body = '<p style="color:var(--ink-3)">' + tr('lists.loading') + '</p>';
+    body = '<p class="u-c-ink-3">' + tr('lists.loading') + '</p>';
   } else if (!kinds.length) {
-    body = '<p style="color:var(--ink-3)">' + tr('lists.none') + '</p>';
+    body = '<p class="u-c-ink-3">' + tr('lists.none') + '</p>';
   } else {
     body = kinds.map(zfListsSection).join('');
   }
-  return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('lists.title') + '</h1>' +
+  return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('lists.title') + '</h1>' +
       '<p style="color:var(--ink-2);font-size:.9rem;max-width:640px;line-height:1.6">' + tr('lists.intro') + '</p></div></div>' +
     body;
 }

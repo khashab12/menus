@@ -192,7 +192,7 @@
         var h = '<button class="ev-link' + (act === sec.id ? ' active' : '') + '" data-section="' + sec.id + '"' +
           (sec.noFly || !hasChildren ? '' : ' data-fly="' + sec.id + '" aria-haspopup="menu"') +
           (rail ? ' data-tip="' + esc(sec.t) + '" title="' + esc(sec.t) + '"' : '') + '>' +
-          '<span' + (sec.blue ? ' style="color:var(--ev-blue)"' : '') + '>' + ic(sec.i) + '</span><span class="lbl">' + esc(sec.t) + '</span></button>';
+          '<span' + (sec.blue ? ' class="u-c-ev-blue"' : '') + '>' + ic(sec.i) + '</span><span class="lbl">' + esc(sec.t) + '</span></button>';
         if (!sec.noFly && hasChildren) h += flyPanelHtml(sec, S.adminPage, 'data-admin');
         return h;
       }
@@ -230,7 +230,7 @@
           '<button data-copy-invite title="' + trOr('nav.copyAppAddress', 'Copy app address') + '" aria-label="' + trOr('nav.copyAppAddress', 'Copy app address') + '">' + ic('copy') + '</button></div></div>'
         : '';
       return '<aside class="ev-subpanel" id="ev-subpanel">' +
-        '<div class="ev-sub-head"><span style="flex:1">' + esc(sec.t) + '</span>' +
+        '<div class="ev-sub-head"><span class="u-flex-1">' + esc(sec.t) + '</span>' +
         (sec.id === 'clients' ? '<button class="ev-icon-btn" data-act="manage-segments" title="' + trOr('nav.manageSegments', 'Manage Segments') + '" aria-label="' + trOr('nav.manageSegments', 'Manage Segments') + '">' + ic('gear') + '</button>' : '') +
         '</div>' +
         '<nav class="ev-sub-nav">' +
@@ -251,11 +251,10 @@
         '<button class="ev-icon-btn" data-subpanel-toggle title="' + trOr('nav.togglePanel', 'Toggle panel') + '" aria-label="' + trOr('nav.togglePanel', 'Toggle panel') + '">' + ic('list') + '</button>' +
         (S.navMode === 'hidden'
           ? '<button class="ev-icon-btn" data-nav-toggle aria-label="' + trOr('nav.openMenu', 'Open menu') + '" id="ev-burger">' + ic('menu') + '</button>'
-          : '<button class="ev-icon-btn" data-menu="admin" aria-label="' + trOr('nav.openMenu', 'Open menu') + '" style="display:none" id="ev-burger">' + ic('menu') + '</button>') +
+          : '<button class="ev-icon-btn u-d-none" data-menu="admin" aria-label="' + trOr('nav.openMenu', 'Open menu') + '" id="ev-burger">' + ic('menu') + '</button>') +
         '<span class="spacer"></span>' +
         '<span class="ev-search-wrap"><button class="ev-icon-btn ev-tip" data-top-search data-tip="' + trOr('nav.searchClients', 'Search clients') + '" aria-label="' + trOr('nav.searchClients', 'Search clients') + '">' + ic('search') + '</button><span id="ev-search-slot"></span></span>' +
         '<button class="ev-icon-btn ev-tip" data-admin="help" data-tip="' + trOr('nav.helpGuides', 'Help &amp; Guides') + '" aria-label="' + trOr('nav.helpGuides', 'Help and Guides') + '">' + ic('book') + '</button>' +
-        '<button class="ev-icon-btn ev-tip" data-admin="product-updates" data-tip="' + trOr('nav.productUpdates', 'Product Updates') + '" aria-label="' + trOr('nav.productUpdates', 'Product Updates') + '">' + ic('mega') + '</button>' +
         '<button class="ev-icon-btn ev-tip" data-admin="tasks" data-tip="' + trOr('nav.tasksSection', 'Tasks') + '" aria-label="' + trOr('nav.tasksSection', 'Tasks') + '">' + ic('clipcheck') + '</button>' +
         '<button class="ev-icon-btn ev-tip" data-admin="quickstart" data-tip="' + tr('label.resources') + '" aria-label="' + tr('label.resources') + '">' + ic('rocket') + '</button>' +
         '<button class="ev-icon-btn ev-tip" data-notifications data-tip="' + trOr('nav.notificationCenter', 'Notifications') + '" aria-label="' + trOr('nav.notificationCenter', 'Notifications') + '">' + ic('bell') +
@@ -869,7 +868,7 @@
       var root = document.getElementById('ev-layer-root');
       root.innerHTML = '<div class="ev-menu" style="left:' + Math.min(r.left, window.innerWidth - 260) + 'px;bottom:' + (window.innerHeight - r.top + 8) + 'px">' +
         '<div class="hd"><div style="font-weight:750">' + esc(COACH.name) + '</div>' +
-        (COACH.email ? '<div style="font-size:.8rem;color:var(--ink-3)">' + esc(COACH.email) + '</div>' : '<div style="font-size:.8rem;color:var(--ink-3)">No email set in Settings</div>') + '</div>' +
+        (COACH.email ? '<div class="u-fs-_8rem_c-ink-3">' + esc(COACH.email) + '</div>' : '<div class="u-fs-_8rem_c-ink-3">No email set in Settings</div>') + '</div>' +
         items.map(function (it) {
           return '<button data-acct="' + esc(it[0]) + '"' + (it[1] ? ' data-acct-page="' + it[1] + '"' : '') + '>' + esc(ACCT_LABELS[it[0]] ? tr(ACCT_LABELS[it[0]]) : it[0]) + '</button>';
         }).join('') + '</div>';
@@ -951,7 +950,7 @@
       if (!list.length) return '<p style="padding:.6rem;color:var(--ink-3);font-size:.85rem">' + tr('nav.noClientsMatch') + '</p>';
       return list.map(function (u) {
         return '<button class="ev-search-row" data-top-client="' + USERS.indexOf(u) + '"><span class="avatar ' + u.color + '">' + initials(u.n) + '</span>' +
-          '<span style="min-width:0"><span style="display:block;font-weight:650;font-size:.88rem">' + esc(u.n) + '</span>' +
+          '<span class="u-minw-0"><span style="display:block;font-weight:650;font-size:.88rem">' + esc(u.n) + '</span>' +
           '<span style="display:block;font-size:.78rem;color:var(--ink-3)">' + esc(u.e) + ' · ' + esc(u.ph) + ' · ' + esc(u.code || '') + '</span></span></button>';
       }).join('');
     }

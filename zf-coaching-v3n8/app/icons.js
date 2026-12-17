@@ -186,7 +186,7 @@
       // No login behind the code means the code opens nothing, so there is
       // nothing to share yet.
       if (member && member.hasAccount === false) {
-        return '<span style="font-size:.8rem;color:var(--ink-3)">' + tr('clientUi.noLoginYet') + '</span>';
+        return '<span class="u-fs-_8rem_c-ink-3">' + tr('clientUi.noLoginYet') + '</span>';
       }
       var share = inviteShareFor(member);
       if (!share) return '';
@@ -1135,7 +1135,7 @@
           // password field appears, so a wrong code is answered where it was
           // typed instead of after the same password has been typed twice.
           (activate ? '<div id="invite-step1">' +
-            '<p class="login-note" style="margin-bottom:.6rem">' + tr('invite.step1Hint') + '</p>' : '') +
+            '<p class="login-note u-mb-_6rem">' + tr('invite.step1Hint') + '</p>' : '') +
           '<div><label class="field" for="login-email">' + tr('auth.emailAddress') + '</label>' +
           '<input class="input" id="login-email" type="email" required value="' + esc(lastSignInEmail()) + '" placeholder="' + (activate ? tr('reset.phEmail') : 'you@example.com') + '" autocomplete="email" /></div>' +
           (signup ? '<div><label class="field" for="login-phone">' + tr('auth.phoneNumber') + '</label>' +
@@ -1143,19 +1143,19 @@
           (activate ?
             '<div><label class="field" for="login-code">' + tr('auth.inviteCode') + '</label>' +
             '<input class="input" id="login-code" type="text" required placeholder="' + tr('invite.phCode') + '" autocomplete="one-time-code" />' +
-            '<p class="login-note" id="invite-email-error" style="display:none;color:var(--red);margin-top:.3rem"></p>' +
-            '<p class="login-note" id="invite-code-error" style="display:none;color:var(--red);margin-top:.3rem"></p>' +
+            '<p class="login-note u-d-none_c-red_mt-_3rem" id="invite-email-error"></p>' +
+            '<p class="login-note u-d-none_c-red_mt-_3rem" id="invite-code-error"></p>' +
             '<button type="button" class="btn primary sm" id="invite-check" style="width:100%;margin-top:.6rem">' + tr('invite.check') + '</button>' +
             '</div></div>' : '') +
-          (activate ? '<div id="invite-step2" style="display:none">' +
-            '<p class="login-note" style="margin-bottom:.6rem">' + tr('invite.step2Hint') + '</p>' +
+          (activate ? '<div id="invite-step2" class="u-d-none">' +
+            '<p class="login-note u-mb-_6rem">' + tr('invite.step2Hint') + '</p>' +
             '<label class="field" for="login-pass">' + tr('auth.choosePassword') + '</label>' +
             '<input class="input" id="login-pass" type="password" placeholder="' + tr('reset.phPassword') + '" autocomplete="new-password" />' +
-            '<label class="field" for="login-pass2" style="margin-top:.5rem">' + tr('auth.repeatPassword') + '</label>' +
+            '<label class="field u-mt-_5rem" for="login-pass2">' + tr('auth.repeatPassword') + '</label>' +
             '<input class="input" id="login-pass2" type="password" placeholder="' + tr('reset.phConfirm') + '" autocomplete="new-password" />' +
-            '<p class="login-note" id="invite-pass-error" style="display:none;color:var(--red);margin-top:.3rem"></p>' +
+            '<p class="login-note u-d-none_c-red_mt-_3rem" id="invite-pass-error"></p>' +
             '<button type="button" class="btn primary sm" id="invite-create" style="width:100%;margin-top:.7rem">' + tr('auth.createMyPassword') + '</button>' +
-            '<p class="login-note" style="margin-top:.55rem"><button type="button" class="linklike" id="invite-change-email">' + tr('reset.changeEmail') + '</button></p>' +
+            '<p class="login-note u-mt-_55rem"><button type="button" class="linklike" id="invite-change-email">' + tr('reset.changeEmail') + '</button></p>' +
             '</div>' : '') +
           (activate ? '' :
           '<div><label class="field" for="login-pass">' + (signin ? tr('authUi.password') : tr('auth.choosePassword')) + '</label>' +
@@ -1163,42 +1163,42 @@
           (signin ? '' :
           '<div><label class="field" for="login-pass2">' + tr('auth.repeatPassword') + '</label>' +
           '<input class="input" id="login-pass2" type="password" required placeholder="••••••••" autocomplete="new-password" /></div>') +
-          '<button class="btn primary" type="submit" id="login-submit" style="width:100%">' +
+          '<button class="btn primary u-w-100pc" type="submit" id="login-submit">' +
             (signin ? tr('auth.signIn') : (signup ? tr('auth.createMyAccount') : tr('auth.createMyPassword'))) + '</button>') +
         '</form>' +
-        '<p class="login-note" style="margin-top:.8rem">' +
+        '<p class="login-note u-mt-_8rem">' +
           // An account is made from "Start now" on the landing page, and the way
           // back in for a new member is the invite code. The sign-in screen keeps
           // one door to that, so it never shows two ways to do the same thing.
           (signin
-            ? '<button type="button" class="btn ghost sm" id="login-switch" style="width:100%">' + tr('auth.firstTimeUseInvite') + '</button>'
-            : '<button type="button" class="btn ghost sm" id="login-switch" style="width:100%">' +
+            ? '<button type="button" class="btn ghost sm u-w-100pc" id="login-switch">' + tr('auth.firstTimeUseInvite') + '</button>'
+            : '<button type="button" class="btn ghost sm u-w-100pc" id="login-switch">' +
               (signup ? tr('auth.alreadyHaveAccount') : tr('auth.alreadyHavePassword')) + '</button>') +
         '</p>' +
-        (signin ? '<div style="margin-top:.6rem">' +
-          '<button type="button" class="btn ghost sm" id="login-forgot" style="width:100%">' + tr('auth.forgotPassword') + '</button>' +
+        (signin ? '<div class="u-mt-_6rem">' +
+          '<button type="button" class="btn ghost sm u-w-100pc" id="login-forgot">' + tr('auth.forgotPassword') + '</button>' +
           // One step at a time: the code box and the new password do not exist until
           // a code has been asked for. Every message is written under the field it
           // belongs to, in the reader's language, and nothing ever says whether an
           // address has an account.
           '<div id="login-reset" style="display:none;margin-top:.6rem;padding:.9rem;border:1px solid var(--line);border-radius:10px">' +
             '<div id="reset-step1">' +
-              '<p class="login-note" style="margin-bottom:.6rem">' + tr('reset.step1Hint') + '</p>' +
+              '<p class="login-note u-mb-_6rem">' + tr('reset.step1Hint') + '</p>' +
               '<label class="field" for="reset-email">' + tr('auth.emailAddress') + '</label>' +
               '<input class="input" id="reset-email" type="email" placeholder="' + tr('reset.phEmail') + '" autocomplete="email" />' +
-              '<p class="login-note" id="reset-email-error" style="display:none;color:var(--red);margin-top:.3rem"></p>' +
+              '<p class="login-note u-d-none_c-red_mt-_3rem" id="reset-email-error"></p>' +
               '<button type="button" class="btn primary sm" id="reset-send" style="width:100%;margin-top:.6rem">' + tr('reset.sendCode') + '</button>' +
             '</div>' +
-            '<div id="reset-step2" style="display:none">' +
-              '<p class="login-note" id="reset-neutral" style="margin-bottom:.6rem">' + tr('reset.neutral') + '</p>' +
+            '<div id="reset-step2" class="u-d-none">' +
+              '<p class="login-note u-mb-_6rem" id="reset-neutral">' + tr('reset.neutral') + '</p>' +
               '<label class="field" for="reset-code">' + tr('reset.codeLabel') + '</label>' +
               '<input class="input" id="reset-code" type="text" inputmode="numeric" placeholder="' + tr('reset.phCode') + '" autocomplete="one-time-code" />' +
-              '<p class="login-note" id="reset-code-error" style="display:none;color:var(--red);margin-top:.3rem"></p>' +
-              '<label class="field" for="reset-new" style="margin-top:.5rem">' + tr('auth.newPassword') + '</label>' +
+              '<p class="login-note u-d-none_c-red_mt-_3rem" id="reset-code-error"></p>' +
+              '<label class="field u-mt-_5rem" for="reset-new">' + tr('auth.newPassword') + '</label>' +
               '<input class="input" id="reset-new" type="password" placeholder="' + tr('reset.phPassword') + '" autocomplete="new-password" />' +
-              '<label class="field" for="reset-new2" style="margin-top:.5rem">' + tr('reset.confirmPassword') + '</label>' +
+              '<label class="field u-mt-_5rem" for="reset-new2">' + tr('reset.confirmPassword') + '</label>' +
               '<input class="input" id="reset-new2" type="password" placeholder="' + tr('reset.phConfirm') + '" autocomplete="new-password" />' +
-              '<p class="login-note" id="reset-pass-error" style="display:none;color:var(--red);margin-top:.3rem"></p>' +
+              '<p class="login-note u-d-none_c-red_mt-_3rem" id="reset-pass-error"></p>' +
               '<button type="button" class="btn primary sm" id="reset-submit" style="width:100%;margin-top:.7rem">' + tr('auth.setMyPassword') + '</button>' +
               '<p class="login-note" style="margin-top:.55rem;display:flex;gap:.6rem;flex-wrap:wrap;justify-content:space-between">' +
                 '<button type="button" class="linklike" id="reset-resend">' + tr('reset.resend') + '</button>' +
@@ -1211,7 +1211,7 @@
           '<button class="btn install-btn-inline" type="button" data-install>' +
             '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>' +
             ' <span data-install-label>' + tr('auth.installApp') + '</span></button>' +
-          '<p class="login-note" style="margin-top:.55rem" data-install-note>' + tr('auth.installAppHint') + '</p>' +
+          '<p class="login-note u-mt-_55rem" data-install-note>' + tr('auth.installAppHint') + '</p>' +
         '</div>' +
       '</div></div>';
       var switcher = document.getElementById('login-switch');

@@ -102,7 +102,7 @@
             '<li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>' +
             '<li>Tap <strong>Add</strong>. The ZF Coaching icon appears on your home screen.</li>' +
             '<li>Open it from that icon: it runs full screen, without the browser bar.</li></ol>' +
-            '<button class="btn primary" type="button" data-install-help-close style="width:100%">' + tr('label.gotIt') + '</button>' +
+            '<button class="btn primary u-w-100pc" type="button" data-install-help-close>' + tr('label.gotIt') + '</button>' +
           '</div>' +
         '</div>';
       document.body.appendChild(host.firstChild);

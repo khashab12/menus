@@ -5066,5 +5066,16 @@
   'memberHome.kcalLeft': 'متبقي {n} سعرة اليوم',
   'memberHome.waterResets': 'يبدأ العدّ من الصفر كل يوم',
   'memberHome.logFirstWeight': 'سجّل وزنك',
+  // Dashboard trends.
+  'dashboard.trendRevenue': 'الدخل',
+  'dashboard.trendThisMonth': 'هذا الشهر',
+  'dashboard.trendNewClients': 'عملاء جدد',
+  'dashboard.trendCheckins': 'التزام التسجيل الأسبوعي',
+  'dashboard.trendCheckinsUnit': 'من العملاء هذا الأسبوع',
+  'dashboard.trendThisWeek': 'الآن',
+  'dashboard.trendNew': 'جديد',
+  'dashboard.clientsWord': 'عميل',
+  'clientUi.noWeightYet': 'لم يسجل وزنه بعد',
+  'clientUi.last7Days': 'آخر 7 أيام',
 };
 })();

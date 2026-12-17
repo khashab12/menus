@@ -59,7 +59,7 @@
       var hidden = CARD_LAYOUT.filter(function (item) { return item.hidden; });
       if (!hidden.length) { toast(tr('cardLayout.allOnCard')); return; }
       openModal(modalHead(tr('cardLayout.addBack')) +
-        '<p style="color:var(--ink-2);font-size:.9rem">These are off the card right now. Add one back and it returns to the place it had on the card; then you can move it with the arrows.</p>' +
+        '<p class="u-c-ink-2_fs-_9rem">These are off the card right now. Add one back and it returns to the place it had on the card; then you can move it with the arrows.</p>' +
         '<div style="display:grid;gap:.5rem;margin-top:.6rem">' +
         hidden.map(function (item) {
           return '<button type="button" class="btn sm" data-card-add="' + item.block + '" style="justify-content:space-between">' +
@@ -99,18 +99,18 @@
     }
     function clientFilesCard(u, memberIdx, key, title, note, switchedOn) {
       var items = u[key] || [];
-      return '<div class="card" style="margin-top:1rem"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">' +
-        '<h3 style="flex:1">' + title + '</h3>' +
+      return '<div class="card u-mt-1rem"><div class="u-d-flex_gap-_6rem_ai-center_fw-wrap">' +
+        '<h3 class="u-flex-1">' + title + '</h3>' +
         '<span class="badge ' + (switchedOn ? 'green' : 'grey') + '">' + (switchedOn ? tr('clientFiles.clientSeesThese') : tr('clientFiles.clientCannotSee')) + '</span>' +
         '<button class="btn primary sm" data-act="client-file-add" data-i="' + memberIdx + '" data-key="' + key + '">' + tr('label.addPlus') + '</button></div>' +
         '<p style="color:var(--ink-2);font-size:.88rem;margin:.5rem 0 .8rem">' + note + '</p>' +
         (items.length ? items.map(function (item, itemIdx) {
-          return '<div class="kv"><span><strong>' + esc(item.title || item.n || '') + '</strong><br /><small style="color:var(--ink-3)">' +
+          return '<div class="kv"><span><strong>' + esc(item.title || item.n || '') + '</strong><br /><small class="u-c-ink-3">' +
             trDate(item.date) + (item.fileName ? ' · ' + esc(item.fileName) : '') + (item.note ? ' · ' + esc(item.note) : '') +
             (item.visibleToClient ? tr('clientUi.shownToClient') : tr('clientUi.youOnly')) + '</small></span>' +
             '<span><button class="btn ghost sm" data-act="client-file-edit" data-i="' + memberIdx + '" data-key="' + key + '" data-file="' + itemIdx + '">' + tr('label.edit') + '</button>' +
             '<button class="btn ghost sm" data-act="client-file-delete" data-i="' + memberIdx + '" data-key="' + key + '" data-file="' + itemIdx + '">' + tr('label.delete') + '</button></span></div>';
-        }).join('') : '<p style="color:var(--ink-3);font-size:.9rem">' + tr('clientFiles.nothingFiled') + '</p>') + '</div>';
+        }).join('') : '<p class="u-c-ink-3_fs-_9rem">' + tr('clientFiles.nothingFiled') + '</p>') + '</div>';
     }
     function clientFileModal(key, memberIdx, itemIdx) {
       var member = USERS[memberIdx];
@@ -119,7 +119,7 @@
       var existing = itemIdx == null ? null : list[itemIdx];
       var label = key === 'medicalResults' ? 'medical result' : 'screenshot';
       openModal(modalHead((existing ? 'Edit ' : 'Add ') + label) +
-        '<form id="cf-form" style="display:grid;gap:.85rem">' +
+        '<form id="cf-form" class="u-d-grid_gap-_85rem">' +
         '<div><label class="field">' + tr('clientUi.titleField') + '</label><input class="input" id="cf-title" required value="' + (existing ? esc(existing.title || existing.n || '') : '') + '" placeholder="' + tr('clientFile.placeholder') + '" /></div>' +
         '<div><label class="field">' + tr('label.date') + '</label><input class="input" id="cf-date" type="date" value="' + esc(existing ? existing.date : todayStr()) + '" /></div>' +
         '<div><label class="field">' + tr('document.fileName') + '</label><input class="input" id="cf-file" value="' + (existing ? esc(existing.fileName || '') : '') + '" placeholder="' + tr('document.storedName') + '" /></div>' +
@@ -149,14 +149,14 @@
       function rowHtml(logo, title, status, statusCls, dateStr, extra) {
         return '<div style="display:flex;gap:.5rem;align-items:flex-start;padding:.5rem 0;border-top:1px solid var(--line)">' +
           '<div style="padding-top:.15rem">' + formLogo(logo) + '</div>' +
-          '<div style="flex:1;min-width:0"><div><strong style="font-size:.9rem">' + esc(title) + '</strong> ' +
+          '<div style="flex:1;min-width:0"><div><strong class="u-fs-_9rem">' + esc(title) + '</strong> ' +
           '<span class="badge ' + statusCls + '">' + esc(status) + '</span></div>' +
-          '<div style="font-size:.8rem;color:var(--ink-3)">' + (dateStr || tr('usersUi.dateNotRecorded')) + '</div>' +
+          '<div class="u-fs-_8rem_c-ink-3">' + (dateStr || tr('usersUi.dateNotRecorded')) + '</div>' +
           (extra || '') + '</div></div>';
       }
       var welcomeDate = f.welcomeDate || f.welcomeSentAt || null;
       var initialDate = f.initialDate || null;
-      return '<div class="card"><h3 style="margin-bottom:.4rem">' + tr('label.forms') + '</h3>' +
+      return '<div class="card"><h3 class="u-mb-_4rem">' + tr('label.forms') + '</h3>' +
         '<p style="color:var(--ink-2);font-size:.86rem;margin-bottom:.2rem">' + tr('clientForms.explainer') + '</p>' +
         rowHtml('ms', tr('clientForms.welcomeForm'), formState(f.welcome, 'notSent'), f.welcome === 'Done' ? 'green' : f.welcome === 'Sent' ? 'amber' : 'grey',
           welcomeDate ? tr('usersUi.madeOn', { date: trDate(welcomeDate), ago: agoLabel(daysSince(welcomeDate)) }) : null,
@@ -167,12 +167,12 @@
           initialDate ? tr('usersUi.madeOn', { date: trDate(initialDate), ago: agoLabel(daysSince(initialDate)) }) : null,
           '<div style="margin-top:.35rem">' + (f.initialAnswers
             ? '<button class="btn ghost sm" data-act="initial-answers" data-i="' + i + '">' + tr('clientForms.readAnswers') + '</button>'
-            : '<span style="font-size:.8rem;color:var(--ink-3)">' + tr('clientForms.notAnswered') + '</span>') + '</div>') +
+            : '<span class="u-fs-_8rem_c-ink-3">' + tr('clientForms.notAnswered') + '</span>') + '</div>') +
         rowHtml('zf', tr('clientForms.weeklyCheckin'), newest ? tr('clientUi.filled') : tr('clientUi.notFilledYet'), newest ? 'green' : 'grey',
           newest ? tr('clientUi.newest', { date: trDate(newest.date), ago: agoLabel(daysSince(newest.date)) }) + (checkins.length > 1 ? tr('clientUi.inTotal', { count: checkins.length }) : '') : null,
           '<div style="display:flex;gap:.35rem;margin-top:.35rem;flex-wrap:wrap">' +
           '<button class="btn ghost sm" data-act="checkin-send" data-i="' + i + '">' + tr('clientForms.sendThisWeek') + '</button></div>') +
-        (checkins.length ? '<div style="margin-top:.7rem"><div class="ev-eyebrow" style="margin-bottom:.35rem">' + (checkins.length > 1 ? tr('clientForms.everyCheckin') : tr('clientForms.whatHeAnswered')) + '</div>' + checkinComparisonHtml(u) + '</div>' : '') +
+        (checkins.length ? '<div class="u-mt-_7rem"><div class="ev-eyebrow u-mb-_35rem">' + (checkins.length > 1 ? tr('clientForms.everyCheckin') : tr('clientForms.whatHeAnswered')) + '</div>' + checkinComparisonHtml(u) + '</div>' : '') +
         '</div>';
     }
     function tagPickerHtml(selected) {
@@ -193,7 +193,7 @@
       var alternates = existing ? (existing.alternates || []).slice() : [];
       var imageNames = existing ? (existing.images || []).slice() : [];
       function alternateRows() {
-        if (!alternates.length) return '<p style="color:var(--ink-3);font-size:.86rem">' + tr('exForm.noAlternates') + '</p>';
+        if (!alternates.length) return '<p class="u-c-ink-3_fs-_86rem">' + tr('exForm.noAlternates') + '</p>';
         return alternates.map(function (name, idx) {
           return '<div class="kv" draggable="true" data-alt-row="' + idx + '" style="cursor:grab"><span>⠿ ' + esc(name) + '</span><span>' +
             '<button type="button" class="btn ghost sm" data-alt-up="' + idx + '" aria-label="' + tr('formBuilder.moveUp') + '">↑</button>' +
@@ -203,33 +203,33 @@
       }
       openModal(modalHead(existing ? tr('exForm.editTitle') : tr('exForm.addTitle')) +
       '<form id="ce-form"><div class="grid c2" style="gap:1.4rem;align-items:start">' +
-      '<div style="display:grid;gap:.85rem">' +
+      '<div class="u-d-grid_gap-_85rem">' +
         '<div><label class="field">' + tr('exForm.name') + '</label><input class="input" id="ce-name" required placeholder="' + tr('exForm.name') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
         '<div><label class="field">' + tr('diff.title') + '</label><select class="input" id="ce-difficulty">' +
           DIFFICULTY_LEVELS.map(function (level) {
             var on = existing ? existing.difficulty === level : (preset && preset.difficulty === level);
             return '<option value="' + esc(level) + '"' + (on ? ' selected' : '') + '>' + esc(diffLevelLabel(level)) + '</option>';
           }).join('') + '</select></div>' +
-        '<div><label class="field">' + tr('exerciseModal.muscleGroup') + '</label><div style="display:flex;gap:.5rem"><select class="input" id="ce-muscle" style="flex:1">' +
+        '<div><label class="field">' + tr('exerciseModal.muscleGroup') + '</label><div class="u-d-flex_gap-_5rem"><select class="input u-flex-1" id="ce-muscle">' +
           optionListLabelledHtml(MUSCLE_GROUPS, existing ? existing.muscle : '', muscleLabel) + '</select>' +
           '<button type="button" class="btn sm" id="ce-add-muscle">+ ' + tr('exForm.addMuscle') + '</button></div></div>' +
-        '<div><label class="field">' + tr('label.category') + '</label><div style="display:flex;gap:.5rem"><select class="input" id="ce-cat" style="flex:1">' +
+        '<div><label class="field">' + tr('label.category') + '</label><div class="u-d-flex_gap-_5rem"><select class="input u-flex-1" id="ce-cat">' +
           optionListLabelledHtml(EXERCISE_CATEGORIES, existing ? existing.exCat : '', exerciseCategoryLabel) + '</select>' +
           '<button type="button" class="btn sm" id="ce-add-category">+ ' + tr('exForm.addCategory') + '</button></div></div>' +
         '<div><label class="field">' + tr('label.equipment') + '</label><input class="input" id="ce-equip" placeholder="' + tr('exForm.equipHint') + '" value="' + (existing ? esc(existing.equip || '') : '') + '" /></div>' +
         '<div><label class="field">' + tr('label.tags') + '<span style="font-weight:500;text-transform:none;letter-spacing:0">' + tr('exForm.pickTwo') + '</span></label>' +
           '<div id="ce-tag-set" style="display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.35rem 0">' + tagPickerHtml(existing ? (existing.tags || []) : []) + '</div>' +
-          '<div style="display:flex;gap:.5rem"><input class="input" id="ce-tag-new" placeholder="' + tr('exForm.newTagHint') + '" style="flex:1" />' +
+          '<div class="u-d-flex_gap-_5rem"><input class="input u-flex-1" id="ce-tag-new" placeholder="' + tr('exForm.newTagHint') + '" />' +
           '<button type="button" class="btn sm" id="ce-tag-add">+ ' + tr('exForm.addTag') + '</button></div>' +
           '<p style="font-size:.8rem;color:var(--ink-3);margin-top:.3rem">' + tr('exForm.tagNote') + '</p></div>' +
         '<div><label class="field">' + tr('exForm.instructions') + '<span style="font-weight:500;text-transform:none;letter-spacing:0">' + tr('exForm.instructionsHint') + '</span></label><textarea class="input" id="ce-steps" rows="3" placeholder="' + tr('exForm.instructionsPlaceholder') + '">' + (existing ? esc(existing.steps.join('\n')) : '') + '</textarea></div>' +
         '<div><label class="field">' + tr('exForm.alternates') + '</label><div id="ce-alternates">' + alternateRows() + '</div>' +
-        '<div style="display:flex;gap:.5rem;margin-top:.5rem"><select class="input" id="ce-alt-pick" style="flex:1">' +
+        '<div style="display:flex;gap:.5rem;margin-top:.5rem"><select class="input u-flex-1" id="ce-alt-pick">' +
           EXERCISES_LIB.filter(function (e) { return !existing || e.n !== existing.n; }).map(function (e) { return '<option>' + esc(e.n) + '</option>'; }).join('') +
           '</select><button type="button" class="btn sm" id="ce-alt-add">' + tr('exForm.addAlternate') + '</button></div>' +
         '<p style="font-size:.8rem;color:var(--ink-3);margin-top:.35rem">' + tr('exForm.alternatesHint') + '</p></div>' +
       '</div>' +
-      '<div style="display:grid;gap:.85rem"><h3 style="font-size:1rem">' + tr('exForm.media') + '</h3>' +
+      '<div class="u-d-grid_gap-_85rem"><h3 style="font-size:1rem">' + tr('exForm.media') + '</h3>' +
         '<div><label class="field">' + tr('exForm.video') + '</label><input class="input" id="ce-video" placeholder="' + tr('exForm.videoHint') + '" value="' + (existing ? esc(existing.video || '') : '') + '" /></div>' +
         '<div><label class="field">' + tr('exForm.photos') + '</label>' +
         '<input class="input" id="ce-images" type="file" accept="image/*" multiple />' +
@@ -237,7 +237,7 @@
           (imageNames.length ? countLabel(imageNames.length, 'image') + ' ' + tr('exForm.imagesAttached') : 'Drag and drop up to 4 images here, or choose files. Accepted: jpg, jpeg, png') + '</div></div>' +
         '<div><label class="field">' + tr('exForm.videoSource') + '</label><select class="input" id="ce-src"><option value="">' + tr('exForm.chooseSource') + '</option>' +
         ['Filmed by ZF Coaching', 'YouTube', 'Vimeo', 'Other'].map(function (source) { return '<option value="' + esc(source) + '">' + esc(videoSrcLabel(source)) + '</option>'; }).join('') + '</select></div>' +
-        '<p style="font-size:.82rem;color:var(--ink-3)">' + tr('exForm.mediaNote') + '</p>' +
+        '<p class="u-fs-_82rem_c-ink-3">' + tr('exForm.mediaNote') + '</p>' +
       '</div></div>' +
       '<div style="display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.3rem">' +
       '<button class="btn" type="submit" data-save="stay">' + tr('label.save') + '</button>' +

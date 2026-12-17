@@ -5,19 +5,19 @@
       var existing = editIdx == null ? null : POTENTIAL[editIdx];
       var val = function (key) { return existing ? esc(existing[key] || '') : ''; };
       openModal(modalHead(existing ? tr('potential.editTitle') + esc(existing.n) : tr('potential.add')) +
-      '<form id="pot-form" style="display:grid;gap:.85rem">' +
+      '<form id="pot-form" class="u-d-grid_gap-_85rem">' +
         '<div><label class="field">' + tr('potential.nameLabel') + '</label><input class="input" id="pot-name" required placeholder="' + tr('potential.namePlaceholder') + '" value="' + val('n') + '" /></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('potential.whatsappNumber') + '</label><input class="input" id="pot-phone" type="tel" placeholder="+20 1xx xxx xxxx" value="' + val('ph') + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('potential.whatsappNumber') + '</label><input class="input" id="pot-phone" type="tel" placeholder="+20 1xx xxx xxxx" value="' + val('ph') + '" /></div>' +
         '<div><label class="field">' + tr('potential.socials') + '</label><input class="input" id="pot-social" placeholder="@username" value="' + val('social') + '" /></div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('potential.cameFrom') + '</label><select class="input" id="pot-source">' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('potential.cameFrom') + '</label><select class="input" id="pot-source">' +
           POT_SOURCES.map(function (s) { return '<option value="' + s + '"' + (existing && potSourceKey(existing.source) === s ? ' selected' : '') + '>' + potSourceLabel(s) + '</option>'; }).join('') + '</select></div>' +
         '<div><label class="field">' + tr('label.status') + '</label><select class="input" id="pot-status">' +
           POT_STATUSES.map(function (s) { return '<option' + (existing && existing.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('clientUi.goalLabel') + '</label><input class="input" id="pot-goal" placeholder="' + tr('potential.cameFromPlaceholder') + '" value="' + val('goal') + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('clientUi.goalLabel') + '</label><input class="input" id="pot-goal" placeholder="' + tr('potential.cameFromPlaceholder') + '" value="' + val('goal') + '" /></div>' +
         '<div><label class="field">' + tr('potential.packageApprox') + '</label><input class="input" id="pot-pkg" placeholder="' + tr('potential.packagePlaceholder') + '" value="' + val('pkg') + '" /></div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('potential.whyNotInterested') + '</label><input class="input" id="pot-why" placeholder="' + tr('potential.whyNotPlaceholder') + '" value="' + val('why') + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('potential.whyNotInterested') + '</label><input class="input" id="pot-why" placeholder="' + tr('potential.whyNotPlaceholder') + '" value="' + val('why') + '" /></div>' +
         '<div><label class="field">' + tr('potential.holdingBack') + '</label><input class="input" id="pot-hold" placeholder="' + tr('potential.holdingBackPlaceholder') + '" value="' + val('hold') + '" /></div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('potential.lastContactDate') + '</label><input class="input" id="pot-last" type="date" value="' + val('lastContact') + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('potential.lastContactDate') + '</label><input class="input" id="pot-last" type="date" value="' + val('lastContact') + '" /></div>' +
         '<div><label class="field">' + tr('potential.nextFollowUp') + '</label><input class="input" id="pot-next" type="date" value="' + val('nextFollow') + '" /></div></div>' +
         '<div><label class="field">' + tr('potential.hisProblem') + '</label><textarea class="input" id="pot-problem" rows="2" placeholder="' + tr('potential.hisProblemHint') + '">' + val('problem') + '</textarea></div>' +
         '<div><label class="field">' + tr('potential.whatWasDone') + '</label><textarea class="input" id="pot-handled" rows="2" placeholder="' + tr('potential.whatWasDoneHint') + '">' + val('handled') + '</textarea></div>' +
@@ -48,10 +48,10 @@
     function editMemberModal(i) {
       var u = USERS[i]; if (!u) return;
       openModal(modalHead(tr('rowMenu.editClient') + ': ' + esc(u.n)) +
-      '<form id="em-form" style="display:grid;gap:.85rem">' +
-        '<p style="font-size:.88rem;color:var(--ink-2)">' + tr('editClient.clientCode') + '<span class="badge blue">' + esc(u.code || '') + '</span>' + tr('editClient.codeFixed') + '</p>' +
+      '<form id="em-form" class="u-d-grid_gap-_85rem">' +
+        '<p class="u-fs-_88rem_c-ink-2">' + tr('editClient.clientCode') + '<span class="badge blue">' + esc(u.code || '') + '</span>' + tr('editClient.codeFixed') + '</p>' +
         '<div><label class="field">' + tr('editClient.fullName') + '</label><input class="input" id="em-name" required value="' + esc(u.n) + '" /></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('label.email') + '</label><input class="input" id="em-email" type="email" required value="' + esc(u.e) + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('label.email') + '</label><input class="input" id="em-email" type="email" required value="' + esc(u.e) + '" /></div>' +
         '<div><label class="field">' + tr('newClient.phoneWhatsApp') + '</label><input class="input" id="em-phone" type="tel" required value="' + esc(u.ph) + '" /></div></div>' +
         '<div><label class="field">' + tr('newClient.medicalCondition') + '</label><input class="input" id="em-medical" placeholder="' + tr('newClient.leaveEmpty') + '" value="' + esc(u.medical || '') + '" /></div>' +
         '<div><label class="field">' + tr('editClient.listsGroups') + '</label><div style="display:flex;flex-wrap:wrap;gap:.9rem">' +
@@ -59,18 +59,18 @@
             return '<label style="display:flex;gap:.4rem;align-items:center;font-size:.88rem;cursor:pointer">' +
               '<input type="checkbox" data-emgroup="' + esc(g) + '"' + ((u.groups || []).indexOf(g) > -1 ? ' checked' : '') + ' /> ' + esc(g) + '</label>';
           }).join('') + '</div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('label.subscription') + '</label>' + '<select class="input" id="em-sub" data-sub-select data-sub-current="' + esc(u.sub || '') + '">' + zfSubscriptionOptionsHtml(u.sub || '') + '</select>' + '</div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('label.subscription') + '</label>' + '<select class="input" id="em-sub" data-sub-select data-sub-current="' + esc(u.sub || '') + '">' + zfSubscriptionOptionsHtml(u.sub || '') + '</select>' + '</div>' +
         '<div><label class="field">' + tr('label.payment') + '</label><select class="input" id="em-paid">' + [['Paid', 'common.paid'], ['Pending', 'common.pending'], ['Not yet', 'common.notYet']].map(function (p) { return '<option value="' + p[0] + '">' + tr(p[1]) + '</option>'; }).join('') + '</select></div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('editClient.subscriptionEnds') + '</label><input class="input" id="em-subend" type="date" value="' + esc(u.subEnd || '') + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('editClient.subscriptionEnds') + '</label><input class="input" id="em-subend" type="date" value="' + esc(u.subEnd || '') + '" /></div>' +
         '<div><label class="field">' + tr('editClient.profilePhoto') + '</label>' +
         '<div class="file-pick"><label class="btn sm" for="em-photo">' + tr('editClient.choosePhoto') + '</label>' +
         '<span class="file-pick-name" id="em-photo-name">' + tr('editClient.noFileChosen') + '</span>' +
         '<input id="em-photo" type="file" accept="image/*" hidden /></div>' +
         '<p class="file-pick-help" id="em-photo-note">' +
           (u.photo ? 'A photo is saved for this client. Choosing another one replaces it.' : 'No photo yet. JPG or PNG, up to 10 MB.') + '</p></div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('editClient.welcomeForm') + '</label><select class="input" id="em-welcome"><option>' + tr('common.notSent') + '</option><option>' + tr('common.statusSent') + '</option><option>' + tr('common.statusDone') + '</option></select></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('editClient.welcomeForm') + '</label><select class="input" id="em-welcome"><option>' + tr('common.notSent') + '</option><option>' + tr('common.statusSent') + '</option><option>' + tr('common.statusDone') + '</option></select></div>' +
         '<div><label class="field">' + tr('editClient.initialDetailedForm') + '</label><select class="input" id="em-initial"><option>' + tr('common.pending') + '</option><option>' + tr('common.statusDone') + '</option></select></div></div>' +
-        '<label style="display:flex;gap:.5rem;align-items:center;font-size:.9rem;cursor:pointer"><input type="checkbox" id="em-renew" />' + tr('editClient.renewFromToday') + '</label>' +
+        '<label class="u-d-flex_gap-_5rem_ai-center_fs-_9rem_cur-pointer"><input type="checkbox" id="em-renew" />' + tr('editClient.renewFromToday') + '</label>' +
         '<button class="btn primary" type="submit">' + tr('common.saveChanges') + '</button></form>');
       document.getElementById('em-sub').value = u.sub;
       document.getElementById('em-paid').value = u.paid || 'Paid';
@@ -127,12 +127,12 @@
       openModal(
       '<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem"><h2 style="font-size:1.25rem;flex:1">' + tr('newClient.title') + '</h2>' +
       '<button class="btn sm" data-act="import">' + tr('newClient.addMultiple') + '</button></div>' +
-      '<form id="cu-form" style="display:grid;gap:.95rem">' +
+      '<form id="cu-form" class="u-d-grid_gap-_95rem">' +
         '<div class="ev-radio-pills" id="cu-cat">' +
           ['Online', 'In-Person', 'Hybrid'].map(function (c, idx) {
             return '<button type="button" data-cat="' + c + '" class="' + (idx === 0 ? 'on' : '') + '">' + esc(catLabel(c)) + '</button>';
           }).join('') + '</div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('newClient.firstName') + '</label><input class="input" id="cu-first" required placeholder="' + tr('newClient.firstNamePlaceholder') + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('newClient.firstName') + '</label><input class="input" id="cu-first" required placeholder="' + tr('newClient.firstNamePlaceholder') + '" /></div>' +
         '<div><label class="field">' + tr('newClient.lastName') + '</label><input class="input" id="cu-last" placeholder="' + tr('newClient.lastNamePlaceholder') + '" /></div></div>' +
         '<div><label class="field">' + tr('label.email') + '</label><input class="input" id="cu-email" type="email" required placeholder="' + tr('newClient.emailPlaceholder') + '" /></div>' +
         '<div><label class="field">' + tr('newClient.assignTo') + '</label><select class="input" id="cu-coach"><option value="">' + esc(COACH.name) + '</option>' + coachOptionList('', false) + '</select></div>' +
@@ -140,9 +140,9 @@
         '<span><strong style="font-size:.92rem">' + tr('newClient.sendInvite') + '</strong><br />' +
         '<em style="color:var(--ink-2);font-size:.85rem">' + tr('newClient.sendInviteHint') + '</em></span></label>' +
         '<div class="ev-sub-sep" style="margin:.2rem 0"></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('newClient.phoneWhatsApp') + '</label><input class="input" id="cu-phone" type="tel" required placeholder="' + tr('newClient.phonePlaceholder') + '" /></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('newClient.phoneWhatsApp') + '</label><input class="input" id="cu-phone" type="tel" required placeholder="' + tr('newClient.phonePlaceholder') + '" /></div>' +
         '<div><label class="field">' + tr('label.subscription') + '</label>' + '<select class="input" id="cu-sub" data-sub-select data-sub-current="">' + zfSubscriptionOptionsHtml('') + '</select>' + '</div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('newClient.workoutPlan') + '</label><select class="input" id="cu-wo">' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('newClient.workoutPlan') + '</label><select class="input" id="cu-wo">' +
           (PROGRAMS || []).map(function (program) { return '<option>' + esc(program.n) + '</option>'; }).join('') +
           '<option>' + tr('newClient.notAssigned') + '</option></select></div>' +
         '<div><label class="field">' + tr('newClient.dietPlan') + '</label><select class="input" id="cu-diet">' +
@@ -154,7 +154,7 @@
               '<input type="checkbox" data-cugroup="' + esc(g) + '" /> ' + esc(g) + '</label>';
           }).join('') + '</div></div>' +
         '<div><label class="field">' + tr('newClient.medicalCondition') + '</label><input class="input" id="cu-medical" placeholder="' + tr('newClient.leaveEmpty') + '" /></div>' +
-        '<p style="font-size:.82rem;color:var(--ink-3)">' + tr('clientUi.codePrefix') + ' <strong id="cu-next-code">' + nextMemberCode() + '</strong>' + tr('clientUi.codeSuffix') + '</p>' +
+        '<p class="u-fs-_82rem_c-ink-3">' + tr('clientUi.codePrefix') + ' <strong id="cu-next-code">' + nextMemberCode() + '</strong>' + tr('clientUi.codeSuffix') + '</p>' +
         '<div style="display:flex;justify-content:flex-end"><button class="btn primary" type="submit" style="min-width:130px">' + tr('newClient.invite') + '</button></div>' +
       '</form>');
       var cat = 'Online';
@@ -220,17 +220,17 @@
           '<td><input class="input imp-email" type="email" placeholder="client@email.com" /></td>' +
           '<td><select class="input imp-cat"><option>' + tr('import.online') + '</option><option>' + tr('import.inPerson') + '</option><option>' + tr('import.hybrid') + '</option></select></td>' +
           '<td><select class="input imp-coach"><option>' + esc(COACH.name) + '</option>' + coachOptionList('', false) + '</select></td>' +
-          '<td style="text-align:center"><input type="checkbox" class="imp-invite" style="width:17px;height:17px;accent-color:var(--ev-blue)" /></td></tr>';
+          '<td class="u-ta-center"><input type="checkbox" class="imp-invite" style="width:17px;height:17px;accent-color:var(--ev-blue)" /></td></tr>';
       }
       openModal(
       '<div class="ev-eyebrow">' + tr('import.eyebrow') + '</div>' +
       '<h2 style="font-size:1.25rem;margin:.25rem 0 .8rem">' + tr('import.title') + '</h2>' +
-      '<p style="margin-bottom:.9rem"><a href="#" id="imp-csv-link" style="font-weight:650">' + tr('import.csvLink') + '</a> ' + ic('download') + '</p>' +
+      '<p class="u-mb-_9rem"><a href="#" id="imp-csv-link" style="font-weight:650">' + tr('import.csvLink') + '</a> ' + ic('download') + '</p>' +
       '<div id="imp-csv-box" style="display:none;margin-bottom:1rem">' +
         '<label class="field">' + tr('import.pasteLabel') + '</label>' +
         '<textarea class="input" id="imp-text" rows="4" placeholder="' + tr('import.pastePlaceholder') + '"></textarea>' +
         '<div style="display:flex;gap:.6rem;margin-top:.6rem"><button class="btn sm" data-act="imp-example">' + tr('import.exampleRows') + '</button>' +
-        '<input class="input" id="imp-file" type="file" accept=".csv,text/csv" style="flex:1" /></div></div>' +
+        '<input class="input u-flex-1" id="imp-file" type="file" accept=".csv,text/csv" /></div></div>' +
       '<div class="table-wrap"><table class="users" style="min-width:640px"><thead><tr>' +
       '<th>' + tr('import.colFirst') + '</th><th>' + tr('import.colLast') + '</th><th>' + tr('import.colEmail') + '</th><th>' + tr('import.colCategory') + '</th><th>' + tr('import.colAssign') + '</th><th>' + tr('import.colInvite') + '</th>' +
       '</tr></thead><tbody id="imp-rows">' + rowHtml() +
@@ -304,13 +304,13 @@
         }).join('');
       }
       openModal(modalHead(tr('rowMenu.planCreation') + (lang() === 'en' ? ', ' : '\u060c ') + esc(u.n)) +
-      '<form id="as-form" style="display:grid;gap:.85rem">' +
-        '<p style="font-size:.88rem;color:var(--ink-2)">' + tr('clientUi.plansPreselected') + '</p>' +
+      '<form id="as-form" class="u-d-grid_gap-_85rem">' +
+        '<p class="u-fs-_88rem_c-ink-2">' + tr('clientUi.plansPreselected') + '</p>' +
         '<div><label class="field">' + tr('assign.madeBy') + '</label><select class="input" id="as-coach">' + coachOptionList('', true) + '</select></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('newClient.workoutPlan') + '</label><select class="input" id="as-wo">' + planOptions(workoutPlans, u.lw && u.lw.plan) + '</select>' +
-        '<div class="u-mail" style="margin-top:.3rem">' + (u.lw ? tr('clientRecord.madeOnBy', { date: fmtDate(u.lw.date), coach: u.lw.coach }) : tr('clientRecord.notMadeYet')) + '</div></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('newClient.workoutPlan') + '</label><select class="input" id="as-wo">' + planOptions(workoutPlans, u.lw && u.lw.plan) + '</select>' +
+        '<div class="u-mail u-mt-_3rem">' + (u.lw ? tr('clientRecord.madeOnBy', { date: fmtDate(u.lw.date), coach: u.lw.coach }) : tr('clientRecord.notMadeYet')) + '</div></div>' +
         '<div><label class="field">' + tr('newClient.dietPlan') + '</label><select class="input" id="as-diet">' + planOptions(dietPlans, u.ld && u.ld.plan) + '</select>' +
-        '<div class="u-mail" style="margin-top:.3rem">' + (u.ld ? tr('clientRecord.madeOnBy', { date: fmtDate(u.ld.date), coach: u.ld.coach }) : tr('clientRecord.notMadeYet')) + '</div></div></div>' +
+        '<div class="u-mail u-mt-_3rem">' + (u.ld ? tr('clientRecord.madeOnBy', { date: fmtDate(u.ld.date), coach: u.ld.coach }) : tr('clientRecord.notMadeYet')) + '</div></div></div>' +
         '<div><label class="field">' + tr('label.subscription') + '</label>' + '<select class="input" id="as-sub" data-sub-select data-sub-current="' + esc(u.sub || '') + '">' + zfSubscriptionOptionsHtml(u.sub || '') + '</select>' + '</div>' +
         '<button class="btn primary" type="submit">' + tr('assign.save') + '</button></form>');
       document.getElementById('as-coach').value = u.coach || '';
@@ -388,12 +388,12 @@
       var types = ['App bug', 'Diet plan', 'Workout plan', 'Payments'];
       var assignees = ['Support team', 'Nutrition team', 'Billing'].concat(COACH_BIOS.map(function (coach) { return coach.n; }));
       openModal(modalHead(existing ? tr('issues.edit') : tr('issues.create')) +
-      '<form id="ci-form" style="display:grid;gap:.85rem">' +
+      '<form id="ci-form" class="u-d-grid_gap-_85rem">' +
         '<div><label class="field">' + tr('label.title') + '</label><input class="input" id="ci-t" required placeholder="' + tr('issues.titlePlaceholder') + '" value="' + (existing ? esc(existing.t) : '') + '" /></div>' +
         '<div><label class="field">' + tr('label.description') + '</label><textarea class="input" id="ci-d" rows="3" placeholder="' + tr('issues.describePlaceholder') + '">' + (existing ? esc(existing.d) : '') + '</textarea></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('issues.priority') + '</label><select class="input" id="ci-p">' + issueOptionListHtml(priorities, existing ? existing.pri : 'High') + '</select></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('issues.priority') + '</label><select class="input" id="ci-p">' + issueOptionListHtml(priorities, existing ? existing.pri : 'High') + '</select></div>' +
         '<div><label class="field">' + tr('issues.issueType') + '</label><select class="input" id="ci-ty">' + issueOptionListHtml(types, existing ? existing.type : 'App bug') + '</select></div></div>' +
-        '<div class="grid c2" style="gap:.85rem"><div><label class="field">' + tr('issues.assignedTo') + '</label><select class="input" id="ci-to">' + issueOptionListHtml(assignees, existing ? existing.to : 'Support team') + '</select></div>' +
+        '<div class="grid c2 u-gap-_85rem"><div><label class="field">' + tr('issues.assignedTo') + '</label><select class="input" id="ci-to">' + issueOptionListHtml(assignees, existing ? existing.to : 'Support team') + '</select></div>' +
         '<div><label class="field">' + tr('issues.status') + '</label><select class="input" id="ci-status">' + issueOptionListHtml(['OPEN', 'IN PROGRESS', 'RESOLVED'], existing ? existing.status : 'OPEN') + '</select></div></div>' +
         '<div><label class="field">' + tr('issues.phone') + '</label><input class="input" id="ci-phone" placeholder="' + tr('issues.clientPhone') + '" value="' + esc(existing ? existing.ph || '' : S.waDisplay || '') + '" /></div>' +
         '<button class="btn primary" type="submit">' + (existing ? tr('common.saveChanges') : '+ ' + tr('issues.create')) + '</button></form>');

@@ -1600,3 +1600,7 @@ th .th-sort { white-space: normal; }
 .side-sub.on::before { content: ""; display: inline-block; width: .35rem; height: .35rem; background: var(--ember); margin-inline-end: .45rem; vertical-align: middle; }
 .stat-card .delta:empty { display: none; }
 .zf-top-icon { min-height: 2.75rem; min-width: 2.75rem; display: inline-grid; place-items: center; }
+
+/* The floating inbox bubble repeats the Messages entry of the rail on a computer;
+   it stays only where the rail is a drawer (a phone). */
+@media (min-width: 761px) { .ev-chat-bubble { display: none !important; } }

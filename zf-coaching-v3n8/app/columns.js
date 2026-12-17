@@ -148,12 +148,12 @@
       return v == null ? '' : v;
     }
     function planCell(plan, icon, kind, memberIdx, label) {
-      if (!plan) return '<span style="color:var(--ink-3);font-size:.85rem">' + tr('clientRecord.notMadeYet') + '</span>';
+      if (!plan) return '<span class="u-c-ink-3_fs-_85rem">' + tr('clientRecord.notMadeYet') + '</span>';
       if (typeof plan === 'object') plan = { date: txt(plan.date), coach: txt(plan.coach), plan: txt(plan.plan) };
       return '<span style="display:flex;gap:.55rem;align-items:flex-start">' +
         '<button class="icon-tile" style="width:34px;height:34px;flex:none" data-act="open-member-plan" data-kind="' + kind + '" data-i="' + memberIdx + '" title="Open this client\'s ' + label + '" aria-label="Open this client\'s ' + label + '">' + ic(icon) + '</button>' +
         '<span style="font-size:.85rem;line-height:1.35"><strong>' + fmtDate(plan.date) + '</strong><br />' +
-        '<span style="color:var(--ink-3)">' + agoLabel(daysSince(plan.date)) + ' · ' + esc(txt(plan.coach)) + '</span></span></span>';
+        '<span class="u-c-ink-3">' + agoLabel(daysSince(plan.date)) + ' · ' + esc(txt(plan.coach)) + '</span></span></span>';
     }
     function formLogo(kind) {
       // The welcome form is his Microsoft Forms link, so it carries the Microsoft
@@ -164,8 +164,8 @@
       return '<span title="' + tr('formMeta.zfForm') + '" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--wa-dark);color:#fff;font-size:.55rem;font-weight:700;line-height:1;margin-right:.3rem;vertical-align:-3px">ZF</span>';
     }
     function formWhen(dateStr) {
-      if (!dateStr) return '<span style="color:var(--ink-3)">' + tr('usersUi.dateNotRecorded') + '</span>';
-      return '<span style="color:var(--ink-3)">made ' + fmtDate(dateStr) + ' · ' + agoLabel(daysSince(dateStr)).toLowerCase() + '</span>';
+      if (!dateStr) return '<span class="u-c-ink-3">' + tr('usersUi.dateNotRecorded') + '</span>';
+      return '<span class="u-c-ink-3">made ' + fmtDate(dateStr) + ' · ' + agoLabel(daysSince(dateStr)).toLowerCase() + '</span>';
     }
     // One line per client. The dates and the copy/send buttons used to be stacked
     // here, which made every row three lines tall on its own; the detail lives in
@@ -206,7 +206,7 @@
         '<span class="badge ' + welcomeCls + '">' + tr('clients.formWelcome') + ': ' + esc(formState(f.welcome, 'notSent')) + '</span> ' +
         '<span class="badge ' + initialCls + '">' + tr('clients.formInitial') + ': ' + esc(formState(f.initial, 'pending')) + '</span> ' +
         '<span class="badge ' + (checkin ? 'green' : 'grey') + '">' + tr('clients.formCheckin') + ': ' + esc(checkin || tr('clients.notFilled')) + '</span>' +
-        (history > 1 ? ' <span style="color:var(--ink-3)">' + countLabel(history, 'checkin') + ' ' + tr('clients.checkinsSoFar') + '</span>' : '') +
+        (history > 1 ? ' <span class="u-c-ink-3">' + countLabel(history, 'checkin') + ' ' + tr('clients.checkinsSoFar') + '</span>' : '') +
         '</div>';
     }
     function userRow(u, i) {
@@ -215,13 +215,13 @@
         pic: '<td data-l="' + tr('label.client') + '"><button class="avatar ' + u.color + '" data-act="view-client" data-i="' + i + '" data-id="' + esc(u.id || '') + '" title="Open ' + esc(u.n) + '" aria-label="Open ' + esc(u.n) + '" style="border:0;cursor:pointer;width:34px;height:34px;font-size:.78rem;overflow:hidden;padding:0">' + (u.photo ? '<img ' + zfImgAttr(u.photo) + ' alt="" style="width:100%;height:100%;object-fit:cover" />' : initials(u.n)) + '</button></td>',
         groups: '<td data-l="' + tr('label.groups') + '">' + (u.groups && u.groups.length
           ? u.groups.map(function (g) { return '<span class="badge grey" style="margin:0 .25rem .25rem 0">' + esc(g) + '</span>'; }).join('')
-          : '<span style="color:var(--ink-3)">-</span>') + '</td>',
+          : '<span class="u-c-ink-3">-</span>') + '</td>',
         user: '<td data-l="' + tr('label.name') + '"><button class="u-name-link" data-act="view-client" data-i="' + i + '" data-id="' + esc(u.id || '') + '">' + esc(u.n) + '</button>' +
           (u.medical ? ' <button class="medical-icon" data-act="medical-view" data-i="' + i + '" title="' + tr('clientRow.medicalCondition') + '" aria-label="Medical condition for ' + esc(u.n) + '">' + ic('alert') + '</button>' : '') +
-          ' <span style="color:var(--ink-3)" title="' + tr('label.assign') + '">' + ic('arrowlr') + '</span> <a href="' + waLink(digits) + '" target="_blank" rel="noopener" style="color:var(--ink-3)" title="' + tr('clientRow.messageOnWhatsApp') + '">' + ic('chat') + '</a>' +
+          ' <span class="u-c-ink-3" title="' + tr('label.assign') + '">' + ic('arrowlr') + '</span> <a href="' + waLink(digits) + '" target="_blank" rel="noopener" class="u-c-ink-3" title="' + tr('clientRow.messageOnWhatsApp') + '">' + ic('chat') + '</a>' +
           '<div class="u-mail">' + esc(u.e) + '</div></td>',
         contact: '<td data-l="' + tr('clients.colContact') + '"><span class="phone-cell"><a class="wa-ic" href="' + waLink(digits) + '" target="_blank" rel="noopener" title="' + tr('clientRow.chatOnWhatsApp') + '" aria-label="' + tr('clientRow.chatOnWhatsApp') + '">' + I.wa + '</a>' + esc(u.ph) + '</span>' +
-          '<div style="margin-top:.3rem"><span class="badge blue" title="' + tr('clientRow.codeHint') + '">' + esc(u.code || '') + '</span></div></td>',
+          '<div class="u-mt-_3rem"><span class="badge blue" title="' + tr('clientRow.codeHint') + '">' + esc(u.code || '') + '</span></div></td>',
         sub: '<td data-l="' + tr('label.subscription') + '" title="' + esc(tr('usersUi.endsOn', { date: fmtDate(u.subEnd) })) + '"><div>' + esc(dataLabel(u.sub)) + '</div><div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.2rem">' + daysBadge(u) + paidBadge(u) + '</div></td>',
         activity: '<td data-l="' + tr('clientRow.lastActivity') + '"><strong style="font-size:.88rem">' + trDate(u.lastLoginDate) + '</strong><div class="u-mail">' + tr('clients.lastLogin') + ' · ' + activityLabel(u) + '</div></td>',
         forms: '<td data-l="' + tr('label.forms') + '">' + formsCell(u, i) + '</td>',
@@ -272,7 +272,7 @@
           return (av < bv ? -1 : av > bv ? 1 : 0) * (S.sortDir || 1);
         })
         .map(function (r) { return userRow(r.u, r.i); }).join('');
-      if (!rows) rows = '<tr><td colspan="' + visibleCols().length + '" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('clients.noMatch') + '</td></tr>';
+      if (!rows) rows = '<tr><td colspan="' + visibleCols().length + '" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('clients.noMatch') + '</td></tr>';
       return rows;
     }
     function memberShownCount() { return USERS_TOTAL || USERS.filter(memberMatches).length; }
@@ -342,7 +342,7 @@
     // before shown next to the newest answer.
     function checkinComparisonHtml(u) {
       var entries = (u.forms.checkins || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-      if (!entries.length) return '<p style="color:var(--ink-3);font-size:.88rem">' + tr('clientUi.noCheckinsYet') + '</p>';
+      if (!entries.length) return '<p class="u-c-ink-3_fs-_88rem">' + tr('clientUi.noCheckinsYet') + '</p>';
       // Every answer carries its question, in the order the client was asked.
       // A bare value in a column told a coach nothing, especially on a phone.
       var order = [];
@@ -369,9 +369,9 @@
           return '<div class="kv"><span>' + esc(question) + '</span><b style="white-space:nowrap;text-align:right">' +
             (missing ? '<span style="color:var(--ink-3);font-weight:600">' + tr('clientForms.notAnswered') + '</span>' : esc(String(answer)) + delta) + '</b></div>';
         }).join('');
-        return '<div class="card" style="margin-top:.7rem" data-checkin-week="' + esc(entry.date) + '">' +
+        return '<div class="card u-mt-_7rem" data-checkin-week="' + esc(entry.date) + '">' +
           '<div style="display:flex;align-items:baseline;gap:.5rem;margin-bottom:.35rem"><strong>' + trDate(entry.date) + '</strong>' +
-          '<span style="font-size:.8rem;color:var(--ink-3)">' + agoLabel(daysSince(entry.date)).toLowerCase() + '</span></div>' + rows + '</div>';
+          '<span class="u-fs-_8rem_c-ink-3">' + agoLabel(daysSince(entry.date)).toLowerCase() + '</span></div>' + rows + '</div>';
       }).join('');
     }
     // Every per-client setting writes before it says saved. These used to change
@@ -399,17 +399,17 @@
         }).join('') + '</span></div>';
       }
       function featureRow(label, key, note) {
-        return '<div class="kv"><span>' + label + (note ? '<br /><small style="color:var(--ink-3)">' + note + '</small>' : '') + '</span>' +
+        return '<div class="kv"><span>' + label + (note ? '<br /><small class="u-c-ink-3">' + note + '</small>' : '') + '</span>' +
           '<button class="ev-toggle' + (settings[key] ? ' on' : '') + '" data-act="client-feature" data-i="' + i + '" data-k="' + key + '" aria-label="' + tr('clientUi.toggleFor', { label: label }) + '"></button></div>';
       }
       function masterRow(label, key, children) {
         return '<div class="kv" style="background:var(--surface-2);border-radius:8px;padding:.5rem .6rem"><span><strong>' + label +
-          '</strong><br /><small style="color:var(--ink-3)">' + tr('clientUi.switchesBelow', { count: children.length }) + '</small></span>' +
+          '</strong><br /><small class="u-c-ink-3">' + tr('clientUi.switchesBelow', { count: children.length }) + '</small></span>' +
           '<button class="ev-toggle' + (featureGroupOn(settings, key) ? ' on' : '') + '" data-act="client-feature-group" data-i="' + i + '" data-k="' + key +
           '" data-children="' + children.join(',') + '" aria-label="' + tr('clientUi.toggleFor', { label: label }) + '"></button></div>';
       }
       function textSetting(label, key, placeholder) {
-        return '<div style="margin-bottom:.9rem"><label class="field">' + label + '</label>' +
+        return '<div class="u-mb-_9rem"><label class="field">' + label + '</label>' +
           '<input class="input" data-client-setting-text="' + key + '" data-i="' + i + '" placeholder="' + placeholder + '" value="' + esc(settings[key] || '') + '" /></div>';
       }
       var subnav = ['Units', 'Timezone', 'Features', 'Workout Settings', 'Workout Customization', 'Team Permission', 'Highlights'];
@@ -425,26 +425,26 @@
       };
       var sectionHtml = '';
       if (activeSection === 'Units') {
-        sectionHtml = '<h3 style="margin-bottom:.6rem">' + tr('settings.units') + '</h3>' +
+        sectionHtml = '<h3 class="u-mb-_6rem">' + tr('settings.units') + '</h3>' +
           unitSeg(tr('settings.weight'), 'weightUnit', ['kg', 'lb']) +
           unitSeg(tr('settings.height'), 'heightUnit', ['cm', 'in']) +
           unitSeg(tr('label.distance'), 'distanceUnit', ['km', 'mi']) +
           unitSeg(tr('label.water'), 'waterUnit', ['ml', 'oz']);
       } else if (activeSection === 'Timezone') {
-        sectionHtml = '<h3 style="margin-bottom:.6rem">Timezone</h3>' +
+        sectionHtml = '<h3 class="u-mb-_6rem">Timezone</h3>' +
           '<select class="input" style="max-width:320px" aria-label="' + tr('pages.availability.timezone') + '" data-client-timezone="' + i + '">' +
           ['Africa/Cairo (UTC+2)', 'Asia/Riyadh (UTC+3)', 'Asia/Dubai (UTC+4)'].map(function (zone) {
             return '<option' + (settings.timezone === zone ? ' selected' : '') + '>' + zone + '</option>';
           }).join('') + '</select>';
       } else if (activeSection === 'Features') {
-        sectionHtml = '<h3 style="margin-bottom:.6rem">' + tr('clientSettings.featuresForClient') + '</h3>' +
+        sectionHtml = '<h3 class="u-mb-_6rem">' + tr('clientSettings.featuresForClient') + '</h3>' +
           masterRow(tr('clientSettings.allFeatures'), 'allFeatures', ['dietFeatures', 'trainingFeatures', 'macros', 'mealPlan', 'foodJournal', 'workoutComments', 'restDayMessage', 'logActivities', 'activityComments', 'workoutSettings', 'customWorkout']) +
-          '<div class="ev-eyebrow" style="margin:1rem 0 .4rem">' + tr('clientUi.dietUpper') + '</div>' +
+          '<div class="ev-eyebrow u-m-1rem-0-_4rem">' + tr('clientUi.dietUpper') + '</div>' +
           masterRow(tr('clientSettings.allDietFeatures'), 'dietFeatures', ['macros', 'mealPlan', 'foodJournal']) +
           featureRow(tr('clientUi.macros'), 'macros') +
           featureRow(tr('clientSettings.mealPlan'), 'mealPlan') +
           featureRow(tr('clientSettings.foodJournal'), 'foodJournal') +
-          '<div class="ev-eyebrow" style="margin:1rem 0 .4rem">' + tr('clientUi.trainingUpper') + '</div>' +
+          '<div class="ev-eyebrow u-m-1rem-0-_4rem">' + tr('clientUi.trainingUpper') + '</div>' +
           masterRow(tr('clientSettings.allTrainingFeatures'), 'trainingFeatures', ['workoutComments', 'restDayMessage', 'logActivities', 'activityComments', 'workoutSettings', 'customWorkout']) +
           featureRow(tr('clientSettings.workoutComments'), 'workoutComments') +
           featureRow(tr('clientSettings.showRestDayMessage'), 'restDayMessage') +
@@ -453,41 +453,41 @@
           featureRow(tr('clientSettings.clientWorkoutSettings'), 'workoutSettings') +
           featureRow(tr('clientSettings.flexibility'), 'customWorkout') +
           featureRow(tr('clientSettings.canMoveSessions'), 'moveSessions', tr('clientSettings.canMoveSessionsHint')) +
-          '<div class="ev-eyebrow" style="margin:1rem 0 .4rem">' + tr('clientUi.otherUpper') + '</div>' +
+          '<div class="ev-eyebrow u-m-1rem-0-_4rem">' + tr('clientUi.otherUpper') + '</div>' +
           featureRow(tr('clientSettings.communityAccess'), 'community') +
           featureRow(tr('clientUi.selfBooking'), 'selfBooking') +
-          '<div style="margin:1rem 0 .4rem"><label class="field">' + tr('clientSettings.checkinDay') + '</label>' +
+          '<div class="u-m-1rem-0-_4rem"><label class="field">' + tr('clientSettings.checkinDay') + '</label>' +
           '<select class="input" data-client-setting-day="checkinDay" data-i="' + i + '">' +
             [tr('settings.sunday'), tr('settings.monday'), tr('settings.tuesday'), tr('settings.wednesday'), tr('settings.thursday'), tr('settings.friday'), tr('settings.saturday')].map(function (dayName, dayIdx) {
               var on = Number(settings.checkinDay == null ? 0 : settings.checkinDay) === dayIdx;
               return '<option value="' + dayIdx + '"' + (on ? ' selected' : '') + '>' + dayName + '</option>';
             }).join('') + '</select>' +
           '<p style="font-size:.8rem;color:var(--ink-3);margin-top:.25rem">' + tr('clientSettings.checkinDayHint') + '</p></div>' +
-          '<div style="margin-bottom:.6rem"><label class="field">' + tr('clientSettings.checkinTime') + '</label>' +
+          '<div class="u-mb-_6rem"><label class="field">' + tr('clientSettings.checkinTime') + '</label>' +
           '<input class="input" type="time" data-client-setting-time="checkinTime" data-i="' + i + '" value="' + esc(settings.checkinTime || '09:00') + '" /></div>' +
           featureRow(tr('label.courses'), 'courses', tr('clientSettings.showCourses')) +
           featureRow(tr('label.documents'), 'documents', tr('clientSettings.documentsOffByDefault')) +
           featureRow(tr('clientRecord.medicalResults'), 'medicalDocs', tr('clientSettings.medicalOffByDefault')) +
           featureRow(tr('clientUi.screenshots'), 'extraPrivate', tr('clientSettings.screenshotsOnByDefault'));
       } else if (activeSection === 'Workout Settings') {
-        sectionHtml = '<h3 style="margin-bottom:.6rem">' + tr('clientUi.workoutSettingsTitle') + '</h3>' +
-          '<div style="margin-bottom:.9rem"><label class="field">' + tr('clientSettings.defaultRest') + '</label>' +
+        sectionHtml = '<h3 class="u-mb-_6rem">' + tr('clientUi.workoutSettingsTitle') + '</h3>' +
+          '<div class="u-mb-_9rem"><label class="field">' + tr('clientSettings.defaultRest') + '</label>' +
           '<input class="input" type="number" min="0" max="600" data-client-setting-number="workoutRestSeconds" data-i="' + i + '" value="' + (settings.workoutRestSeconds || 60) + '" /></div>' +
           featureRow(tr('clientSettings.workoutReminders'), 'workoutReminders') +
           featureRow(tr('clientSettings.autoStartRest'), 'autoRestTimer') +
           textSetting(tr('clientSettings.workoutNoteToClient'), 'workoutNote', tr('clientSettings.workoutNotePlaceholder'));
       } else if (activeSection === 'Workout Customization') {
-        sectionHtml = '<h3 style="margin-bottom:.6rem">' + tr('clientUi.workoutCustomizationTitle') + '</h3>' +
+        sectionHtml = '<h3 class="u-mb-_6rem">' + tr('clientUi.workoutCustomizationTitle') + '</h3>' +
           textSetting(tr('clientSettings.customExerciseNames'), 'customExerciseNames', tr('clientUi.customNamesPlaceholder')) +
           featureRow(tr('clientSettings.allowSwaps'), 'allowExerciseSwaps') +
           featureRow(tr('clientSettings.showAlternates'), 'showAlternates');
       } else if (activeSection === 'Team Permission') {
-        sectionHtml = '<h3 style="margin-bottom:.6rem">' + tr('clientUi.teamPermissionTitle') + '</h3>' +
+        sectionHtml = '<h3 class="u-mb-_6rem">' + tr('clientUi.teamPermissionTitle') + '</h3>' +
           featureRow(tr('clientSettings.teamCanView'), 'teamCanView') +
           featureRow(tr('clientSettings.teamCanEdit'), 'teamCanEdit') +
           textSetting(tr('clientSettings.assignedCoach'), 'assignedCoach', tr('clientSettings.coachName'));
       } else {
-        sectionHtml = '<h3 style="margin-bottom:.6rem">' + tr('clientUi.highlightsTitle') + '</h3>' +
+        sectionHtml = '<h3 class="u-mb-_6rem">' + tr('clientUi.highlightsTitle') + '</h3>' +
           textSetting(tr('clientSettings.highlightTitle'), 'highlightTitle', tr('clientSettings.highlightPlaceholder')) +
           textSetting(tr('clientSettings.highlightNote'), 'highlightNote', tr('clientSettings.highlightNoteHint')) +
           featureRow(tr('clientSettings.showHighlight'), 'showHighlight');
@@ -507,10 +507,10 @@
     // had no coach-side surface at all, so it read as a message into a void.
     function clientMessagesCard(u) {
       var messages = (u.messages || []).slice().sort(function (a, b) { return String(a.when).localeCompare(String(b.when)); }).slice(-10).reverse();
-      return '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('clientUi.wroteToYou', { name: (u.n || '').split(' ')[0] }) + '</h3>' +
+      return '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('clientUi.wroteToYou', { name: (u.n || '').split(' ')[0] }) + '</h3>' +
         (messages.length ? messages.map(function (message) {
           return '<div class="kv"><span>' + esc(message.body || '') +
-            '<br /><small style="color:var(--ink-3)">' + esc(message.topic || tr('clientUi.message')) + ' · ' + trDate(String(message.when || '').slice(0, 10)) + '</small></span></div>';
+            '<br /><small class="u-c-ink-3">' + esc(message.topic || tr('clientUi.message')) + ' · ' + trDate(String(message.when || '').slice(0, 10)) + '</small></span></div>';
         }).join('') : '<p class="detail-copy">' + tr('clientMessages.nothingYet') + '</p>') +
         '</div>';
     }
@@ -522,18 +522,18 @@
       var sessionHtml = session.length
         ? session.map(function (exercise) {
             return '<div class="kv"><span>' + (exercise.done ? '✓ ' : '') + esc(exercise.name) +
-              '<br /><small style="color:var(--ink-3)">' + tr('clientUi.setsReps', { sets: exercise.sets, reps: exercise.reps }) +
+              '<br /><small class="u-c-ink-3">' + tr('clientUi.setsReps', { sets: exercise.sets, reps: exercise.reps }) +
               (exercise.load ? ' · ' + esc(exercise.load) : '') + '</small></span>' +
               '<span class="badge ' + (exercise.done ? 'green' : 'grey') + '">' + (exercise.done ? tr('common.statusDone') : tr('label.notDone')) + '</span></div>';
           }).join('')
         : '<p class="detail-copy">' + tr('sessionLog.noneOpen') + '</p>';
       var lastHtml = last
         ? '<div style="margin-top:.9rem;border-top:1px solid var(--line);padding-top:.7rem"><strong>' + tr('sessionLog.lastFinished') + '</strong>' +
-          '<div class="kv"><span>' + esc(last.n || 'Workout') + '<br /><small style="color:var(--ink-3)">' + fmtDate(last.date) + '</small></span>' +
+          '<div class="kv"><span>' + esc(last.n || 'Workout') + '<br /><small class="u-c-ink-3">' + fmtDate(last.date) + '</small></span>' +
           '<span>' + esc(last.exercises || '') + '</span></div>' +
           (last.detail ? '<p style="color:var(--ink-2);font-size:.86rem;margin-top:.35rem;overflow-wrap:anywhere;padding-right:3.5rem">' + esc(last.detail) + '</p>' : '') + '</div>'
         : '';
-      return '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('clientUi.whatLogged', { name: u.n.split(' ')[0] }) + '</h3>' +
+      return '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('clientUi.whatLogged', { name: u.n.split(' ')[0] }) + '</h3>' +
         sessionHtml + lastHtml + '</div>';
     }
     // One client, as a file the owner keeps. Nothing is changed by this.
@@ -574,7 +574,7 @@
           '<p style="color:var(--ink-2);font-size:.9rem;margin:.6rem 0">This deletes the client, his login, everything listed below, the files he uploaded, ' +
           'and his rows inside the backups this app holds. It cannot be undone from inside the app.</p>' +
           '<div class="card" style="background:var(--red-soft);border:1px solid var(--red);margin-bottom:.8rem">' +
-            '<strong style="font-size:.9rem">' + tr('purge.aboutToBeDestroyed') + '</strong>' +
+            '<strong class="u-fs-_9rem">' + tr('purge.aboutToBeDestroyed') + '</strong>' +
             '<div style="margin-top:.4rem;font-size:.88rem">' + lines.map(function (line) {
               return '<div class="kv"><span>' + esc(line[0]) + '</span><b>' + Number(line[1]) + '</b></div>';
             }).join('') + '</div></div>' +

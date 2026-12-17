@@ -11,7 +11,7 @@
         }).join('');
       var activity = members.filter(function (u) { return u.forms.checkin && daysSince(u.forms.checkin) <= 7; }).slice(0, 3).map(function (u) {
         return followRow(u.n, tr('dailyUi.checkinFilled', { date: trDate(u.forms.checkin), plan: u.sub }), tr('label.done'));
-      }).join('') || '<p style="color:var(--ink-3);font-size:.9rem">' + tr('daily.noCheckins') + '</p>';
+      }).join('') || '<p class="u-c-ink-3_fs-_9rem">' + tr('daily.noCheckins') + '</p>';
       return '<div class="page-head"><div><h1>' + tr('nav.dailySummary') + '</h1><p class="sub">' + tr('daily.intro') + '</p></div></div>' +
       '<div class="grid c4">' +
         statCard(tr('dashboard.endingThisWeek'), String(endingWeek.length), tr('daily.subsWithin7'), 'amber') +
@@ -19,14 +19,14 @@
         statCard(tr('dashboard.openIssues'), String(openIssues.length), tr('daily.ticketsOpen')) +
         statCard(tr('daily.formsPending'), String(pendingForms.length), tr('daily.formsPendingHint')) +
       '</div>' +
-      '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.5rem">' + tr('daily.activitySummary') + '</h3>' +
+      '<div class="card u-mt-1rem"><h3 class="u-mb-_5rem">' + tr('daily.activitySummary') + '</h3>' +
         '<div class="kv"><span>' + tr('dashboard.quizCompleted') + '</span><b>' + countLabel(members.filter(function (u) { return u.quizDate && daysSince(u.quizDate) <= 7; }).length, 'client') + '</b></div>' +
         '<div class="kv"><span>' + tr('dashboard.newWorkoutPlan') + '</span><b>' + members.filter(function (u) { return u.lw && daysSince(u.lw.date) <= 7; }).length + '</b></div>' +
         '<div class="kv"><span>' + tr('dashboard.newDietPlan') + '</span><b>' + members.filter(function (u) { return u.ld && daysSince(u.ld.date) <= 7; }).length + '</b></div>' +
         '<div class="kv"><span>' + tr('dashboard.weeklyCheckin') + '</span><b>' + members.filter(function (u) { return u.forms.checkin && daysSince(u.forms.checkin) <= 7; }).length + '</b></div>' +
         '<div class="kv"><span>' + tr('daily.loggedInThisWeek') + '</span><b>' + countLabel(members.filter(isConnectedMember).length, 'client') + '</b></div></div>' +
-      '<div class="card" style="margin-top:1rem"><h3 style="margin-bottom:.6rem">' + tr('daily.last7Days') + '</h3>' +
-        '<div class="table-wrap"><table class="users" style="min-width:0"><thead><tr><th>' + tr('label.day') + '</th><th>' + tr('daily.newSignups') + '</th><th>' + tr('daily.signedIn') + '</th><th>' + tr('daily.checkinsFilled') + '</th><th>' + tr('daily.quizCompleted') + '</th></tr></thead><tbody>' +
+      '<div class="card u-mt-1rem"><h3 class="u-mb-_6rem">' + tr('daily.last7Days') + '</h3>' +
+        '<div class="table-wrap"><table class="users u-minw-0"><thead><tr><th>' + tr('label.day') + '</th><th>' + tr('daily.newSignups') + '</th><th>' + tr('daily.signedIn') + '</th><th>' + tr('daily.checkinsFilled') + '</th><th>' + tr('daily.quizCompleted') + '</th></tr></thead><tbody>' +
         [6, 5, 4, 3, 2, 1, 0].map(function (daysAgo) {
           var day = new Date(); day.setDate(day.getDate() - daysAgo);
           var key = day.toISOString().slice(0, 10);
@@ -37,11 +37,11 @@
             '<td data-l="' + tr('daily.checkinsFilled') + '">' + members.filter(function (u) { return (u.forms.checkins || []).some(function (entry) { return entry.date === key; }); }).length + '</td>' +
             '<td data-l="' + tr('daily.quizCompleted') + '">' + countOn(function (u) { return u.quizDate; }) + '</td></tr>';
         }).join('') + '</tbody></table></div></div>' +
-      '<div class="grid c2" style="margin-top:1rem">' +
-        '<div class="card"><h3 style="margin-bottom:.6rem">' + tr('daily.soonestRenewals') + '</h3>' + renewals +
-          '<button class="btn sm" style="margin-top:.7rem" data-admin="users">' + tr('settings.openClients') + '</button></div>' +
-        '<div class="card"><h3 style="margin-bottom:.6rem">' + tr('daily.latestActivity') + '</h3>' + activity +
-          '<button class="btn sm" style="margin-top:.7rem" data-admin="potential">' + tr('dashboard.openPotential') + '</button></div>' +
+      '<div class="grid c2 u-mt-1rem">' +
+        '<div class="card"><h3 class="u-mb-_6rem">' + tr('daily.soonestRenewals') + '</h3>' + renewals +
+          '<button class="btn sm u-mt-_7rem" data-admin="users">' + tr('settings.openClients') + '</button></div>' +
+        '<div class="card"><h3 class="u-mb-_6rem">' + tr('daily.latestActivity') + '</h3>' + activity +
+          '<button class="btn sm u-mt-_7rem" data-admin="potential">' + tr('dashboard.openPotential') + '</button></div>' +
       '</div>';
     }
     function followRow(name, desc, badge) {

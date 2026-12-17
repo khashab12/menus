@@ -13,11 +13,11 @@
 
     function pagePackages() {
       var members = USERS.filter(function (u) { return !u.archived; });
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('pages.packages.title') + '</h1></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('pages.packages.title') + '</h1></div>' +
         '<div class="spacer"></div><button class="btn primary" data-act="create-package">' + ic('plus') + ' ' + tr('pages.packages.createFirst') + '</button></div>' +
         '<div class="grid c3">' + (PACKAGES.length ? PACKAGES.map(function (p, i) {
           var count = members.filter(function (u) { return u.sub === p.n; }).length;
-          return '<div class="card"><div style="display:flex;gap:.6rem;align-items:flex-start"><h3 style="flex:1"><button class="u-name-link" data-act="package-edit" data-i="' + i + '">' + esc(p.n) + '</button></h3>' +
+          return '<div class="card"><div class="u-d-flex_gap-_6rem_ai-flex-start"><h3 class="u-flex-1"><button class="u-name-link" data-act="package-edit" data-i="' + i + '">' + esc(p.n) + '</button></h3>' +
             '<button class="ev-icon-btn" data-rowmenu="package" data-i="' + i + '" title="' + tr('label.moreOptions') + '" aria-label="' + tr('label.moreOptions') + '">' + ic('dots') + '</button></div>' +
             (p.desc ? '<p style="color:var(--ink-2);font-size:.9rem;margin:.45rem 0">' + esc(p.desc) + '</p>' : '') +
             '<div class="kv"><span>' + tr('pages.packages.duration') + '</span><b>' + esc(packageDurationLabel(p.dur)) + '</b></div>' +
@@ -45,8 +45,8 @@
           '<td data-l="' + tr('pages.table.package') + '">' + esc(dataLabel(u.sub)) + '</td>' +
           '<td data-l="' + tr('label.ends') + '">' + fmtDate(u.subEnd) + '</td>' +
           '<td data-l="' + tr('label.status') + '">' + paidBadge(u) + '</td>' + rowMenuBtn('payment', i) + '</tr>';
-      }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--ink-3);padding:1.4rem">' + tr('pages.paymentActivity.noMatch') + '</td></tr>';
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('pages.paymentActivity.title') + '</h1></div></div>' +
+      }).join('') : '<tr><td colspan="6" class="u-ta-center_c-ink-3_p-1_4rem">' + tr('pages.paymentActivity.noMatch') + '</td></tr>';
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('pages.paymentActivity.title') + '</h1></div></div>' +
         '<div class="ev-toolbar"><div class="searchbox" style="flex:0 1 280px"><span class="mag">' + I.search + '</span><input class="input" id="pa-q" placeholder="' + tr('pages.paymentActivity.searchPlaceholder') + '" value="' + esc(S.paQ || '') + '" /></div>' +
         ['Successful', 'Denied', 'Claimed', 'Cancellation'].map(function (f) {
           return '<label style="display:flex;gap:.35rem;align-items:center;font-size:.87rem;cursor:pointer"><input type="checkbox" data-pa-filter="' + f + '"' + (active.indexOf(f) > -1 ? ' checked' : '') + ' style="accent-color:var(--ev-blue)" /> ' + tr('pages.paymentActivity.' + f.toLowerCase()) + '</label>';
@@ -58,50 +58,50 @@
     function pageBalance() {
       var members = USERS.filter(function (u) { return !u.archived; });
       var paidCount = members.filter(function (u) { return u.paid === 'Paid'; }).length;
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('pages.balance.title') + '</h1></div></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('pages.balance.title') + '</h1></div></div>' +
         '<div class="grid c3">' +
           statCard(tr('pages.balance.paid'), String(paidCount), tr('pages.balance.paidHint')) +
           statCard(tr('pages.balance.pending'), String(members.filter(function (u) { return u.paid === 'Pending'; }).length), tr('pages.balance.pendingHint'), 'amber') +
           statCard(tr('pages.balance.notYet'), String(members.filter(function (u) { return u.paid === 'Not yet'; }).length), tr('pages.balance.notYetHint'), 'red') +
         '</div>' +
-        '<div class="card" style="margin-top:1rem"><p style="color:var(--ink-2);font-size:.9rem">' + tr('pages.balance.note') + '</p>' +
-        '<button class="btn sm" style="margin-top:.7rem" data-admin="setup-payment">' + tr('pages.balance.openSetup') + '</button></div>';
+        '<div class="card u-mt-1rem"><p class="u-c-ink-2_fs-_9rem">' + tr('pages.balance.note') + '</p>' +
+        '<button class="btn sm u-mt-_7rem" data-admin="setup-payment">' + tr('pages.balance.openSetup') + '</button></div>';
     }
 
     function pageSetupPayment() {
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('pages.setupPayment.title') + '</h1>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('pages.setupPayment.title') + '</h1>' +
         '<p class="sub">' + tr('pages.setupPayment.sub') + '</p></div></div>' +
         '<div class="card" style="max-width:640px;display:grid;gap:.95rem">' +
         '<div><label class="field">' + tr('settings.businessName') + '</label><input class="input" id="payment-business" value="' + esc(PAYMENT_SETUP.businessName) + '" /></div>' +
         '<div><label class="field">' + tr('pages.setupPayment.payoutMethod') + '</label><select class="input" id="payment-method">' +
           optionListLabelledHtml(['Bank account', 'InstaPay', 'Vodafone Cash'], PAYMENT_SETUP.method, paymentMethodLabel) + '</select></div>' +
         '<div><label class="field">' + tr('pages.setupPayment.accountNumber') + '</label><input class="input" id="payment-account" placeholder="' + tr('pages.setupPayment.accountPlaceholder') + '" value="' + esc(PAYMENT_SETUP.account) + '" /></div>' +
-        '<p style="font-size:.85rem;color:var(--ink-3)">' + tr('pages.setupPayment.note') + '</p>' +
+        '<p class="u-fs-_85rem_c-ink-3">' + tr('pages.setupPayment.note') + '</p>' +
         '<div><button class="btn primary" data-act="save-payment-setup">' + tr('pages.common.save') + '</button></div></div>';
     }
 
     function pageCoachBios() {
-      return '<div class="page-head" style="margin-bottom:.7rem"><div><h1>' + tr('nav.coachBios') + '</h1></div>' +
+      return '<div class="page-head u-mb-_7rem"><div><h1>' + tr('nav.coachBios') + '</h1></div>' +
         '<div class="spacer"></div><button class="btn primary" data-act="coach-add">' + tr('coachBiosUi.add') + '</button></div>' +
         (COACH_BIOS.length ? '<div class="grid c3">' + COACH_BIOS.map(function (coach, coachIdx) {
-          return '<div class="card" style="text-align:center"><div class="avatar" style="width:64px;height:64px;font-size:1.2rem;margin:0 auto .7rem">' +
+          return '<div class="card u-ta-center"><div class="avatar" style="width:64px;height:64px;font-size:1.2rem;margin:0 auto .7rem">' +
             initials(coach.n.replace('Coach ', '')) + '</div>' +
             '<h3><button class="u-name-link" data-act="coach-edit" data-i="' + coachIdx + '">' + esc(coach.n) + '</button></h3>' +
             '<p style="color:var(--ink-3);font-size:.85rem;margin:.25rem 0 .6rem">' + esc(coach.role) + '</p>' +
-            '<p style="color:var(--ink-2);font-size:.9rem">' + esc(coach.desc) + '</p>' +
+            '<p class="u-c-ink-2_fs-_9rem">' + esc(coach.desc) + '</p>' +
             '<div class="entity-actions" style="justify-content:center"><button class="btn sm primary" data-act="coach-edit" data-i="' + coachIdx + '">' + tr('label.edit') + '</button>' +
             '<button class="btn sm" data-act="coach-delete" data-i="' + coachIdx + '">' + tr('label.delete') + '</button></div></div>';
-        }).join('') + '</div>' : '<div class="card ev-empty"><h3>' + tr('coachBios.noneYet') + '</h3><p style="margin-top:.4rem">' + tr('coachBios.addFirst') + '</p></div>');
+        }).join('') + '</div>' : '<div class="card ev-empty"><h3>' + tr('coachBios.noneYet') + '</h3><p class="u-mt-_4rem">' + tr('coachBios.addFirst') + '</p></div>');
     }
 
     function createPackageModal(editIdx) {
       var existing = editIdx == null ? null : PACKAGES[editIdx];
       openModal(dlgHead(existing ? tr('package.edit') : tr('package.create')) +
         '<p style="color:var(--ink-2);font-size:.9rem;margin-bottom:1rem">' + tr('package.intro') + '</p>' +
-        '<form id="pkg-form" style="display:grid;gap:.9rem">' +
+        '<form id="pkg-form" class="u-d-grid_gap-_9rem">' +
         '<div><label class="field">' + tr('package.name') + '</label><input class="input" id="pkg-name" placeholder="' + tr('package.nameHint') + '" value="' + (existing ? esc(existing.n) : '') + '" /></div>' +
         '<div><label class="field">' + tr('label.description') + '</label><textarea class="input" id="pkg-desc" rows="3" placeholder="' + tr('package.included') + '">' + (existing ? esc(existing.desc || '') : '') + '</textarea></div>' +
-        '<div class="grid c2" style="gap:.85rem">' +
+        '<div class="grid c2 u-gap-_85rem">' +
         '<div><label class="field">' + tr('pages.packages.duration') + '</label><select class="input" id="pkg-dur">' +
           optionListLabelledHtml(['1 month', '3 months', '6 months', '12 months'], existing ? existing.dur : '1 month', packageDurationLabel) + '</select></div>' +
         '<div><label class="field">' + tr('package.price') + '</label><input class="input" id="pkg-price" placeholder="' + tr('package.priceHint') + '" value="' + (existing ? esc(existing.price || '') : '') + '" /></div></div>' +

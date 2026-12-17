@@ -4964,5 +4964,16 @@
   'memberHome.kcalLeft': '{n} kcal left today',
   'memberHome.waterResets': 'Starts again from zero every day',
   'memberHome.logFirstWeight': 'Log your weight',
+  // Dashboard trends.
+  'dashboard.trendRevenue': 'Money in',
+  'dashboard.trendThisMonth': 'this month',
+  'dashboard.trendNewClients': 'New clients',
+  'dashboard.trendCheckins': 'Weekly check-ins',
+  'dashboard.trendCheckinsUnit': 'of clients this week',
+  'dashboard.trendThisWeek': 'now',
+  'dashboard.trendNew': 'new',
+  'dashboard.clientsWord': 'clients',
+  'clientUi.noWeightYet': 'No weight logged yet',
+  'clientUi.last7Days': 'last 7 days',
 };
 })();

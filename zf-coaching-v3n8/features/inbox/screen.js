@@ -68,17 +68,17 @@
           '<div class="issue-stat"><div class="l">' + tr('issues.statusWaiting') + '</div><div class="n">' + waiting + '</div></div>' +
           '<div class="issue-stat"><div class="l">' + tr('issues.statusResolved') + '</div><div class="n">' + resolved + '</div></div>' +
         '</div></div>' +
-        '<div class="card" style="margin-bottom:1rem"><div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center"><strong>' + tr('issues.quickActions') + '</strong><span style="flex:1"></span>' +
+        '<div class="card u-mb-1rem"><div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center"><strong>' + tr('issues.quickActions') + '</strong><span class="u-flex-1"></span>' +
         '<button class="btn primary" data-act="create-issue">+ ' + tr('issues.create') + '</button>' +
         '<button class="btn" data-admin="chat">' + tr('shell.openInbox') + '</button>' +
         '<button class="btn" data-admin="users">' + tr('settings.openClients') + '</button></div></div>' +
-        '<div class="card"><h3 style="margin-bottom:.8rem">' + tr('issues.filtersSearch') + '</h3><div class="filter-row">' +
+        '<div class="card"><h3 class="u-mb-_8rem">' + tr('issues.filtersSearch') + '</h3><div class="filter-row">' +
           '<div class="searchbox"><span class="mag">' + I.search + '</span><input class="input" id="issue-q" type="text" placeholder="' + tr('issues.searchPlaceholder') + '" value="' + esc(S.issueQ || '') + '" /></div>' +
           sel('issue-status', tr('issues.status'), ['All', 'OPEN', 'WAITING', 'RESOLVED'], S.issueStatus) +
           sel('issue-pri', tr('issues.priority'), ['All', 'High', 'Medium', 'Low'], S.issuePri) +
           sel('issue-type', tr('issues.issueType'), ['All', 'App bug', 'Diet plan', 'Workout plan', 'Payments'], S.issueType) +
           sel('issue-to', tr('issues.assignedTo'), ['All', 'Support team', 'Nutrition team', 'Billing'], S.issueTo) +
-        '</div><div id="issue-list" style="margin-top:.6rem">' + issueListHtml() + '</div></div></div>';
+        '</div><div id="issue-list" class="u-mt-_6rem">' + issueListHtml() + '</div></div></div>';
     }
 
     // The inbox reads the server's own conversation list and the messages it kept,
@@ -171,11 +171,11 @@
     function zfInboxThreadHtml(row) {
       var thread = zfInboxThreadData(row);
       if (!thread) {
-        return '<div class="ev-thread-body"><p style="color:var(--ink-3)">' + tr('chat.loadingThread') + '</p></div>';
+        return '<div class="ev-thread-body"><p class="u-c-ink-3">' + tr('chat.loadingThread') + '</p></div>';
       }
       var msgs = thread.rows || [];
       if (!msgs.length) {
-        return '<div class="ev-thread-body"><p style="color:var(--ink-3)">' + tr('chat.noMessages') + '</p></div>';
+        return '<div class="ev-thread-body"><p class="u-c-ink-3">' + tr('chat.noMessages') + '</p></div>';
       }
       return '<div class="ev-thread-body" style="align-items:stretch;gap:.5rem">' + msgs.map(function (m) {
         var mine = m.author === 'coach';
@@ -250,7 +250,7 @@
       '</div>' +
       '<div class="ev-thread">' +
         '<div class="ev-thread-head"><span class="avatar ' + (apiSel ? '' : (sel ? sel.color : '')) + '" style="width:34px;height:34px;font-size:.78rem;' + (apiSel ? 'background:var(--ev-blue);color:var(--on-accent)' : '') + '">' + (apiSel ? esc(initials(apiSel.name || '')) : (sel ? initials(sel.n) : '')) + '</span>' +
-        '<span style="flex:1">' + (apiSel ? esc(apiSel.name || '') : (sel ? esc(sel.n) : '')) + '</span>' +
+        '<span class="u-flex-1">' + (apiSel ? esc(apiSel.name || '') : (sel ? esc(sel.n) : '')) + '</span>' +
         (digits ? '<a class="btn sm wa" href="' + waLink(digits) + '" target="_blank" rel="noopener">' + I.wa + ' ' + tr('chat.openInWhatsApp') + '</a>' : '') +
         '<button class="ev-icon-btn" data-rowmenu="inbox" title="' + tr('clientRecord.moreOptions') + '" aria-label="' + tr('clientRecord.moreOptions') + '">' + ic('dots') + '</button></div>' +
         (apiSel ? zfInboxThreadHtml(apiSel) : '<div class="ev-thread-body">' +
