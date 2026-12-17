@@ -115,6 +115,11 @@ var API = {
           var error = new Error(serverMessage(data, tr('api.requestFailed', { status: res.status })));
           error.status = res.status;
           error.code = data && data.code;
+          // The account stopped being active while the page was open (the owner
+          // paused it, or the subscription ran out): show the request screen.
+          if (error.code && /^account_(pending|paused|rejected)$/.test(error.code) && typeof window.zfLifecycleRefresh === 'function') {
+            setTimeout(window.zfLifecycleRefresh, 0);
+          }
           error.payload = data;
           throw error;
         }

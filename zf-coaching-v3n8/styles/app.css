@@ -1415,8 +1415,9 @@
       .card:has(> div > button[data-act="open-group"]) h3 { font-size: .95rem; letter-spacing: -.01em; }
       .card button[data-act="open-group"] { font-size: 1.75rem !important; letter-spacing: -.03em; color: var(--ember) !important; }
       .card button[data-act="open-group"] span { color: var(--ink-3) !important; font-weight: 600 !important; }
-      /* The arrow into the list points the way the page reads. */
-      [dir="rtl"] .card button[data-act="open-group"] > span { display: inline-block; transform: scaleX(-1); }
+      /* (A rule here flipped every span inside these buttons for right-to-left,
+         meant for an arrow that is gone. It mirrored the Arabic labels of the
+         dashboard bars instead, so it is removed.) */
 
       /* Bars: thin rules, drawn square, so a chart reads as lengths and not as
          pills. The two grey fills are written inline by the dashboard screen;

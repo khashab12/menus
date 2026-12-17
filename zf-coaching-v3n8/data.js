@@ -1136,7 +1136,19 @@ var ADMIN_LOADERS = {
     // section's format are words the owner can edit, and every screen that shows
     // them needs the list before it can name them.
     if (typeof zfListsLoad === 'function') zfListsLoad(false, true);
-    return API.get('/api/dashboard').then(function (data) { DASH = data; });
+    // What needs the owner today (requests, renewals, paused accounts) rides
+    // beside the dashboard: it is a second answer, so a failure leaves the
+    // dashboard itself standing.
+    return Promise.all([
+      API.get('/api/dashboard'),
+      API.get('/api/lifecycle/summary').catch(function () { return null; })
+    ]).then(function (results) { DASH = results[0]; LIFE_SUMMARY = results[1]; });
+  },
+  requests: function () {
+    return API.get('/api/requests?status=' + (S.reqTab === 'closed' ? 'closed' : 'open')).then(function (data) {
+      REQUESTS = data;
+      if (LIFE_SUMMARY && data && data.open === 0) LIFE_SUMMARY.requests = [];
+    });
   },
   followup: function () {
     return API.get('/api/checkins/follow-up').then(function (data) {
@@ -1424,6 +1436,8 @@ function screenSignature(page) {
   if (page === 'client') return JSON.stringify([S.clientId, S.clientTab]);
   if (page === 'program') return String(S.programId);
   if (page === 'mealplan') return String(S.planId);
+  // Requests change while the owner looks away: every visit asks again.
+  if (page === 'requests') return 'requests:' + (S.reqTab || 'open') + ':' + Date.now();
   return page;
 }
 
@@ -1639,6 +1653,16 @@ function startSession(payload) {
     ACCOUNT = session.account;
     applySettings(session.settings || {});
     if (session.account.role === 'member') {
+      // Not active yet (waiting for the owner, turned down, or paused): the
+      // request screen, not the app. The server refuses the app's own calls
+      // until then anyway; this only shows him where he stands.
+      window.MY_LIFECYCLE = session.lifecycle || null;
+      if (session.lifecycle && session.lifecycle.status !== 'active' && typeof renderLifecycle === 'function') {
+        S.role = 'member';
+        S.accountRole = 'member';
+        renderLifecycle(session.lifecycle);
+        return;
+      }
       MEMBER = session.member;
       // The session answer carries his whole record, so the first tab he opens
       // does not need to read it again (it used to, straight after this).
@@ -1751,11 +1775,21 @@ window.onLangChange = function () {
   if (typeof MEMBER_LOADED === 'object' && MEMBER_LOADED) {
     for (page in MEMBER_LOADED) delete MEMBER_LOADED[page];
   }
-  // A switch reloads the page. Menus, tab names and page lists
-  // are built once when the scripts load, so painting again in place left them
-  // in the old language: an English page with an Arabic sidebar.
-  // The landing page too: a visitor who switches there and then signs in would
-  // otherwise get the app's menus in the language the page loaded with.
+  // The switch repaints in place. It used to reload the whole page, because a
+  // few menus and tab lists were built once when the scripts loaded and kept the
+  // old language; those are now built when they are read (see the getters in
+  // app/columns.js and the screens), so a repaint gives every word in the new
+  // language without fetching and running the app again.
+  var app = document.getElementById('app');
+  if (app) app.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr');
+  if (typeof SHELL_SIG !== 'undefined') SHELL_SIG = null;
+  if (typeof closeModal === 'function') closeModal();
+  if (typeof window.zfLifecycleRepaint === 'function' && window.zfLifecycleRepaint()) return;
+  if (document.querySelector('.shell.ev-admin') && typeof goAdmin === 'function') { goAdmin(S.adminPage || 'dashboard'); return; }
+  if (typeof S !== 'undefined' && S.role === 'member' && typeof renderMember === 'function') { renderMember(); return; }
+  if (document.querySelector('.landing') && typeof renderLanding === 'function') { renderLanding(); return; }
+  // Any other screen (sign-in, a failure card): the old reload is still the
+  // safe answer there.
   location.reload();
 };
 function t(key) {
@@ -1904,6 +1938,16 @@ function boot() {
     ACCOUNT = session.account;
     applySettings(session.settings || {});
     if (session.account.role === 'member') {
+      // Not active yet (waiting for the owner, turned down, or paused): the
+      // request screen, not the app. The server refuses the app's own calls
+      // until then anyway; this only shows him where he stands.
+      window.MY_LIFECYCLE = session.lifecycle || null;
+      if (session.lifecycle && session.lifecycle.status !== 'active' && typeof renderLifecycle === 'function') {
+        S.role = 'member';
+        S.accountRole = 'member';
+        renderLifecycle(session.lifecycle);
+        return;
+      }
       MEMBER = session.member;
       // The session answer carries his whole record, so the first tab he opens
       // does not need to read it again (it used to, straight after this).

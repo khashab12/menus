@@ -19,13 +19,15 @@
     function settingsJson(key) {
       try { return JSON.parse((SETTINGS || {})[key] || '{}'); } catch (e) { return {}; }
     }
-    var TEMPLATE_FEATURES = [
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'TEMPLATE_FEATURES', { configurable: true, get: function () { return ([
       ['macros', tr('settings.featureMacros')], ['mealPlan', tr('clientSettings.mealPlan')], ['foodJournal', tr('clientSettings.foodJournal')],
       ['workoutComments', tr('featureToggle.workoutComments')], ['restDayMessage', tr('settings.restDayMessage')],
       ['logActivities', tr('clientSettings.logActivities')], ['activityComments', tr('settings.activityComments')],
       ['workoutSettings', tr('clientSettings.clientWorkoutSettings')], ['customWorkout', tr('settings.canCustomiseWorkouts')],
       ['courses', tr('settings.featureCourses')], ['documents', tr('settings.featureDocuments')], ['community', tr('settings.featureCommunity')]
-    ];
+    ]); } });
     function templateSwitch(t, key, label) {
       var st = {};
       try { st = JSON.parse(t.settings || '{}'); } catch (e) { st = {}; }
@@ -193,6 +195,7 @@
         notifySwitch('formSubmitted', tr('settings.notifFormAnswer')) +
         '<button class="btn" style="margin-top:.8rem" data-act="save-notify">' + tr('settings.saveNotifications') + '</button>' +
       '</div>' +
+      (typeof lifeSettingsCard === 'function' ? lifeSettingsCard(s) : '') +
       '</div>' +
       '</div>' +
       '<div class="card" style="margin-top:1rem" data-install-gate><h3 data-install-heading>' + tr('settings.installApp') + '</h3>' +

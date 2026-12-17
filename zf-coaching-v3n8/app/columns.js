@@ -5,13 +5,15 @@
        in the reference app's table style, with its filter pills, toolbar,
        Data Column picker and segment heading. */
     // Each row action can be hidden on its own, the same way columns are.
-    var ROW_ACTIONS = [
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'ROW_ACTIONS', { configurable: true, get: function () { return ([
       { k: 'plan', t: 'Plan creation & edit' },
       { k: 'edit', t: tr('clientRow.editClient') },
       { k: 'chat', t: 'Chat' },
       { k: 'finish', t: 'Finished / reopen' },
       { k: 'delete', t: 'Delete / restore' }
-    ];
+    ]); } });
     function actionOn(key) {
       loadColPrefs();
       if (S.actionVis && S.actionVis[key] !== undefined) return S.actionVis[key] !== false;
@@ -297,15 +299,19 @@
       return settings;
     }
     var CARD_LAYOUT = [];
-    var CARD_BLOCK_LABELS = {
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'CARD_BLOCK_LABELS', { configurable: true, get: function () { return ({
       training: tr('label.training'), photos: tr('clientRecord.progressPhotos'), profile: tr('label.profile'), subscription: tr('label.subscription'),
       metrics: tr('clientRecord.bodyMetricsOverview'), goals: tr('featureMasters.goalCountdown'), notes: tr('label.notes'), forms: tr('label.forms'), plans: tr('clientRecord.latestPlans')
-    };
-    var CLIENT_TABS = [
+    }); } });
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'CLIENT_TABS', { configurable: true, get: function () { return ([
       ['overview', tr('clientUi.tabOverview')], ['training', tr('label.training')], ['tasks', tr('clientUi.tabTasks')],
       ['metrics', tr('clientUi.tabMetrics')], ['food', tr('featureMasters.foodJournal')], ['macros', tr('clientUi.macros')], ['mealplan', tr('featureMasters.mealPlan')],
       ['documents', tr('label.documents')], ['payments', tr('clientUi.tabPayments')], ['settings', tr('label.settings')]
-    ];
+    ]); } });
     function calChrome(weeks) {
       var now = new Date();
       var start = new Date(now); start.setDate(now.getDate() - ((now.getDay() + 6) % 7));

@@ -115,6 +115,7 @@
       return '<div class="page-head"><div><h1>' + tr('dashboard.title') + '</h1><p class="sub">' + esc(weekPeriodLabel()) + ' · ' + esc(tr('dashboard.summaryLine', { clients: countLabel(c.all || 0, 'client'), subscribed: countLabel(c.active || 0, 'subscription') })) + '</p></div>' +
         '<div class="spacer"></div><button class="btn" data-admin="openapp">' + ic('app') + ' ' + tr('dashboard.openApp') + '</button>' +
         '<button class="btn primary" data-act="create-user">' + ic('users') + ' ' + tr('dashboard.addClient') + '</button></div>' +
+        (typeof lifeStrip === 'function' ? lifeStrip() : '') +
         '<div class="grid c4">' +
           statCard(tr('dashboard.clientsOnPlatform'), String(c.all || 0), '', null, true, tr('dashboard.clientsOnPlatformHint')) +
           statCard(tr('dashboard.joinedThisWeek'), String(c.newThisWeek || 0), tr('dashboard.newSince', { date: weekStartLabel() })) +

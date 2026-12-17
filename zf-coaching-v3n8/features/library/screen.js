@@ -376,7 +376,9 @@
     }
 
     /* Expired clients return here with their data and member code kept. */
-    var POT_STATUSES = [tr('recipesAdmin.noOffer'), tr('recipesAdmin.offerSent'), tr('label.interested'), tr('notInterested.label'), tr('recipesAdmin.expiredClient')];
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'POT_STATUSES', { configurable: true, get: function () { return ([tr('recipesAdmin.noOffer'), tr('recipesAdmin.offerSent'), tr('label.interested'), tr('notInterested.label'), tr('recipesAdmin.expiredClient')]); } });
     // The stored word, not the reader's word: a record keeps one value in both
     // languages, and only the label over it changes. Records written before this
     // map hold the Arabic word, so the label reads either.
@@ -1681,13 +1683,15 @@
       });
     }
 
-    var SECTION_FORMATS = [
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'SECTION_FORMATS', { configurable: true, get: function () { return ([
       { n: tr('label.regular'), d: tr('workout.modeStrength'), col: 'var(--ev-blue)' },
       { n: tr('label.interval'), d: tr('workout.modeTimer'), col: 'var(--ink)' },
       { n: tr('label.amrap'), d: tr('workout.modeRounds'), col: 'var(--ink-3)' },
       { n: tr('label.timed'), d: tr('workout.modeDuration'), col: 'var(--ink-2)' },
       { n: tr('label.freestyle'), d: tr('workout.modeFollowAlong'), col: 'var(--ink-2)' }
-    ];
+    ]); } });
     function createSectionModal() {
       openModal(dlgHead(tr('section.create'), tr('section.chooseFormat')) +
         '<div class="choice-grid c3">' + SECTION_FORMATS.slice(0, 3).map(sectionCard).join('') + '</div>' +
@@ -1774,12 +1778,14 @@
       });
     }
 
-    var TASK_TYPES = {
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'TASK_TYPES', { configurable: true, get: function () { return ({
       general: { label: tr('label.general'), col: 'var(--ink-2)', icon: 'book', d: tr('metric.resourceShareHint'), templates: [tr('metric.resourceShare'), tr('metric.coachingCall'), tr('metric.weeklyCheckin'), tr('metric.mindsetChallenge')] },
       photo: { label: tr('metric.progressPhoto'), col: 'var(--ev-blue)', icon: 'camera', d: tr('metric.progressPhotoHint'), templates: [tr('label.startingPhotos'), tr('label.regularProgressCheck'), tr('label.endOfProgramPhotos')] },
       metrics: { label: tr('clientRecord.bodyMetrics'), col: 'var(--ink)', icon: 'chart', d: tr('metric.bodyComposition'), templates: [tr('label.startingMeasurements'), tr('label.weeklyWeighIn'), tr('label.dailyWeightTracking'), tr('label.measurementCheckIn')] },
       form: { label: tr('label.form'), col: 'var(--ink-2)', icon: 'clipcheck', d: tr('metric.clientInfo'), templates: [tr('metric.goalSetting'), tr('metric.checkIn'), tr('label.nutrition')] }
-    };
+    }); } });
     var METRIC_CATALOG = [
       [tr('metric.bodyFatPercent'), tr('label.percent'), '%', true], [tr('label.weight'), tr('label.mass'), 'kg', true], [tr('label.chest'), tr('label.length'), 'cm', true],
       [tr('label.shoulders'), tr('label.length'), 'cm', true], [tr('label.waist'), tr('label.length'), 'cm', true], [tr('metric.thighLeft'), tr('label.length'), 'cm', true],
@@ -1971,12 +1977,14 @@
     function seedQuestions(texts) {
       return texts.map(function (text) { return { type: tr('form.longText'), text: text, options: [], required: false }; });
     }
-    var FORM_TEMPLATES = [
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'FORM_TEMPLATES', { configurable: true, get: function () { return ([
       { n: tr('seedForm.welcomeForm'), badge: '', questions: seedQuestions([tr('label.whatIsYourName'), tr('label.whatIsYourMainGoal'), tr('label.howDidYouHearAboutZfCoaching')]) },
       { n: tr('seedForm.medicalHistory'), badge: tr('label.signature'), questions: seedQuestions([tr('seedForm.parqHeart'), tr('seedForm.parqChestPain'), tr('seedForm.parqBoneJoint'), tr('seedForm.parqMedication')]).concat([{ type: tr('label.signature'), text: tr('seedForm.parqConfirm'), options: [], required: true }]) },
       { n: tr('seedForm.nutritionIntake'), badge: '', questions: seedQuestions([tr('label.howManyMealsDoYouEatPerDay'), tr('label.doYouHaveAnyFoodAllergies'), tr('label.whichFoodsDoYouDislike'), tr('label.howMuchWaterDoYouDrinkDaily')]) },
       { n: tr('seedForm.nutritionCheckin'), badge: '', questions: seedQuestions([tr('label.howWellDidYouFollowTheMealPlanThisWeek'), tr('label.whichMealWasHardestToFollow'), tr('label.anyCravingsOrDigestionIssues')]) }
-    ];
+    ]); } });
     FORM_TEMPLATES.forEach(function (tpl) { tpl.q = tpl.questions.length; });
     var FORMS_LIB = [
       { n: tr('seedForm.welcomeForm'), key: 'welcome', yours: true, resp: 5, upd: tr('label.2dAgo'), archived: false, external: true, note: tr('seedForm.microsoftForms'), questions: FORM_TEMPLATES[0].questions },
@@ -2455,16 +2463,20 @@
       });
     }
 
-    var OTHER_NUTRIENTS = [
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'OTHER_NUTRIENTS', { configurable: true, get: function () { return ([
       [tr('label.fiber'), 'g'], [tr('label.sugar'), 'g'], [tr('label.cholesterol'), 'mg'], [tr('label.satFat'), 'g'], [tr('label.calcium'), 'mg'],
       [tr('label.iron'), 'mg'], [tr('label.sodium'), 'mg'], [tr('label.magnesium'), 'mg']
-    ];
-    var MORE_NUTRIENTS = [
+    ]); } });
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'MORE_NUTRIENTS', { configurable: true, get: function () { return ([
       [tr('label.potassium'), 'mg'], [tr('label.selenium'), 'mcg'], [tr('nutrient.transFat'), 'g'], [tr('label.vitaminA'), 'mcg'],
       [tr('nutrient.vitaminB1'), 'mg'], [tr('nutrient.vitaminB2'), 'mg'], [tr('nutrient.vitaminB3'), 'mg'], [tr('nutrient.vitaminB5'), 'mg'],
       [tr('nutrient.vitaminB6'), 'mg'], [tr('nutrient.vitaminB7'), 'mcg'], [tr('nutrient.vitaminB9'), 'mcg'], [tr('nutrient.vitaminB12'), 'mcg'],
       [tr('nutrient.vitaminC'), 'mg'], [tr('nutrient.vitaminD'), 'mcg'], [tr('nutrient.vitaminE'), 'mg'], [tr('nutrient.vitaminK'), 'mcg'], [tr('label.zinc'), 'mg']
-    ];
+    ]); } });
     function createIngredientModal(editIdx) {
       var existing = editIdx == null ? null : INGREDIENTS[editIdx];
       openModal(

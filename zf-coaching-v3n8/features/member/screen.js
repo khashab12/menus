@@ -39,7 +39,9 @@
         return partKey ? tr(partKey) : part;
       }).join(' · ');
     }
-    var MEMBER_SECTIONS = [
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'MEMBER_SECTIONS', { configurable: true, get: function () { return ([
       { id: 'main', t: tr('label.main'), i: 'home', subs: [
         { t: tr('memberHome.title'), page: 'home' },
         { t: tr('label.features'), page: 'features' }
@@ -86,7 +88,7 @@
         { t: tr('label.courses'), page: 'courses' },
         { t: tr('label.documents'), page: 'documents' }
       ]}
-    ];
+    ]); } });
 
     function memberSidebar() {
       var h = '<aside class="member-nav">' +
@@ -116,7 +118,14 @@
           }).join('') + '</div>';
         }
       });
+      // The day/night and language switches, on the desktop sidebar too: the top
+      // bar that carries them on a phone is hidden on a wide screen, so a client
+      // on a laptop had no way to switch either.
       h += '</nav>' +
+        '<div class="side-switches" style="display:flex;gap:.4rem;padding:.4rem 1rem .6rem">' +
+          (window.zfTheme ? window.zfTheme.button('btn ghost sm zf-top-icon') : '') +
+          '<button class="btn ghost sm zf-top-icon" data-lang-switch type="button" title="' + tr('lang.switchTitle') + '" aria-label="' + tr('lang.switchTitle') + '" style="font-weight:800;font-size:.72rem;letter-spacing:.06em">' + (lang() === 'en' ? 'AR' : 'EN') + '</button>' +
+        '</div>' +
         '<div class="side-user"><div class="avatar blue" style="overflow:hidden">' +
         (member && member.photo ? '<img ' + zfImgAttr(member.photo) + ' alt="" style="width:100%;height:100%;object-fit:cover" />' : initials(member ? member.n : tr('label.member'))) +
         '</div><div style="min-width:0"><div class="nm">' + esc(member ? member.n : tr('label.member')) + '</div><div class="rl">' + esc(member ? (member.e || tr('nav.noEmailOnFile')) : '') + '</div></div>' +
@@ -306,7 +315,7 @@
         b.addEventListener('click', function () { openMemberPage(b.getAttribute('data-member')); });
       });
       document.querySelectorAll('[data-logout]').forEach(function (b) { b.addEventListener('click', logout); });
-      document.querySelectorAll('.topbar [data-lang-switch]').forEach(function (b) {
+      document.querySelectorAll('.topbar [data-lang-switch], .side-switches [data-lang-switch]').forEach(function (b) {
         b.addEventListener('click', function () { window.setLang(window.lang() === 'en' ? 'ar' : 'en'); });
       });
       document.querySelectorAll('[data-menu]').forEach(function (b) { b.addEventListener('click', function () { openDrawer('member'); }); });
@@ -337,6 +346,100 @@
         '<path pathLength="1" d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg> ';
     }
     // color: optional, for a mark that has its own colour (water is always water).
+
+    // ---------------------------------------------------------------- home graphics
+    // The day at a glance as pictures, not four bare numbers: a calorie ring with
+    // the three macros under it, the water glass he can fill from here, a steps
+    // ring, and the weight line with the goal on it.
+    function ringSvg(pct, color, label) {
+      var r = 42, c = 2 * Math.PI * r;
+      var p = Math.max(0, Math.min(100, Number(pct) || 0));
+      return '<svg class="zf-ring" viewBox="0 0 100 100" width="112" height="112" role="img" aria-label="' + esc(label || (p + '%')) + '">' +
+        '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="var(--surface-3)" stroke-width="9" />' +
+        '<circle class="zf-ring-arc" cx="50" cy="50" r="' + r + '" fill="none" stroke="' + (color || 'var(--ember)') + '" stroke-width="9" stroke-linecap="round"' +
+          ' stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - p / 100)).toFixed(1) + '" style="--zf-ring-c:' + c.toFixed(1) + '" transform="rotate(-90 50 50)" />' +
+      '</svg>';
+    }
+    function macroBar(label, value, target, color) {
+      var pct = Math.min(100, Math.round((Number(value) || 0) / Math.max(1, Number(target) || 1) * 100));
+      return '<div class="zf-macro"><div class="zf-macro-top"><span>' + esc(label) + '</span><b class="zf-num">' + Math.round(value || 0) + '<small>/' + Math.round(target || 0) + '</small></b></div>' +
+        '<div class="zf-macro-track"><i style="width:' + pct + '%;background:' + color + '"></i></div></div>';
+    }
+    function weightSpark(member) {
+      var log = (member.tracking.weightLog || [])
+        .filter(function (e) { return e && isFinite(Number(e.kg)); })
+        .map(function (e) { return { date: e.date, kg: Number(e.kg) }; })
+        .sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(-12);
+      var goal = isFinite(Number(member.tracking.weightGoalKg)) && Number(member.tracking.weightGoalKg) > 0 ? Number(member.tracking.weightGoalKg) : null;
+      if (log.length < 2) {
+        return '<div class="zf-spark-empty"><svg viewBox="0 0 160 56" width="100%" height="56" aria-hidden="true"><path d="M4 44 C40 40 60 24 92 26 S140 14 156 10" fill="none" stroke="var(--line-2)" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>' +
+          '<button class="btn sm" data-member="weight">' + tr('memberHome.logFirstWeight') + '</button></div>';
+      }
+      var vals = log.map(function (e) { return e.kg; }).concat(goal == null ? [] : [goal]);
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      var W = 160, H = 56, pad = 5;
+      var x = function (i) { return pad + i / (log.length - 1) * (W - 2 * pad); };
+      var y = function (kg) { return hi === lo ? H / 2 : pad + (hi - kg) / (hi - lo) * (H - 2 * pad); };
+      var line = log.map(function (e, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(e.kg).toFixed(1); }).join(' ');
+      var area = line + ' L' + x(log.length - 1).toFixed(1) + ' ' + H + ' L' + x(0).toFixed(1) + ' ' + H + ' Z';
+      var last = log[log.length - 1];
+      return '<svg class="zf-spark" viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(tr('memberWeight.chart')) + '">' +
+        '<defs><linearGradient id="zf-spark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ember)" stop-opacity=".28"/><stop offset="1" stop-color="var(--ember)" stop-opacity="0"/></linearGradient></defs>' +
+        (goal == null ? '' : '<line x1="0" x2="' + W + '" y1="' + y(goal).toFixed(1) + '" y2="' + y(goal).toFixed(1) + '" stroke="var(--green, #1f8a4c)" stroke-width="1.2" stroke-dasharray="3 4" />') +
+        '<path d="' + area + '" fill="url(#zf-spark-fill)" />' +
+        '<path class="zf-spark-line" d="' + line + '" fill="none" stroke="var(--ember)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />' +
+        '<circle cx="' + x(log.length - 1).toFixed(1) + '" cy="' + y(last.kg).toFixed(1) + '" r="3.4" fill="var(--surface)" stroke="var(--ember)" stroke-width="2" vector-effect="non-scaling-stroke" />' +
+      '</svg>';
+    }
+    function homeHero(member, foodTotals, todayActivity) {
+      var t = member.macroTargets || {};
+      var kcalPct = Math.round(foodTotals.kcal / Math.max(1, t.kcal || 1) * 100);
+      var water = safeNum(todayWaterMl(member)) || 0;
+      var waterGoal = safeNum(member.tracking.waterGoalMl) || 0;
+      var steps = Number(todayActivity.steps) || 0;
+      var stepGoal = Number(member.tracking.activityGoalSteps) || 0;
+      var log = (member.tracking.weightLog || []).filter(function (e) { return e && isFinite(Number(e.kg)); });
+      var latest = log.length ? Number(log[log.length - 1].kg) : null;
+      var firstKg = log.length ? Number(log[0].kg) : null;
+      var change = latest != null && firstKg != null ? latest - firstKg : null;
+      var goalKg = Number(member.tracking.weightGoalKg) || null;
+      var left = Math.max(0, (t.kcal || 0) - foodTotals.kcal);
+      return '<div class="zf-hero">' +
+        '<section class="card zf-hero-card zf-kcal">' +
+          '<header><h3>' + tr('memberHome.caloriesToday') + '</h3><button class="zf-link" data-member="add-diet">+ ' + tr('memberHome.addMeal') + '</button></header>' +
+          '<div class="zf-kcal-body"><div class="zf-ring-wrap">' + ringSvg(kcalPct, 'var(--ember)', kcalPct + '%') +
+            '<div class="zf-ring-center"><b class="zf-num">' + Math.round(foodTotals.kcal).toLocaleString('en-US') + '</b><small>/ ' + (t.kcal || 0).toLocaleString('en-US') + '</small></div></div>' +
+            '<div class="zf-macros">' +
+              macroBar(tr('memberHome.protein'), foodTotals.p, t.p, '#d4501f') +
+              macroBar(tr('memberHome.carbs'), foodTotals.c, t.c, '#e0a13a') +
+              macroBar(tr('memberHome.fat'), foodTotals.f, t.f, '#7c8b6f') +
+              '<p class="zf-hint">' + esc(tr('memberHome.kcalLeft', { n: left.toLocaleString('en-US') })) + '</p>' +
+            '</div></div>' +
+        '</section>' +
+        '<section class="card zf-hero-card zf-water">' +
+          '<header><h3>' + tr('label.water') + '</h3><button class="zf-link" data-member="water">' + tr('memberHome.details') + '</button></header>' +
+          '<div class="zf-water-body">' + waterGlass(water, waterGoal || 1) +
+            '<div><b class="zf-big zf-num">' + (water / 1000).toFixed(2) + '<small> ' + tr('label.l') + '</small></b>' +
+            '<p class="zf-hint">' + (waterGoal ? tr('label.of') + ' ' + (waterGoal / 1000).toFixed(1) + ' ' + tr('memberHome.litersGoal') : tr('label.noDailyGoalSet')) + '</p>' +
+            '<div class="zf-water-add"><button class="btn sm" data-act-m="water" data-ml="250">+250</button><button class="btn sm" data-act-m="water" data-ml="500">+500</button></div>' +
+            '<p class="zf-hint">' + tr('memberHome.waterResets') + '</p></div>' +
+          '</div>' +
+        '</section>' +
+        '<section class="card zf-hero-card zf-steps">' +
+          '<header><h3>' + tr('label.steps') + '</h3><button class="zf-link" data-member="activity">' + tr('memberHome.details') + '</button></header>' +
+          '<div class="zf-ring-wrap">' + ringSvg(Math.round(steps / Math.max(1, stepGoal) * 100), '#3a8fd4', '') +
+            '<div class="zf-ring-center"><b class="zf-num">' + steps.toLocaleString('en-US') + '</b><small>/ ' + stepGoal.toLocaleString('en-US') + '</small></div></div>' +
+        '</section>' +
+        '<section class="card zf-hero-card zf-weight">' +
+          '<header><h3>' + tr('memberHome.currentWeight') + '</h3><button class="zf-link" data-member="weight">' + tr('memberHome.details') + '</button></header>' +
+          '<div class="zf-weight-top"><b class="zf-big zf-num">' + (latest == null ? '–' : latest + '<small> ' + tr('label.kg') + '</small>') + '</b>' +
+            (change == null || log.length < 2 ? '' : '<span class="zf-delta ' + (change <= 0 ? 'down' : 'up') + '"><bdi dir="ltr">' + (change > 0 ? '+' : '') + change.toFixed(1) + '</bdi> ' + tr('label.kg') + '</span>') + '</div>' +
+          weightSpark(member) +
+          (goalKg ? '<p class="zf-hint">' + tr('potential.goal') + ' ' + goalKg + ' ' + tr('label.kg') + '</p>' : '') +
+        '</section>' +
+      '</div>';
+    }
+
     function ringCard(title, big, small, pct, color) {
       return '<div class="card" style="text-align:center"><div style="font-weight:700;color:var(--ink-2);font-size:.88rem">' + title + '</div>' +
       '<div class="zf-num" style="font-size:2rem;font-weight:800;margin:.4rem 0 .1rem">' + big + '</div><div style="color:var(--ink-3);font-size:.85rem">' + small + '</div>' +
@@ -382,6 +485,17 @@
       }
     }
 
+    // A few days before the subscription ends: say so on the home screen, with
+    // the one button that sends the renewal. Nothing when a renewal is already
+    // waiting for the owner, and nothing for a coach previewing the client.
+    function renewStrip() {
+      var lc = window.MY_LIFECYCLE;
+      if (!lc || !lc.renewSoon || (window.S && S.accountRole && S.accountRole !== 'member')) return '';
+      var waiting = lc.openRequest && lc.openRequest.kind === 'renewal';
+      return '<div class="lc-renew-strip"><div><p><strong>' + esc(waiting ? tr('life.renewWaiting') : tr('life.renewSoonTitle', { days: Math.max(0, lc.daysLeft) })) + '</strong></p>' +
+        '<p class="lc-hint">' + esc(tr('life.renewSoonHint', { date: typeof trDate === 'function' ? trDate(lc.subEnd) : lc.subEnd })) + '</p></div>' +
+        (waiting ? '' : '<button type="button" class="lc-primary" data-open-renewal>' + esc(tr('life.renewNow')) + '</button>') + '</div>';
+    }
     function mHome() {
       var member = currentMember();
       normalizeMember(member);
@@ -402,20 +516,10 @@
       var hasSession = session.length > 0;
       var isRestDay = restDay.show && !hasSession;
       return mHead(tr('memberHome.title'), tr('memberHome.goodMorning') + ' ' + esc(member.n.split(' ')[0]) + ' ' + tr('label.hereIsYourDayAtAGlance')) +
+      renewStrip() +
       (isRestDay ? '<div class="card" style="margin-bottom:1rem;border-left:4px solid var(--blue)"><h3 style="margin-bottom:.3rem">' + tr('memberHome.restDay') + '</h3>' +
         '<p style="color:var(--ink-2);font-size:.92rem">' + esc(restDay.message === 'Rest day. Recover, eat well and come back stronger tomorrow.' ? tr('api.restDayMessage') : restDay.message) + '</p></div>' : '') +
-      '<div class="grid c4">' +
-        ringCard(tr('memberHome.caloriesToday'), foodTotals.kcal.toLocaleString('en-US'), tr('label.of') + ' ' + member.macroTargets.kcal.toLocaleString('en-US') + ' ' + tr('label.kcalGoal'),
-          Math.min(100, Math.round(foodTotals.kcal / Math.max(1, member.macroTargets.kcal) * 100))) +
-        ringCard(tr('label.water'), (litres(todayWaterMl(member), 2) || '0.00') + ' ' + tr('label.l'), (litres(member.tracking.waterGoalMl, 1) === null ? tr('label.noDailyGoalSet') : tr('label.of') + ' ' + litres(member.tracking.waterGoalMl, 1) + ' ' + tr('memberHome.litersGoal')),
-          Math.min(100, Math.round((safeNum(todayWaterMl(member)) || 0) / Math.max(1, safeNum(member.tracking.waterGoalMl) || 1) * 100)), 'var(--water)') +
-        ringCard(tr('label.steps'), todayActivity.steps.toLocaleString('en-US'), tr('label.of') + ' ' + member.tracking.activityGoalSteps.toLocaleString('en-US') + ' ' + tr('label.goal'),
-          Math.min(100, Math.round(todayActivity.steps / Math.max(1, member.tracking.activityGoalSteps) * 100))) +
-        ringCard(tr('memberHome.currentWeight'), hasWeight ? latestWeight + ' ' + tr('label.kg') : '-',
-          hasWeight ? tr('potential.goal') + ' ' + member.tracking.weightGoalKg + ' ' + tr('memberHome.kgDot') + ' ' + (firstWeight - latestWeight).toFixed(1) + ' ' + tr('label.kgChangeSoFar')
-                    : tr('memberHome.noWeightYet'),
-          hasWeight ? Math.min(100, Math.max(0, Math.round((firstWeight - latestWeight) / Math.max(0.1, firstWeight - member.tracking.weightGoalKg) * 100))) : 0) +
-      '</div>' +
+      homeHero(member, foodTotals, todayActivity) +
       '<div class="grid c2" style="margin-top:1rem">' +
         (isRestDay ? '<div class="card"><h3>' + tr('label.today') + '</h3><p style="color:var(--ink-2);margin:.4rem 0 0">' + tr('memberHome.noSessionToday') + '</p></div>'
         : '<div class="card"><h3>' + tr('label.todaySWorkout') + '</h3><p style="color:var(--ink-2);margin:.4rem 0 1rem">' +
@@ -1797,11 +1901,13 @@
     // ember and green. They used to be gradients in colours the app uses nowhere
     // else (pink, sky, indigo). The ids stay, so a choice already made still maps.
     // White on each: 17.8:1, 5.6:1 and 7.9:1.
-    var ACHIEVEMENT_BG = [
+    // Built when it is read, not when the script loads, so a language switch
+    // in place gives the words of the language now chosen.
+    Object.defineProperty(window, 'ACHIEVEMENT_BG', { configurable: true, get: function () { return ([
       { id: 'ink', name: tr('label.charcoal'), bg: '#16140f' },
       { id: 'sun', name: tr('label.sunrise'), bg: '#bc3b14' },
       { id: 'sky', name: tr('label.sky'), bg: '#2f5d3f' }
-    ];
+    ]); } });
     function memberAchievement() {
       API.get('/api/me/achievement').then(function (data) {
         if (!data || !data.show) return;

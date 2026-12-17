@@ -17,7 +17,7 @@
         if (out === key && !loaded && !loading) {
           loading = true;
           var s = document.createElement('script');
-          s.src = 'i18n/en.js';
+          s.src = window.ZF_EN_SRC || 'i18n/en.js';
           s.onload = function () { loaded = true; loading = false; redraw(); };
           s.onerror = function () { loading = false; };
           document.head.appendChild(s);

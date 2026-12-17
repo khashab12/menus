@@ -212,6 +212,7 @@
         '<span class="ev-pill grey" title="' + tr('clientRecord.howHeTrains') + '">' + tr('clientUi.categoryPill', { cat: catLabel(u.cat || 'Online') }) + '</span>' +
         '<span class="badge blue" title="' + tr('clientRow.codeHint') + '">' + esc(u.code || '') + '</span>' +
         inviteShareHtml(u) +
+        (typeof lifeClientControls === 'function' ? lifeClientControls(u) : '') +
         '<span style="flex:1"></span>' +
         '<a class="ev-icon-btn" href="' + waLink(digits) + '" target="_blank" rel="noopener" title="' + tr('clientRow.messageOnWhatsApp') + '" aria-label="' + tr('clientRow.messageOnWhatsApp') + '">' + ic('chat') + '</a>' +
         '<a class="ev-icon-btn" href="tel:' + esc(u.ph.replace(/\s/g, '')) + '" title="' + tr('label.call') + '" aria-label="' + tr('label.call') + '">' + ic('phone') + '</a>' +

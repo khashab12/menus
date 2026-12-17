@@ -109,7 +109,7 @@
     // or the switch redraws Arabic words in an English page.
     if (LANG === 'en' && !window.ZF_EN) {
       var s = document.createElement('script');
-      s.src = 'i18n/en.js';
+      s.src = window.ZF_EN_SRC || 'i18n/en.js';
       s.onload = function () { if (typeof window.onLangChange === 'function') window.onLangChange(LANG); };
       s.onerror = function () { if (typeof window.onLangChange === 'function') window.onLangChange(LANG); };
       document.head.appendChild(s);

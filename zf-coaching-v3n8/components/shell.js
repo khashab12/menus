@@ -48,7 +48,14 @@
         { t: trOr('nav.archived', 'Archived'), page: 'users', i: 'layers', apply: ['userFilter', 'archived'], count: c.archived },
         { sep: true }
       ];
-      if (!S.accountRole || S.accountRole === 'admin') clientSubs.push({ t: trOr('nav.accountsAccess', 'Accounts & access'), page: 'accounts', i: 'gear' });
+      if (!S.accountRole || S.accountRole === 'admin') {
+        // The people waiting for the owner's answer: new sign-ups and renewals.
+        var openRequests = (typeof REQUESTS !== 'undefined' && REQUESTS && REQUESTS.rows && S.adminPage === 'requests' && S.reqTab !== 'closed')
+          ? REQUESTS.open : ((typeof LIFE_SUMMARY !== 'undefined' && LIFE_SUMMARY && LIFE_SUMMARY.requests) ? LIFE_SUMMARY.requests.length : null);
+        clientSubs.unshift({ t: trOr('life.navRequests', 'Requests'), page: 'requests', i: 'clipcheck', count: openRequests });
+        clientSubs.push({ t: trOr('life.navPaused', 'Paused'), page: 'users', i: 'clock', apply: ['userFilter', 'paused'] });
+        clientSubs.push({ t: trOr('nav.accountsAccess', 'Accounts & access'), page: 'accounts', i: 'gear' });
+      }
       var libraryPanel = [
         { headline: trOr('nav.trainingSection', '1 · Training') },
         { t: trOr('nav.exercises', 'Exercises'), page: 'exercises', i: 'dumbbell' },
@@ -136,7 +143,7 @@
     }
     var PAGE_SECTION = {
       dashboard: 'overview', daily: 'overview',
-      users: 'clients', client: 'clients', potential: 'clients', accounts: 'clients',
+      users: 'clients', client: 'clients', potential: 'clients', accounts: 'clients', requests: 'clients',
       exercises: 'library', workouts: 'library', sections: 'library', programs: 'library', program: 'library',
       tasks: 'library', forms: 'library', mealplans: 'library', mealplan: 'library', recipes: 'library',
       ingredients: 'library', recipebooks: 'library', metricgroups: 'library', help: 'library',
@@ -334,7 +341,7 @@
     }
     function renderAdminNow() {
       var pages = {
-        dashboard: pageDashboard, users: pageUsers, client: pageClient, accounts: pageAccounts, daily: pageDaily, issues: pageIssues,
+        dashboard: pageDashboard, requests: pageRequests, users: pageUsers, client: pageClient, accounts: pageAccounts, daily: pageDaily, issues: pageIssues,
         tools: pageTools, followup: pageFollowUp,
         chat: pageChat, help: pageHelp, knowledge: pageKnowledge, openapp: pageOpenApp, settings: pageSettings,
         difficulty: pageDifficulty, courses: pageCourses, documents: pageDocuments,
@@ -429,7 +436,7 @@
     // Screens the server only serves to the owner. A coach who reaches one by URL
     // gets a plain refusal, not a page that sits on "Loading…" because the answer
     // was 403.
-    var OWNER_ONLY_PAGES = { accounts: 'shell.accountsAndAccess' };
+    var OWNER_ONLY_PAGES = { accounts: 'shell.accountsAndAccess', requests: 'life.requestsTitle' };
     function goAdmin(page, applyKey, applyVal) {
       if (applyKey) S[applyKey] = applyVal;
       if (OWNER_ONLY_PAGES[page] && S.accountRole && S.accountRole !== 'admin') {
